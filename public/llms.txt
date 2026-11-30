@@ -1,0 +1,12 @@
+# HealthAnswerHub
+
+Independent educational health information. Not medical advice.
+
+## Publication standards
+- [Editorial standards](https://healthanswerhub.com/editorial-policy/)
+- [Medical disclaimer](https://healthanswerhub.com/medical-disclaimer/)
+
+## Approved articles
+
+
+This experimental file does not guarantee AI citations or rankings.

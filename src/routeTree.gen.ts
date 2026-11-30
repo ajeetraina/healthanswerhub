@@ -10,33 +10,557 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdvertiseRouteImport } from './routes/advertise'
+import { Route as AdvertisingPolicyRouteImport } from './routes/advertising-policy'
+import { Route as AuthorsRouteImport } from './routes/authors'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ChildrensHealthRouteImport } from './routes/childrens-health'
+import { Route as ConditionsRouteImport } from './routes/conditions'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CorrectionsPolicyRouteImport } from './routes/corrections-policy'
+import { Route as CountriesRouteImport } from './routes/countries'
+import { Route as EditorialPolicyRouteImport } from './routes/editorial-policy'
+import { Route as FactCheckingPolicyRouteImport } from './routes/fact-checking-policy'
+import { Route as HealthcareCostsRouteImport } from './routes/healthcare-costs'
+import { Route as LifestyleRouteImport } from './routes/lifestyle'
+import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
+import { Route as MedicalReviewPolicyRouteImport } from './routes/medical-review-policy'
+import { Route as MedicalReviewersRouteImport } from './routes/medical-reviewers'
+import { Route as MensHealthRouteImport } from './routes/mens-health'
+import { Route as MentalHealthRouteImport } from './routes/mental-health'
+import { Route as NewsRouteImport } from './routes/news'
+import { Route as NutritionRouteImport } from './routes/nutrition'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
+import { Route as QuestionsRouteImport } from './routes/questions'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SeniorHealthRouteImport } from './routes/senior-health'
+import { Route as SymptomsRouteImport } from './routes/symptoms'
+import { Route as TermsRouteImport } from './routes/terms'
+import { Route as TestsRouteImport } from './routes/tests'
+import { Route as TreatmentsRouteImport } from './routes/treatments'
+import { Route as WomensHealthRouteImport } from './routes/womens-health'
+import { Route as WriteForUsRouteImport } from './routes/write-for-us'
+import { Route as AuthorsSlugRouteImport } from './routes/authors_.$slug'
+import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
+import { Route as ConditionsConditionRouteImport } from './routes/conditions_.$condition'
+import { Route as CountriesCountryRouteImport } from './routes/countries_.$country'
+import { Route as MedicalReviewersSlugRouteImport } from './routes/medical-reviewers_.$slug'
+import { Route as QuestionsQuestionRouteImport } from './routes/questions_.$question'
+import { Route as SymptomsSymptomRouteImport } from './routes/symptoms_.$symptom'
+import { Route as TestsTestRouteImport } from './routes/tests_.$test'
+import { Route as TreatmentsTreatmentRouteImport } from './routes/treatments_.$treatment'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvertiseRoute = AdvertiseRouteImport.update({
+  id: '/advertise',
+  path: '/advertise',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdvertisingPolicyRoute = AdvertisingPolicyRouteImport.update({
+  id: '/advertising-policy',
+  path: '/advertising-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsRoute = AuthorsRouteImport.update({
+  id: '/authors',
+  path: '/authors',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChildrensHealthRoute = ChildrensHealthRouteImport.update({
+  id: '/childrens-health',
+  path: '/childrens-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsRoute = ConditionsRouteImport.update({
+  id: '/conditions',
+  path: '/conditions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CorrectionsPolicyRoute = CorrectionsPolicyRouteImport.update({
+  id: '/corrections-policy',
+  path: '/corrections-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountriesRoute = CountriesRouteImport.update({
+  id: '/countries',
+  path: '/countries',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EditorialPolicyRoute = EditorialPolicyRouteImport.update({
+  id: '/editorial-policy',
+  path: '/editorial-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FactCheckingPolicyRoute = FactCheckingPolicyRouteImport.update({
+  id: '/fact-checking-policy',
+  path: '/fact-checking-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HealthcareCostsRoute = HealthcareCostsRouteImport.update({
+  id: '/healthcare-costs',
+  path: '/healthcare-costs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LifestyleRoute = LifestyleRouteImport.update({
+  id: '/lifestyle',
+  path: '/lifestyle',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalDisclaimerRoute = MedicalDisclaimerRouteImport.update({
+  id: '/medical-disclaimer',
+  path: '/medical-disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalReviewPolicyRoute = MedicalReviewPolicyRouteImport.update({
+  id: '/medical-review-policy',
+  path: '/medical-review-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalReviewersRoute = MedicalReviewersRouteImport.update({
+  id: '/medical-reviewers',
+  path: '/medical-reviewers',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MensHealthRoute = MensHealthRouteImport.update({
+  id: '/mens-health',
+  path: '/mens-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MentalHealthRoute = MentalHealthRouteImport.update({
+  id: '/mental-health',
+  path: '/mental-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NewsRoute = NewsRouteImport.update({
+  id: '/news',
+  path: '/news',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NutritionRoute = NutritionRouteImport.update({
+  id: '/nutrition',
+  path: '/nutrition',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsRoute = QuestionsRouteImport.update({
+  id: '/questions',
+  path: '/questions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SeniorHealthRoute = SeniorHealthRouteImport.update({
+  id: '/senior-health',
+  path: '/senior-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SymptomsRoute = SymptomsRouteImport.update({
+  id: '/symptoms',
+  path: '/symptoms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestsRoute = TestsRouteImport.update({
+  id: '/tests',
+  path: '/tests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatmentsRoute = TreatmentsRouteImport.update({
+  id: '/treatments',
+  path: '/treatments',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WomensHealthRoute = WomensHealthRouteImport.update({
+  id: '/womens-health',
+  path: '/womens-health',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WriteForUsRoute = WriteForUsRouteImport.update({
+  id: '/write-for-us',
+  path: '/write-for-us',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthorsSlugRoute = AuthorsSlugRouteImport.update({
+  id: '/authors_/$slug',
+  path: '/authors/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog_/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsConditionRoute = ConditionsConditionRouteImport.update({
+  id: '/conditions_/$condition',
+  path: '/conditions/$condition',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CountriesCountryRoute = CountriesCountryRouteImport.update({
+  id: '/countries_/$country',
+  path: '/countries/$country',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MedicalReviewersSlugRoute = MedicalReviewersSlugRouteImport.update({
+  id: '/medical-reviewers_/$slug',
+  path: '/medical-reviewers/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestionsQuestionRoute = QuestionsQuestionRouteImport.update({
+  id: '/questions_/$question',
+  path: '/questions/$question',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SymptomsSymptomRoute = SymptomsSymptomRouteImport.update({
+  id: '/symptoms_/$symptom',
+  path: '/symptoms/$symptom',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TestsTestRoute = TestsTestRouteImport.update({
+  id: '/tests_/$test',
+  path: '/tests/$test',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreatmentsTreatmentRoute = TreatmentsTreatmentRouteImport.update({
+  id: '/treatments_/$treatment',
+  path: '/treatments/$treatment',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/advertising-policy': typeof AdvertisingPolicyRoute
+  '/authors': typeof AuthorsRoute
+  '/blog': typeof BlogRoute
+  '/childrens-health': typeof ChildrensHealthRoute
+  '/conditions': typeof ConditionsRoute
+  '/contact': typeof ContactRoute
+  '/corrections-policy': typeof CorrectionsPolicyRoute
+  '/countries': typeof CountriesRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
+  '/fact-checking-policy': typeof FactCheckingPolicyRoute
+  '/healthcare-costs': typeof HealthcareCostsRoute
+  '/lifestyle': typeof LifestyleRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/medical-review-policy': typeof MedicalReviewPolicyRoute
+  '/medical-reviewers': typeof MedicalReviewersRoute
+  '/mens-health': typeof MensHealthRoute
+  '/mental-health': typeof MentalHealthRoute
+  '/news': typeof NewsRoute
+  '/nutrition': typeof NutritionRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/questions': typeof QuestionsRoute
+  '/search': typeof SearchRoute
+  '/senior-health': typeof SeniorHealthRoute
+  '/symptoms': typeof SymptomsRoute
+  '/terms': typeof TermsRoute
+  '/tests': typeof TestsRoute
+  '/treatments': typeof TreatmentsRoute
+  '/womens-health': typeof WomensHealthRoute
+  '/write-for-us': typeof WriteForUsRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/conditions/$condition': typeof ConditionsConditionRoute
+  '/countries/$country': typeof CountriesCountryRoute
+  '/medical-reviewers/$slug': typeof MedicalReviewersSlugRoute
+  '/questions/$question': typeof QuestionsQuestionRoute
+  '/symptoms/$symptom': typeof SymptomsSymptomRoute
+  '/tests/$test': typeof TestsTestRoute
+  '/treatments/$treatment': typeof TreatmentsTreatmentRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/advertising-policy': typeof AdvertisingPolicyRoute
+  '/authors': typeof AuthorsRoute
+  '/blog': typeof BlogRoute
+  '/childrens-health': typeof ChildrensHealthRoute
+  '/conditions': typeof ConditionsRoute
+  '/contact': typeof ContactRoute
+  '/corrections-policy': typeof CorrectionsPolicyRoute
+  '/countries': typeof CountriesRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
+  '/fact-checking-policy': typeof FactCheckingPolicyRoute
+  '/healthcare-costs': typeof HealthcareCostsRoute
+  '/lifestyle': typeof LifestyleRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/medical-review-policy': typeof MedicalReviewPolicyRoute
+  '/medical-reviewers': typeof MedicalReviewersRoute
+  '/mens-health': typeof MensHealthRoute
+  '/mental-health': typeof MentalHealthRoute
+  '/news': typeof NewsRoute
+  '/nutrition': typeof NutritionRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/questions': typeof QuestionsRoute
+  '/search': typeof SearchRoute
+  '/senior-health': typeof SeniorHealthRoute
+  '/symptoms': typeof SymptomsRoute
+  '/terms': typeof TermsRoute
+  '/tests': typeof TestsRoute
+  '/treatments': typeof TreatmentsRoute
+  '/womens-health': typeof WomensHealthRoute
+  '/write-for-us': typeof WriteForUsRoute
+  '/authors/$slug': typeof AuthorsSlugRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/conditions/$condition': typeof ConditionsConditionRoute
+  '/countries/$country': typeof CountriesCountryRoute
+  '/medical-reviewers/$slug': typeof MedicalReviewersSlugRoute
+  '/questions/$question': typeof QuestionsQuestionRoute
+  '/symptoms/$symptom': typeof SymptomsSymptomRoute
+  '/tests/$test': typeof TestsTestRoute
+  '/treatments/$treatment': typeof TreatmentsTreatmentRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/advertise': typeof AdvertiseRoute
+  '/advertising-policy': typeof AdvertisingPolicyRoute
+  '/authors': typeof AuthorsRoute
+  '/blog': typeof BlogRoute
+  '/childrens-health': typeof ChildrensHealthRoute
+  '/conditions': typeof ConditionsRoute
+  '/contact': typeof ContactRoute
+  '/corrections-policy': typeof CorrectionsPolicyRoute
+  '/countries': typeof CountriesRoute
+  '/editorial-policy': typeof EditorialPolicyRoute
+  '/fact-checking-policy': typeof FactCheckingPolicyRoute
+  '/healthcare-costs': typeof HealthcareCostsRoute
+  '/lifestyle': typeof LifestyleRoute
+  '/medical-disclaimer': typeof MedicalDisclaimerRoute
+  '/medical-review-policy': typeof MedicalReviewPolicyRoute
+  '/medical-reviewers': typeof MedicalReviewersRoute
+  '/mens-health': typeof MensHealthRoute
+  '/mental-health': typeof MentalHealthRoute
+  '/news': typeof NewsRoute
+  '/nutrition': typeof NutritionRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
+  '/questions': typeof QuestionsRoute
+  '/search': typeof SearchRoute
+  '/senior-health': typeof SeniorHealthRoute
+  '/symptoms': typeof SymptomsRoute
+  '/terms': typeof TermsRoute
+  '/tests': typeof TestsRoute
+  '/treatments': typeof TreatmentsRoute
+  '/womens-health': typeof WomensHealthRoute
+  '/write-for-us': typeof WriteForUsRoute
+  '/authors_/$slug': typeof AuthorsSlugRoute
+  '/blog_/$slug': typeof BlogSlugRoute
+  '/conditions_/$condition': typeof ConditionsConditionRoute
+  '/countries_/$country': typeof CountriesCountryRoute
+  '/medical-reviewers_/$slug': typeof MedicalReviewersSlugRoute
+  '/questions_/$question': typeof QuestionsQuestionRoute
+  '/symptoms_/$symptom': typeof SymptomsSymptomRoute
+  '/tests_/$test': typeof TestsTestRoute
+  '/treatments_/$treatment': typeof TreatmentsTreatmentRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/advertising-policy'
+    | '/authors'
+    | '/blog'
+    | '/childrens-health'
+    | '/conditions'
+    | '/contact'
+    | '/corrections-policy'
+    | '/countries'
+    | '/editorial-policy'
+    | '/fact-checking-policy'
+    | '/healthcare-costs'
+    | '/lifestyle'
+    | '/medical-disclaimer'
+    | '/medical-review-policy'
+    | '/medical-reviewers'
+    | '/mens-health'
+    | '/mental-health'
+    | '/news'
+    | '/nutrition'
+    | '/privacy-policy'
+    | '/questions'
+    | '/search'
+    | '/senior-health'
+    | '/symptoms'
+    | '/terms'
+    | '/tests'
+    | '/treatments'
+    | '/womens-health'
+    | '/write-for-us'
+    | '/authors/$slug'
+    | '/blog/$slug'
+    | '/conditions/$condition'
+    | '/countries/$country'
+    | '/medical-reviewers/$slug'
+    | '/questions/$question'
+    | '/symptoms/$symptom'
+    | '/tests/$test'
+    | '/treatments/$treatment'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/advertising-policy'
+    | '/authors'
+    | '/blog'
+    | '/childrens-health'
+    | '/conditions'
+    | '/contact'
+    | '/corrections-policy'
+    | '/countries'
+    | '/editorial-policy'
+    | '/fact-checking-policy'
+    | '/healthcare-costs'
+    | '/lifestyle'
+    | '/medical-disclaimer'
+    | '/medical-review-policy'
+    | '/medical-reviewers'
+    | '/mens-health'
+    | '/mental-health'
+    | '/news'
+    | '/nutrition'
+    | '/privacy-policy'
+    | '/questions'
+    | '/search'
+    | '/senior-health'
+    | '/symptoms'
+    | '/terms'
+    | '/tests'
+    | '/treatments'
+    | '/womens-health'
+    | '/write-for-us'
+    | '/authors/$slug'
+    | '/blog/$slug'
+    | '/conditions/$condition'
+    | '/countries/$country'
+    | '/medical-reviewers/$slug'
+    | '/questions/$question'
+    | '/symptoms/$symptom'
+    | '/tests/$test'
+    | '/treatments/$treatment'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/advertise'
+    | '/advertising-policy'
+    | '/authors'
+    | '/blog'
+    | '/childrens-health'
+    | '/conditions'
+    | '/contact'
+    | '/corrections-policy'
+    | '/countries'
+    | '/editorial-policy'
+    | '/fact-checking-policy'
+    | '/healthcare-costs'
+    | '/lifestyle'
+    | '/medical-disclaimer'
+    | '/medical-review-policy'
+    | '/medical-reviewers'
+    | '/mens-health'
+    | '/mental-health'
+    | '/news'
+    | '/nutrition'
+    | '/privacy-policy'
+    | '/questions'
+    | '/search'
+    | '/senior-health'
+    | '/symptoms'
+    | '/terms'
+    | '/tests'
+    | '/treatments'
+    | '/womens-health'
+    | '/write-for-us'
+    | '/authors_/$slug'
+    | '/blog_/$slug'
+    | '/conditions_/$condition'
+    | '/countries_/$country'
+    | '/medical-reviewers_/$slug'
+    | '/questions_/$question'
+    | '/symptoms_/$symptom'
+    | '/tests_/$test'
+    | '/treatments_/$treatment'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  AdvertiseRoute: typeof AdvertiseRoute
+  AdvertisingPolicyRoute: typeof AdvertisingPolicyRoute
+  AuthorsRoute: typeof AuthorsRoute
+  BlogRoute: typeof BlogRoute
+  ChildrensHealthRoute: typeof ChildrensHealthRoute
+  ConditionsRoute: typeof ConditionsRoute
+  ContactRoute: typeof ContactRoute
+  CorrectionsPolicyRoute: typeof CorrectionsPolicyRoute
+  CountriesRoute: typeof CountriesRoute
+  EditorialPolicyRoute: typeof EditorialPolicyRoute
+  FactCheckingPolicyRoute: typeof FactCheckingPolicyRoute
+  HealthcareCostsRoute: typeof HealthcareCostsRoute
+  LifestyleRoute: typeof LifestyleRoute
+  MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
+  MedicalReviewPolicyRoute: typeof MedicalReviewPolicyRoute
+  MedicalReviewersRoute: typeof MedicalReviewersRoute
+  MensHealthRoute: typeof MensHealthRoute
+  MentalHealthRoute: typeof MentalHealthRoute
+  NewsRoute: typeof NewsRoute
+  NutritionRoute: typeof NutritionRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
+  QuestionsRoute: typeof QuestionsRoute
+  SearchRoute: typeof SearchRoute
+  SeniorHealthRoute: typeof SeniorHealthRoute
+  SymptomsRoute: typeof SymptomsRoute
+  TermsRoute: typeof TermsRoute
+  TestsRoute: typeof TestsRoute
+  TreatmentsRoute: typeof TreatmentsRoute
+  WomensHealthRoute: typeof WomensHealthRoute
+  WriteForUsRoute: typeof WriteForUsRoute
+  AuthorsSlugRoute: typeof AuthorsSlugRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  ConditionsConditionRoute: typeof ConditionsConditionRoute
+  CountriesCountryRoute: typeof CountriesCountryRoute
+  MedicalReviewersSlugRoute: typeof MedicalReviewersSlugRoute
+  QuestionsQuestionRoute: typeof QuestionsQuestionRoute
+  SymptomsSymptomRoute: typeof SymptomsSymptomRoute
+  TestsTestRoute: typeof TestsTestRoute
+  TreatmentsTreatmentRoute: typeof TreatmentsTreatmentRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +572,331 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advertise': {
+      id: '/advertise'
+      path: '/advertise'
+      fullPath: '/advertise'
+      preLoaderRoute: typeof AdvertiseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/advertising-policy': {
+      id: '/advertising-policy'
+      path: '/advertising-policy'
+      fullPath: '/advertising-policy'
+      preLoaderRoute: typeof AdvertisingPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authors': {
+      id: '/authors'
+      path: '/authors'
+      fullPath: '/authors'
+      preLoaderRoute: typeof AuthorsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/childrens-health': {
+      id: '/childrens-health'
+      path: '/childrens-health'
+      fullPath: '/childrens-health'
+      preLoaderRoute: typeof ChildrensHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions': {
+      id: '/conditions'
+      path: '/conditions'
+      fullPath: '/conditions'
+      preLoaderRoute: typeof ConditionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/corrections-policy': {
+      id: '/corrections-policy'
+      path: '/corrections-policy'
+      fullPath: '/corrections-policy'
+      preLoaderRoute: typeof CorrectionsPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/countries': {
+      id: '/countries'
+      path: '/countries'
+      fullPath: '/countries'
+      preLoaderRoute: typeof CountriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/editorial-policy': {
+      id: '/editorial-policy'
+      path: '/editorial-policy'
+      fullPath: '/editorial-policy'
+      preLoaderRoute: typeof EditorialPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fact-checking-policy': {
+      id: '/fact-checking-policy'
+      path: '/fact-checking-policy'
+      fullPath: '/fact-checking-policy'
+      preLoaderRoute: typeof FactCheckingPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/healthcare-costs': {
+      id: '/healthcare-costs'
+      path: '/healthcare-costs'
+      fullPath: '/healthcare-costs'
+      preLoaderRoute: typeof HealthcareCostsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/lifestyle': {
+      id: '/lifestyle'
+      path: '/lifestyle'
+      fullPath: '/lifestyle'
+      preLoaderRoute: typeof LifestyleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-disclaimer': {
+      id: '/medical-disclaimer'
+      path: '/medical-disclaimer'
+      fullPath: '/medical-disclaimer'
+      preLoaderRoute: typeof MedicalDisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-review-policy': {
+      id: '/medical-review-policy'
+      path: '/medical-review-policy'
+      fullPath: '/medical-review-policy'
+      preLoaderRoute: typeof MedicalReviewPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-reviewers': {
+      id: '/medical-reviewers'
+      path: '/medical-reviewers'
+      fullPath: '/medical-reviewers'
+      preLoaderRoute: typeof MedicalReviewersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mens-health': {
+      id: '/mens-health'
+      path: '/mens-health'
+      fullPath: '/mens-health'
+      preLoaderRoute: typeof MensHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/mental-health': {
+      id: '/mental-health'
+      path: '/mental-health'
+      fullPath: '/mental-health'
+      preLoaderRoute: typeof MentalHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/news': {
+      id: '/news'
+      path: '/news'
+      fullPath: '/news'
+      preLoaderRoute: typeof NewsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nutrition': {
+      id: '/nutrition'
+      path: '/nutrition'
+      fullPath: '/nutrition'
+      preLoaderRoute: typeof NutritionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions': {
+      id: '/questions'
+      path: '/questions'
+      fullPath: '/questions'
+      preLoaderRoute: typeof QuestionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/senior-health': {
+      id: '/senior-health'
+      path: '/senior-health'
+      fullPath: '/senior-health'
+      preLoaderRoute: typeof SeniorHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/symptoms': {
+      id: '/symptoms'
+      path: '/symptoms'
+      fullPath: '/symptoms'
+      preLoaderRoute: typeof SymptomsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tests': {
+      id: '/tests'
+      path: '/tests'
+      fullPath: '/tests'
+      preLoaderRoute: typeof TestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments': {
+      id: '/treatments'
+      path: '/treatments'
+      fullPath: '/treatments'
+      preLoaderRoute: typeof TreatmentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/womens-health': {
+      id: '/womens-health'
+      path: '/womens-health'
+      fullPath: '/womens-health'
+      preLoaderRoute: typeof WomensHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/write-for-us': {
+      id: '/write-for-us'
+      path: '/write-for-us'
+      fullPath: '/write-for-us'
+      preLoaderRoute: typeof WriteForUsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/authors_/$slug': {
+      id: '/authors_/$slug'
+      path: '/authors/$slug'
+      fullPath: '/authors/$slug'
+      preLoaderRoute: typeof AuthorsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog_/$slug': {
+      id: '/blog_/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions_/$condition': {
+      id: '/conditions_/$condition'
+      path: '/conditions/$condition'
+      fullPath: '/conditions/$condition'
+      preLoaderRoute: typeof ConditionsConditionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/countries_/$country': {
+      id: '/countries_/$country'
+      path: '/countries/$country'
+      fullPath: '/countries/$country'
+      preLoaderRoute: typeof CountriesCountryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/medical-reviewers_/$slug': {
+      id: '/medical-reviewers_/$slug'
+      path: '/medical-reviewers/$slug'
+      fullPath: '/medical-reviewers/$slug'
+      preLoaderRoute: typeof MedicalReviewersSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/questions_/$question': {
+      id: '/questions_/$question'
+      path: '/questions/$question'
+      fullPath: '/questions/$question'
+      preLoaderRoute: typeof QuestionsQuestionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/symptoms_/$symptom': {
+      id: '/symptoms_/$symptom'
+      path: '/symptoms/$symptom'
+      fullPath: '/symptoms/$symptom'
+      preLoaderRoute: typeof SymptomsSymptomRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tests_/$test': {
+      id: '/tests_/$test'
+      path: '/tests/$test'
+      fullPath: '/tests/$test'
+      preLoaderRoute: typeof TestsTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/treatments_/$treatment': {
+      id: '/treatments_/$treatment'
+      path: '/treatments/$treatment'
+      fullPath: '/treatments/$treatment'
+      preLoaderRoute: typeof TreatmentsTreatmentRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  AdvertiseRoute: AdvertiseRoute,
+  AdvertisingPolicyRoute: AdvertisingPolicyRoute,
+  AuthorsRoute: AuthorsRoute,
+  BlogRoute: BlogRoute,
+  ChildrensHealthRoute: ChildrensHealthRoute,
+  ConditionsRoute: ConditionsRoute,
+  ContactRoute: ContactRoute,
+  CorrectionsPolicyRoute: CorrectionsPolicyRoute,
+  CountriesRoute: CountriesRoute,
+  EditorialPolicyRoute: EditorialPolicyRoute,
+  FactCheckingPolicyRoute: FactCheckingPolicyRoute,
+  HealthcareCostsRoute: HealthcareCostsRoute,
+  LifestyleRoute: LifestyleRoute,
+  MedicalDisclaimerRoute: MedicalDisclaimerRoute,
+  MedicalReviewPolicyRoute: MedicalReviewPolicyRoute,
+  MedicalReviewersRoute: MedicalReviewersRoute,
+  MensHealthRoute: MensHealthRoute,
+  MentalHealthRoute: MentalHealthRoute,
+  NewsRoute: NewsRoute,
+  NutritionRoute: NutritionRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
+  QuestionsRoute: QuestionsRoute,
+  SearchRoute: SearchRoute,
+  SeniorHealthRoute: SeniorHealthRoute,
+  SymptomsRoute: SymptomsRoute,
+  TermsRoute: TermsRoute,
+  TestsRoute: TestsRoute,
+  TreatmentsRoute: TreatmentsRoute,
+  WomensHealthRoute: WomensHealthRoute,
+  WriteForUsRoute: WriteForUsRoute,
+  AuthorsSlugRoute: AuthorsSlugRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  ConditionsConditionRoute: ConditionsConditionRoute,
+  CountriesCountryRoute: CountriesCountryRoute,
+  MedicalReviewersSlugRoute: MedicalReviewersSlugRoute,
+  QuestionsQuestionRoute: QuestionsQuestionRoute,
+  SymptomsSymptomRoute: SymptomsSymptomRoute,
+  TestsTestRoute: TestsTestRoute,
+  TreatmentsTreatmentRoute: TreatmentsTreatmentRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

@@ -1,0 +1,81 @@
+import { describe, it, expect } from "vitest";
+import drafts from "../../content/editorial-drafts.json";
+import { isPublishable, searchPublished, type Article } from "@/lib/publication";
+const sample: Article = {
+  title: "High blood pressure",
+  slug: "high-blood-pressure",
+  description: "Educational blood pressure overview",
+  category: "conditions",
+  status: "published",
+  author: "Test-only author",
+  publishedDate: "2026-11-30",
+  updatedDate: "2026-11-30",
+  featuredImage: "/test-only.jpg",
+  featuredImageAlt: "Test fixture",
+  references: [
+    { title: "Test-only source", url: "https://example.org/source", date: "2026-11-30" },
+  ],
+  sponsored: false,
+  sponsorName: "",
+  disclosure: "",
+  medicalReviewer: "",
+  reviewedDate: "",
+  language: "en",
+  country: "global",
+  readingTime: 3,
+  tags: ["hypertension"],
+  relatedArticles: [],
+  seoTitle: "High blood pressure",
+  seoDescription: "Educational overview",
+  canonicalUrl: "https://healthanswerhub.com/blog/high-blood-pressure/",
+  subcategory: "",
+  body: "A test fixture, not public medical content.",
+};
+describe("Editorial publication safeguards", () => {
+  it("creates exactly 30 initial draft entries", () => {
+    expect(drafts).toHaveLength(30);
+    expect(drafts.every((a) => a.status === "draft")).toBe(true);
+  });
+  it("excludes drafts from public search", () => {
+    expect(searchPublished([{ ...sample, status: "draft" }], "blood pressure")).toEqual([]);
+  });
+  it("excludes pending review articles from publication", () => {
+    expect(isPublishable({ ...sample, status: "pending-review" })).toBe(false);
+  });
+  it("excludes archived articles from publication", () => {
+    expect(isPublishable({ ...sample, status: "archived" })).toBe(false);
+  });
+  it("requires complete evidence before publishing", () => {
+    expect(isPublishable({ ...sample, references: [] })).toBe(false);
+    expect(isPublishable(sample)).toBe(true);
+  });
+  it("requires a disclosure and sponsor for sponsored content", () => {
+    expect(isPublishable({ ...sample, sponsored: true })).toBe(false);
+    expect(
+      isPublishable({
+        ...sample,
+        sponsored: true,
+        sponsorName: "Test sponsor",
+        disclosure: "Test sponsored disclosure",
+      }),
+    ).toBe(true);
+  });
+  it("requires a review date when a reviewer is assigned", () => {
+    expect(isPublishable({ ...sample, medicalReviewer: "Test reviewer" })).toBe(false);
+    expect(
+      isPublishable({ ...sample, medicalReviewer: "Test reviewer", reviewedDate: "2026-11-30" }),
+    ).toBe(true);
+  });
+  it("matches hypertension and high blood pressure synonyms", () => {
+    expect(searchPublished([sample], "hypertension").map((a) => a.slug)).toEqual([
+      "high-blood-pressure",
+    ]);
+  });
+  it("respects search category filters", () => {
+    expect(searchPublished([sample], "blood pressure", "tests")).toEqual([]);
+  });
+  it("requires an image and alt text", () => {
+    expect(isPublishable({ ...sample, featuredImage: "" })).toBe(false);
+    expect(isPublishable({ ...sample, featuredImageAlt: "" })).toBe(false);
+  });
+});

@@ -1,23 +1,38 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Home } from "@/components/health/discovery";
+import { pageHead, site } from "@/lib/site";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => {
+    const head = pageHead(
+      "/",
+      "Your Health Questions. Evidence-Based Answers.",
+      "Explore health conditions, symptoms, medical tests and healthy living with HealthAnswerHub, an independent global health publication.",
+    );
+    return {
+      ...head,
+      scripts: [
+        ...head.scripts,
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Organization",
+            name: site.name,
+            url: site.origin,
+          }),
+        },
+        {
+          type: "application/ld+json",
+          children: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "WebSite",
+            name: site.name,
+            url: site.origin,
+            inLanguage: "en",
+          }),
+        },
+      ],
+    };
+  },
+  component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

@@ -1,0 +1,82 @@
+export type Article = {
+  title: string;
+  slug: string;
+  description: string;
+  category: string;
+  status: "draft" | "pending-review" | "published" | "archived";
+  author: string;
+  publishedDate: string;
+  updatedDate: string;
+  featuredImage: string;
+  featuredImageAlt: string;
+  references: { title: string; url: string; date: string }[];
+  sponsored: boolean;
+  sponsorName: string;
+  disclosure: string;
+  medicalReviewer: string;
+  reviewedDate: string;
+  language: string;
+  country: string;
+  readingTime: number;
+  tags: string[];
+  relatedArticles: string[];
+  seoTitle: string;
+  seoDescription: string;
+  canonicalUrl: string;
+  subcategory: string;
+  body: string;
+};
+export function isPublishable(article: Article) {
+  return (
+    article.status === "published" &&
+    Boolean(
+      article.title.trim() &&
+      article.slug &&
+      article.description.trim() &&
+      article.body.trim() &&
+      article.author.trim() &&
+      article.featuredImage &&
+      article.featuredImageAlt &&
+      /^\d{4}-\d{2}-\d{2}$/.test(article.publishedDate) &&
+      article.canonicalUrl === `https://healthanswerhub.com/blog/${article.slug}/` &&
+      article.references.length &&
+      article.references.every((r) => r.title && r.url.startsWith("https://") && r.date) &&
+      (!article.medicalReviewer || article.reviewedDate) &&
+      (!article.sponsored || (article.sponsorName && article.disclosure)),
+    )
+  );
+}
+export function normalizeSearch(text: string) {
+  return text
+    .toLowerCase()
+    .replaceAll("hypertension", "high blood pressure")
+    .replaceAll("blood glucose", "blood sugar")
+    .replaceAll("nafld", "fatty liver")
+    .replaceAll("masld", "fatty liver")
+    .replaceAll("pcod", "pcos");
+}
+export function searchPublished(records: Article[], query: string, category = "all") {
+  const tokens = normalizeSearch(query).trim().split(/\s+/).filter(Boolean);
+  const articles = records
+    .filter(isPublishable)
+    .filter((a) => category === "all" || a.category === category);
+  if (!tokens.length) return articles;
+  return articles
+    .map((article) => ({
+      article,
+      score: tokens.reduce(
+        (score, token) =>
+          score +
+          (normalizeSearch(article.title).includes(token) ? 3 : 0) +
+          (normalizeSearch(
+            `${article.description} ${article.tags.join(" ")} ${article.body}`,
+          ).includes(token)
+            ? 1
+            : 0),
+        0,
+      ),
+    }))
+    .filter((r) => r.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map((r) => r.article);
+}
