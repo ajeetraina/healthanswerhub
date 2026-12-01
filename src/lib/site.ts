@@ -1,7 +1,7 @@
 export const site = {
   name: "HealthAnswerHub",
   origin: "https://healthanswerhub.com",
-  contactEmail: "",
+  contactEmail: "healthanswerhub@gmail.com",
   newsletterUrl: "",
   languages: ["English", "Hindi", "Spanish", "French", "Arabic", "German"],
 };
