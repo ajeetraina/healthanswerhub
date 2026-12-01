@@ -1429,3 +1429,180 @@ h2 {
     scroll-behavior: auto !important;
   }
 }
+
+/* Write for Us landing page */
+.wfu-hero {
+  background: var(--hero);
+  padding: 46px 0 50px;
+  text-align: center;
+}
+.wfu-hero h1 {
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.22;
+  max-width: 760px;
+  margin: 0 auto 16px;
+}
+.wfu-hero > .site-width > p {
+  font-size: 14px;
+  max-width: 640px;
+  margin: 0 auto;
+  color: var(--muted-foreground);
+}
+.wfu-cta {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+html {
+  scroll-behavior: smooth;
+}
+#submit {
+  scroll-margin-top: 24px;
+}
+.wfu-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.wfu-card {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 22px 20px;
+  background: var(--background);
+  transition:
+    transform 0.2s,
+    border-color 0.2s;
+}
+.wfu-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--primary);
+}
+.wfu-card-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+.wfu-card h3 {
+  font-size: 15px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.wfu-card p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.wfu-guidelines {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px 40px;
+}
+.wfu-guidelines li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.wfu-num {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 13px;
+  font-weight: 650;
+}
+.wfu-guidelines h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 6px;
+}
+.wfu-guidelines p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.wfu-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+.wfu-step {
+  border-top: 2px solid var(--primary);
+  padding-top: 16px;
+}
+.wfu-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+  font-size: 12px;
+  font-weight: 650;
+  margin-bottom: 12px;
+}
+.wfu-step h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 7px;
+}
+.wfu-step p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+.wfu-faq {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 40px;
+}
+.wfu-faq-item {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 18px 20px;
+}
+.wfu-faq-item h3 {
+  font-size: 14px;
+  font-weight: 650;
+  margin-bottom: 8px;
+}
+.wfu-faq-item p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.6;
+}
+@media (max-width: 1050px) {
+  .wfu-grid,
+  .wfu-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 700px) {
+  .wfu-hero h1 {
+    font-size: 28px;
+  }
+  .wfu-grid,
+  .wfu-steps,
+  .wfu-guidelines,
+  .wfu-faq {
+    grid-template-columns: 1fr;
+  }
+  .wfu-cta {
+    flex-direction: column;
+  }
+}

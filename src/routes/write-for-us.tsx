@@ -1,16 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GeneralPage, InquiryPage } from "@/components/health/pages";
+import { WriteForUsPage } from "@/components/health/pages";
 import { pageHead, pageTitles } from "@/lib/site";
 export const Route = createFileRoute("/write-for-us")({
   head: () =>
     pageHead(
       "/write-for-us",
       pageTitles["write-for-us"] ?? "Health information",
-      "Write for us at HealthAnswerHub. Explore our independent global health publication.",
+      "Write for HealthAnswerHub — contribute clear, evidence-based health articles to an independent global publication. Pitch your idea today.",
       false,
     ),
   component: Page,
 });
 function Page() {
-  return <InquiryPage />;
+  return <WriteForUsPage />;
 }

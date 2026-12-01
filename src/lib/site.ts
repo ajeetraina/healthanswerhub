@@ -45,6 +45,7 @@ export const nav = [
   ["Healthy Living", "/lifestyle"],
   ["Treatments", "/treatments"],
   ["Health Questions", "/questions"],
+  ["Blog", "/blog"],
   ["Health News", "/news"],
 ] as const;
 export const pageTitles: Record<string, string> = {

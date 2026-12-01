@@ -2,7 +2,20 @@ import { Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { ArrowRight, BookOpen, ChevronRight, Download, Search, ShieldCheck } from "lucide-react";
+import {
+  ArrowRight,
+  BadgeCheck,
+  BookOpen,
+  ChevronRight,
+  Download,
+  Globe2,
+  Leaf,
+  Microscope,
+  Search,
+  ShieldCheck,
+  Stethoscope,
+  Users,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TopicGrid, SearchBox } from "./discovery";
 import { countries, pageTitles, policies, site, slugify } from "@/lib/site";
@@ -236,6 +249,372 @@ export function SearchPage({
         </div>
       )}
     </main>
+  );
+}
+const writeBenefits = [
+  {
+    icon: Globe2,
+    title: "Reach an informed global audience",
+    text: "Your words reach readers actively searching for trustworthy, easy-to-understand health answers around the world.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "A credited byline",
+    text: "Every published contribution carries your name and professional credentials through a verified author profile.",
+  },
+  {
+    icon: ShieldCheck,
+    title: "Editorial & fact-check support",
+    text: "Our editors review structure, clarity and sourcing with you before anything is published.",
+  },
+  {
+    icon: Users,
+    title: "Join a growing community",
+    text: "Strong first contributions can lead to an ongoing role as a regular HealthAnswerHub contributor.",
+  },
+];
+const writeTopics = [
+  {
+    icon: Stethoscope,
+    title: "Condition & treatment explainers",
+    text: "Plain-language guides to conditions, symptoms and the treatment options people are searching for.",
+  },
+  {
+    icon: Microscope,
+    title: "Tests & diagnostics",
+    text: "What a medical test measures, why it is used and how to make sense of the results.",
+  },
+  {
+    icon: Leaf,
+    title: "Nutrition & healthy living",
+    text: "Practical, evidence-led guidance on food, movement, sleep and prevention.",
+  },
+  {
+    icon: Globe2,
+    title: "Global health perspectives",
+    text: "How healthcare, access and costs differ across countries and regions.",
+  },
+];
+const writeGuidelines = [
+  {
+    title: "Original and unpublished",
+    text: "Submit original work that has not appeared elsewhere. No AI-generated filler or spun content.",
+  },
+  {
+    title: "Evidence first",
+    text: "Support every health claim with authoritative sources — WHO, NHS, NIH or peer-reviewed research — and cite them clearly.",
+  },
+  {
+    title: "Clear and accessible",
+    text: "Aim for roughly 1,000–2,000 words in plain language, with a logical structure and helpful headings.",
+  },
+  {
+    title: "Accurate and current",
+    text: "Facts should be dated and verifiable. Flag anything that varies by country or clinical guideline.",
+  },
+  {
+    title: "Transparent credentials & disclosures",
+    text: "Share your real name, qualifications and any commercial relationships. We never invent reviewer status.",
+  },
+  {
+    title: "Responsible linking",
+    text: "At most one relevant, non-promotional link. No miracle cures, link schemes or unsupported supplement claims.",
+  },
+];
+const writeSteps = [
+  {
+    title: "Pitch your idea",
+    text: "Send a working title and a short angle so we can check it fits our readers.",
+  },
+  {
+    title: "Get the go-ahead",
+    text: "We confirm the scope, a suggested length and a rough timeline with you.",
+  },
+  {
+    title: "Draft together",
+    text: "Write your piece while our editors review sourcing, clarity and balance alongside you.",
+  },
+  {
+    title: "Publish with your byline",
+    text: "Approved articles go live with your credited profile, subject to editorial and evidence checks.",
+  },
+];
+const writeFaqs = [
+  {
+    q: "Do you pay for contributions?",
+    a: "We are an independent publication preparing for launch and do not currently offer payment. Contributors receive a credited byline and author profile.",
+  },
+  {
+    q: "Can I include a link to my site?",
+    a: "One relevant, non-promotional link is allowed and is no-follow by default. We do not sell do-follow backlinks.",
+  },
+  {
+    q: "How long until I hear back?",
+    a: "We review pitches as our editorial team grows, so response times may vary during launch.",
+  },
+  {
+    q: "Do you accept AI-generated articles?",
+    a: "No. Generated text is not a source of evidence and will not be published as original work.",
+  },
+  {
+    q: "Which topics are rejected?",
+    a: "Miracle cures, fake testimonials, unsupported medical claims, plagiarism and purely promotional pieces.",
+  },
+  {
+    q: "Does submitting guarantee publication?",
+    a: "No. Every contribution must meet independent editorial and evidence requirements before it can be published.",
+  },
+];
+export function WriteForUsPage() {
+  return (
+    <main id="main-content">
+      <section className="wfu-hero">
+        <div className="site-width">
+          <span className="hero-eyebrow">
+            <span /> WRITE FOR HEALTHANSWERHUB
+          </span>
+          <h1>Share your health expertise with a global audience</h1>
+          <p>
+            HealthAnswerHub welcomes doctors, researchers, dietitians and healthcare professionals
+            to contribute clear, evidence-based health writing. Pitch an idea and help readers
+            around the world understand their health a little better.
+          </p>
+          <div className="wfu-cta">
+            <Button asChild size="lg">
+              <a href="#submit">
+                Pitch Your Article <ArrowRight />
+              </a>
+            </Button>
+            <Button asChild variant="outline" size="lg">
+              <Link to="/editorial-policy">Read editorial standards</Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+      <div className="site-width">
+        <section className="content-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">WHY CONTRIBUTE</span>
+              <h2>Why write for HealthAnswerHub?</h2>
+            </div>
+          </div>
+          <div className="wfu-grid">
+            {writeBenefits.map(({ icon: Icon, title, text }) => (
+              <div className="wfu-card" key={title}>
+                <span className="wfu-card-icon">
+                  <Icon size={22} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="content-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">TOPICS WE PUBLISH</span>
+              <h2>What we are looking for</h2>
+            </div>
+          </div>
+          <div className="wfu-grid">
+            {writeTopics.map(({ icon: Icon, title, text }) => (
+              <div className="wfu-card" key={title}>
+                <span className="wfu-card-icon">
+                  <Icon size={22} />
+                </span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="content-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">OUR STANDARDS</span>
+              <h2>Editorial & medical guidelines</h2>
+            </div>
+            <Link className="text-link" to="/editorial-policy">
+              Full editorial policy <ArrowRight size={16} />
+            </Link>
+          </div>
+          <ol className="wfu-guidelines">
+            {writeGuidelines.map(({ title, text }, i) => (
+              <li key={title}>
+                <span className="wfu-num">{i + 1}</span>
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <section className="content-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">THE PROCESS</span>
+              <h2>How submission works</h2>
+            </div>
+          </div>
+          <div className="wfu-steps">
+            {writeSteps.map(({ title, text }, i) => (
+              <div className="wfu-step" key={title}>
+                <span className="wfu-step-num">{i + 1}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="content-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">GOOD TO KNOW</span>
+              <h2>Frequently asked questions</h2>
+            </div>
+          </div>
+          <div className="wfu-faq">
+            {writeFaqs.map(({ q, a }) => (
+              <div className="wfu-faq-item" key={q}>
+                <h3>{q}</h3>
+                <p>{a}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+        <section className="content-section" id="submit">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">KNOWLEDGE WORTH SHARING</span>
+              <h2>Pitch your article</h2>
+            </div>
+          </div>
+          <p className="page-lead">
+            Prepare your pitch below. No messages are stored or sent by this website.{" "}
+            {site.contactEmail
+              ? "Your email application will open; delivery is not confirmed here."
+              : "A submission address has not been configured yet, so you can download your prepared message to send yourself."}
+          </p>
+          <PitchForm />
+        </section>
+      </div>
+      <section className="contribute-band">
+        <div className="site-width">
+          <div>
+            <span className="eyebrow">SHARE YOUR EXPERTISE</span>
+            <h2>Ready to contribute?</h2>
+            <p>
+              Bring your perspective to a global health conversation. Editorial independence always
+              comes first.
+            </p>
+          </div>
+          <Button asChild size="lg">
+            <a href="#submit">
+              Pitch Your Article <ArrowRight />
+            </a>
+          </Button>
+        </div>
+      </section>
+    </main>
+  );
+}
+function PitchForm() {
+  const [prepared, setPrepared] = useState("");
+  function submit(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    const body = Array.from(data.entries())
+      .map(([name, value]) => `${name}: ${String(value)}`)
+      .join("\n\n");
+    setPrepared(body);
+    if (site.contactEmail) {
+      window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
+        "Editorial inquiry",
+      )}&body=${encodeURIComponent(body)}`;
+    }
+  }
+  function download() {
+    const blob = new Blob([prepared], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "healthanswerhub-pitch.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  return (
+    <form className="inquiry-form" onSubmit={submit}>
+      {[
+        "Full name",
+        "Email address",
+        "Professional designation",
+        "Website",
+        "Proposed article title",
+      ].map((t) => (
+        <label className="field" key={t}>
+          {t}
+          <input
+            name={t}
+            type={t === "Email address" ? "email" : t === "Website" ? "url" : "text"}
+            required={["Full name", "Email address", "Proposed article title"].includes(t)}
+          />
+        </label>
+      ))}
+      <label className="field">
+        Target category
+        <select name="Category">
+          {[
+            "Health conditions",
+            "Symptoms",
+            "Diagnostic tests",
+            "Treatments",
+            "Nutrition",
+            "Healthy living",
+            "Women’s health",
+            "Men’s health",
+            "Mental health",
+            "Senior care",
+            "Global health",
+          ].map((t) => (
+            <option key={t}>{t}</option>
+          ))}
+        </select>
+      </label>
+      {[
+        "Article summary or pitch",
+        "Relevant qualifications",
+        "Commercial relationships and disclosures",
+      ].map((t) => (
+        <label className="field wide-field" key={t}>
+          {t}
+          <textarea name={t} required={t === "Article summary or pitch"} />
+        </label>
+      ))}
+      <div className="wide-field">
+        <Button type="submit">
+          {site.contactEmail ? "Prepare email" : "Prepare pitch"} <ArrowRight />
+        </Button>
+        <p className="fine-print">Preparing a message does not send it or confirm delivery.</p>
+      </div>
+      {prepared && (
+        <div className="wide-field">
+          <div role="status" className="notice">
+            Message prepared, not sent.{" "}
+            {site.contactEmail
+              ? "Complete sending in your email application."
+              : "Delivery is unavailable until a contact address is configured."}
+          </div>
+          <div className="form-result">{prepared}</div>
+          <Button className="mt-4" variant="outline" type="button" onClick={download}>
+            <Download />
+            Download prepared message
+          </Button>
+        </div>
+      )}
+    </form>
   );
 }
 export function InquiryPage({

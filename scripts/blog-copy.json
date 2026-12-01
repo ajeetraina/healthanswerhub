@@ -1,0 +1,113 @@
+{
+  "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options": {
+    "description": "Understand fatty liver disease (NAFLD/MASLD): its causes, often-silent symptoms, grades, how it is diagnosed, how it progresses and ways to manage it.",
+    "seoDescription": "A clear guide to fatty liver disease causes, symptoms, grades, tests, treatment and when to see a doctor for better liver and metabolic health.",
+    "tags": [
+      "fatty liver",
+      "nafld",
+      "masld",
+      "liver health",
+      "metabolic syndrome",
+      "diagnosis",
+      "treatment"
+    ],
+    "readingTime": 6
+  },
+  "grade-1-grade-2-and-grade-3-fatty-liver-explained": {
+    "description": "What grade 1, 2 and 3 fatty liver mean on ultrasound, why grade measures fat not scarring, and what steps to take at each stage.",
+    "seoDescription": "Grade 1, 2 and 3 fatty liver explained: how ultrasound grading works, fat versus fibrosis, why it matters and what to do at each stage.",
+    "tags": ["fatty liver", "liver grades", "ultrasound", "steatosis", "fibrosis", "liver health"],
+    "readingTime": 5
+  },
+  "can-non-drinkers-develop-fatty-liver": {
+    "description": "Yes, non-drinkers can get fatty liver. Learn why metabolic fatty liver happens without alcohol, how it differs from alcohol-related disease and how to manage it.",
+    "seoDescription": "Can non-drinkers get fatty liver? Yes. Learn why non-alcoholic fatty liver happens, how it differs from alcohol-related disease and how to prevent it.",
+    "tags": [
+      "fatty liver",
+      "nafld",
+      "non-alcoholic",
+      "insulin resistance",
+      "liver health",
+      "prevention"
+    ],
+    "readingTime": 4
+  },
+  "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment": {
+    "description": "Understand what blood pressure readings mean, the BP categories, how hypertension is diagnosed, its risks, and how lifestyle and medication can control it.",
+    "seoDescription": "Learn what blood pressure readings mean, BP categories, how hypertension is diagnosed, its risks, and how lifestyle and medication control it.",
+    "tags": [
+      "high blood pressure",
+      "hypertension",
+      "blood pressure readings",
+      "heart health",
+      "systolic diastolic",
+      "cardiovascular risk"
+    ],
+    "readingTime": 6
+  },
+  "understanding-normal-blood-pressure-readings": {
+    "description": "What a normal blood pressure reading is, systolic vs diastolic, how to measure correctly at home, and why one high reading is not a diagnosis.",
+    "seoDescription": "What a normal blood pressure reading is, systolic vs diastolic, how to measure at home, and why one high reading is not a diagnosis.",
+    "tags": [
+      "normal blood pressure",
+      "blood pressure readings",
+      "home monitoring",
+      "systolic diastolic",
+      "white-coat hypertension",
+      "heart health"
+    ],
+    "readingTime": 4
+  },
+  "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options": {
+    "description": "How type 2 diabetes develops, its symptoms and risk factors, diagnostic blood tests and cutoffs, complications, and management options including remission.",
+    "seoDescription": "Type 2 diabetes explained: insulin resistance, symptoms, diagnosis tests and cutoffs, prediabetes, complications, lifestyle, medication and remission.",
+    "tags": [
+      "type 2 diabetes",
+      "blood sugar",
+      "insulin resistance",
+      "hba1c",
+      "prediabetes",
+      "diabetes management"
+    ],
+    "readingTime": 7
+  },
+  "hba1c-test-meaning-procedure-and-costs": {
+    "description": "What the HbA1c test measures, how the blood draw works with no fasting needed, result ranges in percent and mmol/mol, targets, accuracy factors and costs.",
+    "seoDescription": "HbA1c test explained: what it measures, the procedure, result ranges in % and mmol/mol, individualized targets, accuracy factors and cost variation.",
+    "tags": [
+      "hba1c",
+      "blood sugar",
+      "diabetes test",
+      "glycated haemoglobin",
+      "diabetes monitoring"
+    ],
+    "readingTime": 5
+  },
+  "insulin-resistance-meaning-symptoms-and-tests": {
+    "description": "What insulin resistance is, how it develops, its risk factors and silent signs, how it is assessed, and lifestyle changes that improve insulin sensitivity.",
+    "seoDescription": "Insulin resistance explained: how it develops, risk factors, signs like acanthosis nigricans, how it is assessed, and lifestyle changes that help.",
+    "tags": [
+      "insulin resistance",
+      "metabolic syndrome",
+      "prediabetes",
+      "homa-ir",
+      "fasting insulin",
+      "blood sugar"
+    ],
+    "readingTime": 5
+  },
+  "pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options": {
+    "description": "PCOS explained: PCOS vs PCOD terminology, symptoms, the role of insulin resistance, Rotterdam diagnostic criteria, fertility links and management options.",
+    "seoDescription": "PCOS explained: symptoms, PCOS vs PCOD, insulin resistance, Rotterdam criteria diagnosis, fertility links, long-term health and management options.",
+    "tags": [
+      "pcos",
+      "pcod",
+      "insulin resistance",
+      "fertility",
+      "irregular periods",
+      "rotterdam criteria",
+      "womens health"
+    ],
+    "readingTime": 8
+  }
+}

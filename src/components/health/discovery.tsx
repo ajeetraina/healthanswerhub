@@ -27,6 +27,7 @@ import { topics, countries, slugify } from "@/lib/site";
 import liver from "@/assets/liver-editorial.webp";
 import nutrition from "@/assets/nutrition-editorial.webp";
 import pressure from "@/assets/blood-pressure-editorial.webp";
+import { publishedArticles } from "@/lib/content";
 const icons = [
   Droplets,
   Heart,
@@ -121,6 +122,9 @@ function Heading({
   );
 }
 export function Home() {
+  const latestArticles = [...publishedArticles]
+    .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
+    .slice(0, 3);
   const queries = [
     "What is insulin resistance?",
     "What does HbA1c mean?",
@@ -382,19 +386,30 @@ export function Home() {
         </section>
         <section className="content-section">
           <Heading title="Latest from HealthAnswerHub" to="/blog" label="All articles" />
-          <div className="launch-empty">
-            <Leaf size={24} />
-            <div>
-              <h3>Good information is worth getting right.</h3>
-              <p>
-                Our first articles are in preparation. Only approved articles will be published
-                here.
-              </p>
+          {latestArticles.length > 0 ? (
+            <div className="question-grid">
+              {latestArticles.map((article) => (
+                <Link key={article.slug} to="/blog/$slug" params={{ slug: article.slug }}>
+                  <span>{article.title}</span>
+                  <ArrowRight size={16} />
+                </Link>
+              ))}
             </div>
-            <Link to="/editorial-policy" className="text-link">
-              Our standards <ArrowRight size={15} />
-            </Link>
-          </div>
+          ) : (
+            <div className="launch-empty">
+              <Leaf size={24} />
+              <div>
+                <h3>Good information is worth getting right.</h3>
+                <p>
+                  Our first articles are in preparation. Only approved articles will be published
+                  here.
+                </p>
+              </div>
+              <Link to="/editorial-policy" className="text-link">
+                Our standards <ArrowRight size={15} />
+              </Link>
+            </div>
+          )}
         </section>
       </div>
       <section className="contribute-band">

@@ -2,57 +2,108 @@
   {
     "title": "Fatty Liver Disease: Causes, Symptoms, Grades, Tests and Treatment Options",
     "slug": "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
-    "description": "",
-    "category": "fatty liver fatty liver",
+    "description": "Understand fatty liver disease (NAFLD/MASLD): its causes, often-silent symptoms, grades, how it is diagnosed, how it progresses and ways to manage it.",
+    "category": "liver-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "fatty liver",
+      "nafld",
+      "masld",
+      "liver health",
+      "metabolic syndrome",
+      "diagnosis",
+      "treatment"
+    ],
+    "featuredImage": "/images/liver-editorial.webp",
+    "featuredImageAlt": "Anatomical model of a human liver on a soft mint-green background",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-09-15",
+    "updatedDate": "2025-09-15",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 6,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Nonalcoholic Fatty Liver Disease (NAFLD) & NASH — NIDDK, National Institutes of Health",
+        "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash",
+        "date": "2025"
+      },
+      {
+        "title": "Non-alcoholic fatty liver disease (NAFLD) — NHS",
+        "url": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/",
+        "date": "2025"
+      },
+      {
+        "title": "Nonalcoholic fatty liver disease — Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/nonalcoholic-fatty-liver-disease/symptoms-causes/syc-20354567",
+        "date": "2025"
+      },
+      {
+        "title": "Fatty Liver Disease — Cleveland Clinic",
+        "url": "https://my.clevelandclinic.org/health/diseases/15831-fatty-liver-disease",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": [
+      "grade-1-grade-2-and-grade-3-fatty-liver-explained",
+      "can-non-drinkers-develop-fatty-liver"
+    ],
     "seoTitle": "Fatty Liver Disease: Causes, Symptoms, Grades, Tests and Treatment Options",
-    "seoDescription": "",
+    "seoDescription": "A clear guide to fatty liver disease causes, symptoms, grades, tests, treatment and when to see a doctor for better liver and metabolic health.",
     "canonicalUrl": "https://healthanswerhub.com/blog/fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
     "title": "Grade 1, Grade 2 and Grade 3 Fatty Liver Explained",
     "slug": "grade-1-grade-2-and-grade-3-fatty-liver-explained",
-    "description": "",
-    "category": "fatty liver fatty liver",
+    "description": "What grade 1, 2 and 3 fatty liver mean on ultrasound, why grade measures fat not scarring, and what steps to take at each stage.",
+    "category": "liver-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": ["fatty liver", "liver grades", "ultrasound", "steatosis", "fibrosis", "liver health"],
+    "featuredImage": "/images/liver-editorial.webp",
+    "featuredImageAlt": "Anatomical model of a human liver on a soft mint-green background",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-09-22",
+    "updatedDate": "2025-09-22",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 5,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Nonalcoholic Fatty Liver Disease (NAFLD) & NASH — NIDDK, National Institutes of Health",
+        "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash",
+        "date": "2025"
+      },
+      {
+        "title": "Non-alcoholic fatty liver disease (NAFLD) — NHS",
+        "url": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/",
+        "date": "2025"
+      },
+      {
+        "title": "Fatty Liver Disease — Cleveland Clinic",
+        "url": "https://my.clevelandclinic.org/health/diseases/15831-fatty-liver-disease",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": [
+      "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
+      "can-non-drinkers-develop-fatty-liver"
+    ],
     "seoTitle": "Grade 1, Grade 2 and Grade 3 Fatty Liver Explained",
-    "seoDescription": "",
+    "seoDescription": "Grade 1, 2 and 3 fatty liver explained: how ultrasound grading works, fat versus fibrosis, why it matters and what to do at each stage.",
     "canonicalUrl": "https://healthanswerhub.com/blog/grade-1-grade-2-and-grade-3-fatty-liver-explained/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
@@ -114,29 +165,55 @@
   {
     "title": "Can Non-Drinkers Develop Fatty Liver?",
     "slug": "can-non-drinkers-develop-fatty-liver",
-    "description": "",
-    "category": "fatty liver fatty liver",
+    "description": "Yes, non-drinkers can get fatty liver. Learn why metabolic fatty liver happens without alcohol, how it differs from alcohol-related disease and how to manage it.",
+    "category": "liver-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "fatty liver",
+      "nafld",
+      "non-alcoholic",
+      "insulin resistance",
+      "liver health",
+      "prevention"
+    ],
+    "featuredImage": "/images/liver-editorial.webp",
+    "featuredImageAlt": "Anatomical model of a human liver on a soft mint-green background",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-09-29",
+    "updatedDate": "2025-09-29",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 4,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Nonalcoholic Fatty Liver Disease (NAFLD) & NASH — NIDDK, National Institutes of Health",
+        "url": "https://www.niddk.nih.gov/health-information/liver-disease/nafld-nash",
+        "date": "2025"
+      },
+      {
+        "title": "Nonalcoholic fatty liver disease — Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/nonalcoholic-fatty-liver-disease/symptoms-causes/syc-20354567",
+        "date": "2025"
+      },
+      {
+        "title": "Non-alcoholic fatty liver disease (NAFLD) — NHS",
+        "url": "https://www.nhs.uk/conditions/non-alcoholic-fatty-liver-disease/",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": [
+      "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
+      "grade-1-grade-2-and-grade-3-fatty-liver-explained"
+    ],
     "seoTitle": "Can Non-Drinkers Develop Fatty Liver?",
-    "seoDescription": "",
+    "seoDescription": "Can non-drinkers get fatty liver? Yes. Learn why non-alcoholic fatty liver happens, how it differs from alcohol-related disease and how to prevent it.",
     "canonicalUrl": "https://healthanswerhub.com/blog/can-non-drinkers-develop-fatty-liver/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
@@ -170,29 +247,60 @@
   {
     "title": "Type 2 Diabetes: Symptoms, Blood Sugar, Diagnosis and Healthcare Options",
     "slug": "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
-    "description": "",
+    "description": "How type 2 diabetes develops, its symptoms and risk factors, diagnostic blood tests and cutoffs, complications, and management options including remission.",
     "category": "diabetes",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "type 2 diabetes",
+      "blood sugar",
+      "insulin resistance",
+      "hba1c",
+      "prediabetes",
+      "diabetes management"
+    ],
+    "featuredImage": "/images/nutrition-editorial.webp",
+    "featuredImageAlt": "Whole grains, leafy greens, avocado and fresh berries arranged on a table",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-10-20",
+    "updatedDate": "2025-10-20",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 7,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Diabetes — World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "date": "2025"
+      },
+      {
+        "title": "Type 2 diabetes — NHS",
+        "url": "https://www.nhs.uk/conditions/type-2-diabetes/",
+        "date": "2025"
+      },
+      {
+        "title": "About Type 2 Diabetes — Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/diabetes/about/about-type-2-diabetes.html",
+        "date": "2025"
+      },
+      {
+        "title": "Diagnosis — American Diabetes Association",
+        "url": "https://diabetes.org/about-diabetes/diagnosis",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": [
+      "hba1c-test-meaning-procedure-and-costs",
+      "insulin-resistance-meaning-symptoms-and-tests"
+    ],
     "seoTitle": "Type 2 Diabetes: Symptoms, Blood Sugar, Diagnosis and Healthcare Options",
-    "seoDescription": "",
+    "seoDescription": "Type 2 diabetes explained: insulin resistance, symptoms, diagnosis tests and cutoffs, prediabetes, complications, lifestyle, medication and remission.",
     "canonicalUrl": "https://healthanswerhub.com/blog/type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
@@ -254,29 +362,54 @@
   {
     "title": "HbA1c Test: Meaning, Procedure and Costs",
     "slug": "hba1c-test-meaning-procedure-and-costs",
-    "description": "",
+    "description": "What the HbA1c test measures, how the blood draw works with no fasting needed, result ranges in percent and mmol/mol, targets, accuracy factors and costs.",
     "category": "diabetes",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "hba1c",
+      "blood sugar",
+      "diabetes test",
+      "glycated haemoglobin",
+      "diabetes monitoring"
+    ],
+    "featuredImage": "/images/nutrition-editorial.webp",
+    "featuredImageAlt": "Whole grains, leafy greens, avocado and fresh berries arranged on a table",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-10-27",
+    "updatedDate": "2025-10-27",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 5,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "The A1C Test & Diabetes — NIDDK, National Institutes of Health",
+        "url": "https://www.niddk.nih.gov/health-information/diagnostic-tests/a1c-test",
+        "date": "2025"
+      },
+      {
+        "title": "Understanding A1C — American Diabetes Association",
+        "url": "https://diabetes.org/about-diabetes/a1c",
+        "date": "2025"
+      },
+      {
+        "title": "Type 2 diabetes — NHS",
+        "url": "https://www.nhs.uk/conditions/type-2-diabetes/",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": [
+      "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
+      "insulin-resistance-meaning-symptoms-and-tests"
+    ],
     "seoTitle": "HbA1c Test: Meaning, Procedure and Costs",
-    "seoDescription": "",
+    "seoDescription": "HbA1c test explained: what it measures, the procedure, result ranges in % and mmol/mol, individualized targets, accuracy factors and cost variation.",
     "canonicalUrl": "https://healthanswerhub.com/blog/hba1c-test-meaning-procedure-and-costs/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
@@ -366,29 +499,55 @@
   {
     "title": "Insulin Resistance: Meaning, Symptoms and Tests",
     "slug": "insulin-resistance-meaning-symptoms-and-tests",
-    "description": "",
-    "category": "obesity and metabolic health",
+    "description": "What insulin resistance is, how it develops, its risk factors and silent signs, how it is assessed, and lifestyle changes that improve insulin sensitivity.",
+    "category": "metabolic-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "insulin resistance",
+      "metabolic syndrome",
+      "prediabetes",
+      "homa-ir",
+      "fasting insulin",
+      "blood sugar"
+    ],
+    "featuredImage": "/images/nutrition-editorial.webp",
+    "featuredImageAlt": "Whole grains, leafy greens, avocado and fresh berries arranged on a table",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-11-03",
+    "updatedDate": "2025-11-03",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 5,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Insulin Resistance & Prediabetes — NIDDK, National Institutes of Health",
+        "url": "https://www.niddk.nih.gov/health-information/diabetes/overview/what-is-diabetes/prediabetes-insulin-resistance",
+        "date": "2025"
+      },
+      {
+        "title": "Insulin Resistance — Cleveland Clinic",
+        "url": "https://my.clevelandclinic.org/health/diseases/22206-insulin-resistance",
+        "date": "2025"
+      },
+      {
+        "title": "Diabetes — World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/diabetes",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": [
+      "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
+      "pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options"
+    ],
     "seoTitle": "Insulin Resistance: Meaning, Symptoms and Tests",
-    "seoDescription": "",
+    "seoDescription": "Insulin resistance explained: how it develops, risk factors, signs like acanthosis nigricans, how it is assessed, and lifestyle changes that help.",
     "canonicalUrl": "https://healthanswerhub.com/blog/insulin-resistance-meaning-symptoms-and-tests/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
@@ -506,29 +665,53 @@
   {
     "title": "PCOS and PCOD: Symptoms, Diagnosis, Fertility and Treatment Options",
     "slug": "pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options",
-    "description": "",
-    "category": "pcos and pcod",
+    "description": "PCOS explained: PCOS vs PCOD terminology, symptoms, the role of insulin resistance, Rotterdam diagnostic criteria, fertility links and management options.",
+    "category": "womens-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "pcos",
+      "pcod",
+      "insulin resistance",
+      "fertility",
+      "irregular periods",
+      "rotterdam criteria",
+      "womens health"
+    ],
+    "featuredImage": "/images/nutrition-editorial.webp",
+    "featuredImageAlt": "Whole grains, leafy greens, avocado and fresh berries arranged on a table",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-11-10",
+    "updatedDate": "2025-11-10",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 8,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Polycystic ovary syndrome — World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome",
+        "date": "2025"
+      },
+      {
+        "title": "Polycystic ovary syndrome (PCOS) — NHS",
+        "url": "https://www.nhs.uk/conditions/polycystic-ovary-syndrome-pcos/",
+        "date": "2025"
+      },
+      {
+        "title": "Polycystic ovary syndrome (PCOS) — Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/pcos/symptoms-causes/syc-20353439",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": ["insulin-resistance-meaning-symptoms-and-tests"],
     "seoTitle": "PCOS and PCOD: Symptoms, Diagnosis, Fertility and Treatment Options",
-    "seoDescription": "",
+    "seoDescription": "PCOS explained: symptoms, PCOS vs PCOD, insulin resistance, Rotterdam criteria diagnosis, fertility links, long-term health and management options.",
     "canonicalUrl": "https://healthanswerhub.com/blog/pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
@@ -674,57 +857,108 @@
   {
     "title": "High Blood Pressure: Understanding BP Readings, Diagnosis and Treatment",
     "slug": "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment",
-    "description": "",
-    "category": "hypertension",
+    "description": "Understand what blood pressure readings mean, the BP categories, how hypertension is diagnosed, its risks, and how lifestyle and medication can control it.",
+    "category": "heart-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "high blood pressure",
+      "hypertension",
+      "blood pressure readings",
+      "heart health",
+      "systolic diastolic",
+      "cardiovascular risk"
+    ],
+    "featuredImage": "/images/blood-pressure-editorial.webp",
+    "featuredImageAlt": "A digital blood pressure monitor beside an anatomical heart model",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-10-06",
+    "updatedDate": "2025-10-06",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 6,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Hypertension — World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/hypertension",
+        "date": "2025"
+      },
+      {
+        "title": "High blood pressure (hypertension) — NHS",
+        "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+        "date": "2025"
+      },
+      {
+        "title": "About High Blood Pressure — Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+        "date": "2025"
+      },
+      {
+        "title": "Understanding Blood Pressure Readings — American Heart Association",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": ["understanding-normal-blood-pressure-readings"],
     "seoTitle": "High Blood Pressure: Understanding BP Readings, Diagnosis and Treatment",
-    "seoDescription": "",
+    "seoDescription": "Learn what blood pressure readings mean, BP categories, how hypertension is diagnosed, its risks, and how lifestyle and medication control it.",
     "canonicalUrl": "https://healthanswerhub.com/blog/high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
     "title": "Understanding Normal Blood Pressure Readings",
     "slug": "understanding-normal-blood-pressure-readings",
-    "description": "",
-    "category": "hypertension",
+    "description": "What a normal blood pressure reading is, systolic vs diastolic, how to measure correctly at home, and why one high reading is not a diagnosis.",
+    "category": "heart-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "normal blood pressure",
+      "blood pressure readings",
+      "home monitoring",
+      "systolic diastolic",
+      "white-coat hypertension",
+      "heart health"
+    ],
+    "featuredImage": "/images/blood-pressure-editorial.webp",
+    "featuredImageAlt": "A digital blood pressure monitor beside an anatomical heart model",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2025-10-13",
+    "updatedDate": "2025-10-13",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 4,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Understanding Blood Pressure Readings — American Heart Association",
+        "url": "https://www.heart.org/en/health-topics/high-blood-pressure/understanding-blood-pressure-readings",
+        "date": "2025"
+      },
+      {
+        "title": "High blood pressure (hypertension) — NHS",
+        "url": "https://www.nhs.uk/conditions/high-blood-pressure-hypertension/",
+        "date": "2025"
+      },
+      {
+        "title": "About High Blood Pressure — Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/high-blood-pressure/about/index.html",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": ["high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment"],
     "seoTitle": "Understanding Normal Blood Pressure Readings",
-    "seoDescription": "",
+    "seoDescription": "What a normal blood pressure reading is, systolic vs diastolic, how to measure at home, and why one high reading is not a diagnosis.",
     "canonicalUrl": "https://healthanswerhub.com/blog/understanding-normal-blood-pressure-readings/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
