@@ -609,6 +609,193 @@ h2 {
 .age-grid > a > svg:last-child {
   margin-left: auto;
 }
+.gi-band {
+  padding: 46px 0 50px;
+  background:
+    radial-gradient(circle at 12% 0%, var(--accent), transparent 42%),
+    radial-gradient(circle at 88% 100%, var(--soft-coral), transparent 45%), var(--muted);
+  border-block: 1px solid var(--border);
+}
+.gi-header {
+  text-align: center;
+  max-width: 620px;
+  margin: 0 auto 30px;
+}
+.gi-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--primary);
+  background: var(--background);
+  border: 1px solid var(--border);
+  padding: 6px 13px;
+  border-radius: 999px;
+  margin-bottom: 15px;
+}
+.gi-header h2 {
+  font-size: 30px;
+  line-height: 1.15;
+  margin-bottom: 9px;
+}
+.gi-header p {
+  font-size: 13px;
+  color: var(--muted-foreground);
+  font-weight: 500;
+}
+.gi-columns {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.gi-col {
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-search);
+}
+.gi-col-head {
+  padding: 18px 20px 16px;
+  color: #fff;
+  text-align: center;
+}
+.gi-low .gi-col-head {
+  background: linear-gradient(160deg, oklch(0.62 0.15 150), oklch(0.5 0.14 150));
+}
+.gi-medium .gi-col-head {
+  background: linear-gradient(160deg, oklch(0.78 0.16 75), oklch(0.68 0.16 65));
+}
+.gi-high .gi-col-head {
+  background: linear-gradient(160deg, oklch(0.63 0.2 28), oklch(0.55 0.2 25));
+}
+.gi-col-head h3 {
+  font-size: 19px;
+  color: #fff;
+  margin-bottom: 3px;
+}
+.gi-range {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  opacity: 0.92;
+}
+.gi-note {
+  display: block;
+  font-size: 10px;
+  margin-top: 8px;
+  opacity: 0.9;
+  line-height: 1.35;
+}
+.gi-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+.gi-list li {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 9px 20px;
+  border-top: 1px solid var(--border);
+  font-size: 13px;
+}
+.gi-list li:first-child {
+  border-top: none;
+}
+.gi-fruit {
+  font-size: 18px;
+  width: 24px;
+  text-align: center;
+  flex-shrink: 0;
+}
+.gi-name {
+  flex: 1;
+  font-weight: 500;
+  color: var(--foreground);
+}
+.gi-value {
+  font-weight: 800;
+  font-size: 15px;
+  min-width: 42px;
+  text-align: right;
+}
+.gi-low .gi-value {
+  color: oklch(0.5 0.14 150);
+}
+.gi-medium .gi-value {
+  color: oklch(0.6 0.16 65);
+}
+.gi-high .gi-value {
+  color: oklch(0.55 0.2 25);
+}
+.gi-disclaimer {
+  display: flex;
+  margin: 24px auto 0;
+  max-width: 760px;
+  text-align: center;
+  justify-content: center;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  line-height: 1.5;
+}
+.gi-tips {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 26px;
+}
+.gi-tip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 11px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--foreground);
+  line-height: 1.4;
+}
+.gi-tip-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--primary);
+}
+.gi-footer {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 28px;
+  background: var(--background);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: 10px;
+  padding: 16px 20px;
+}
+.gi-footer > svg {
+  color: var(--primary);
+  flex-shrink: 0;
+}
+.gi-footer p {
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+.gi-footer strong {
+  color: var(--foreground);
+}
 .living-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -994,6 +1181,10 @@ h2 {
   .topic-grid {
     grid-template-columns: repeat(4, 1fr);
   }
+  .gi-tips {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
   .editorial-grid {
     gap: 23px;
   }
@@ -1269,6 +1460,20 @@ h2 {
   }
   .age-grid h3 {
     font-size: 10px;
+  }
+  .gi-band {
+    padding: 32px 0 36px;
+  }
+  .gi-header h2 {
+    font-size: 24px;
+  }
+  .gi-columns {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .gi-tips {
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
   }
   .age-grid > a {
     gap: 9px;

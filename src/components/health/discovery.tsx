@@ -3,14 +3,17 @@ import { useState, type FormEvent } from "react";
 import {
   ArrowRight,
   Activity,
+  Apple,
   Baby,
   Bone,
   Brain,
   ChevronRight,
   CircleHelp,
   Droplets,
+  GlassWater,
   Heart,
   Leaf,
+  Nut,
   PersonStanding,
   Ribbon,
   Scale,
@@ -19,6 +22,7 @@ import {
   Stethoscope,
   Sun,
   TestTube2,
+  Timer,
   Users,
   Wind,
 } from "lucide-react";
@@ -119,6 +123,127 @@ function Heading({
         <ArrowRight size={16} />
       </Link>
     </div>
+  );
+}
+const glycemicGroups = [
+  {
+    tone: "low",
+    label: "Low GI",
+    range: "GI ≤ 55",
+    note: "Better choice — supports steadier blood sugar",
+    fruits: [
+      { emoji: "🥑", name: "Avocado", gi: "15" },
+      { emoji: "🍒", name: "Cherries", gi: "22" },
+      { emoji: "🍑", name: "Plum", gi: "24" },
+      { emoji: "🍊", name: "Grapefruit", gi: "25" },
+      { emoji: "🫐", name: "Berries", gi: "25–40" },
+      { emoji: "🍈", name: "Guava", gi: "31" },
+      { emoji: "🍑", name: "Apricot", gi: "32" },
+      { emoji: "🍎", name: "Apple", gi: "36" },
+      { emoji: "🍐", name: "Pear", gi: "38" },
+      { emoji: "🍑", name: "Peach", gi: "42" },
+      { emoji: "🍊", name: "Orange", gi: "43" },
+      { emoji: "🥝", name: "Kiwi", gi: "47" },
+    ],
+  },
+  {
+    tone: "medium",
+    label: "Medium GI",
+    range: "GI 56 – 69",
+    note: "Enjoy in moderation",
+    fruits: [
+      { emoji: "🥭", name: "Mango", gi: "56" },
+      { emoji: "🍈", name: "Papaya", gi: "58" },
+      { emoji: "🍍", name: "Pineapple", gi: "59" },
+      { emoji: "🟣", name: "Figs (Anjeer)", gi: "61" },
+      { emoji: "🔴", name: "Pomegranate", gi: "61" },
+      { emoji: "🍌", name: "Banana", gi: "62" },
+      { emoji: "🍇", name: "Raisins", gi: "64" },
+      { emoji: "🍈", name: "Muskmelon", gi: "65" },
+      { emoji: "🍒", name: "Lychee", gi: "66" },
+    ],
+  },
+  {
+    tone: "high",
+    label: "High GI",
+    range: "GI ≥ 70",
+    note: "Limit intake — may spike blood sugar quickly",
+    fruits: [
+      { emoji: "🧡", name: "Persimmon", gi: "70" },
+      { emoji: "🍑", name: "Dried Apricots", gi: "70" },
+      { emoji: "🍉", name: "Watermelon", gi: "72" },
+      { emoji: "🤍", name: "Longan", gi: "72" },
+      { emoji: "🍇", name: "Grapes", gi: "73" },
+      { emoji: "🍈", name: "Jackfruit", gi: "75" },
+      { emoji: "🍌", name: "Ripe Banana", gi: "83" },
+      { emoji: "🌴", name: "Dried Dates", gi: "101" },
+      { emoji: "🫐", name: "Dates", gi: "103" },
+    ],
+  },
+] as const;
+const glycemicTips = [
+  { icon: Scale, text: "Choose low GI fruits daily" },
+  { icon: Timer, text: "Control portions — one small fruit at a time" },
+  { icon: Apple, text: "Eat whole fruits, not juices" },
+  { icon: Nut, text: "Combine with nuts, seeds or yogurt" },
+  { icon: GlassWater, text: "Stay hydrated and stay active" },
+];
+function GlycemicIndexBand() {
+  return (
+    <section className="gi-band">
+      <div className="site-width">
+        <div className="gi-header">
+          <span className="gi-badge">
+            <Droplets size={15} /> SMART EATING GUIDE
+          </span>
+          <h2>Fruits by Glycemic Index (GI)</h2>
+          <p>Choose smart. Eat right. Manage blood sugar better.</p>
+        </div>
+        <div className="gi-columns">
+          {glycemicGroups.map((group) => (
+            <div className={`gi-col gi-${group.tone}`} key={group.label}>
+              <div className="gi-col-head">
+                <h3>{group.label}</h3>
+                <span className="gi-range">{group.range}</span>
+                <span className="gi-note">{group.note}</span>
+              </div>
+              <ul className="gi-list">
+                {group.fruits.map((fruit) => (
+                  <li key={fruit.name}>
+                    <span className="gi-fruit" aria-hidden="true">
+                      {fruit.emoji}
+                    </span>
+                    <span className="gi-name">{fruit.name}</span>
+                    <span className="gi-value">{fruit.gi}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+        <p className="gi-disclaimer">
+          GI can vary with ripeness, portion size and preparation. Pair fruits with protein, healthy
+          fats or fibre for better blood sugar control.
+        </p>
+        <div className="gi-tips">
+          {glycemicTips.map(({ icon: Icon, text }) => (
+            <div className="gi-tip" key={text}>
+              <span className="gi-tip-icon">
+                <Icon size={20} />
+              </span>
+              <span>{text}</span>
+            </div>
+          ))}
+        </div>
+        <div className="gi-footer">
+          <ShieldCheck size={20} />
+          <p>
+            <strong>Right fruits. Right portions. Better health.</strong> Educational information
+            only — not medical advice. Ask your clinician about your individual needs.
+          </p>
+        </div>
+      </div>
+    </section>
   );
 }
 export function Home() {
@@ -314,6 +439,7 @@ export function Home() {
           </div>
         </div>
       </section>
+      <GlycemicIndexBand />
       <div className="site-width">
         <section className="content-section">
           <Heading title="Health at every stage of life" to="/lifestyle" />
