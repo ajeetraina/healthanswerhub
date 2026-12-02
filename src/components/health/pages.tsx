@@ -498,6 +498,12 @@ export function WriteForUsPage() {
               ? "Your email application will open; delivery is not confirmed here."
               : "A submission address has not been configured yet, so you can download your prepared message to send yourself."}
           </p>
+          {site.contactEmail && (
+            <p className="page-lead">
+              You can also email us directly at{" "}
+              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+            </p>
+          )}
           <PitchForm />
         </section>
       </div>
