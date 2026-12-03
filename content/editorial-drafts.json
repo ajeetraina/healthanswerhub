@@ -65,7 +65,14 @@
     "description": "What grade 1, 2 and 3 fatty liver mean on ultrasound, why grade measures fat not scarring, and what steps to take at each stage.",
     "category": "liver-health",
     "subcategory": "",
-    "tags": ["fatty liver", "liver grades", "ultrasound", "steatosis", "fibrosis", "liver health"],
+    "tags": [
+      "fatty liver",
+      "liver grades",
+      "ultrasound",
+      "steatosis",
+      "fibrosis",
+      "liver health"
+    ],
     "featuredImage": "/images/liver-editorial.webp",
     "featuredImageAlt": "Anatomical model of a human liver on a soft mint-green background",
     "author": "HealthAnswerHub Editorial Team",
@@ -704,7 +711,9 @@
         "date": "2025"
       }
     ],
-    "relatedArticles": ["insulin-resistance-meaning-symptoms-and-tests"],
+    "relatedArticles": [
+      "insulin-resistance-meaning-symptoms-and-tests"
+    ],
     "seoTitle": "PCOS and PCOD: Symptoms, Diagnosis, Fertility and Treatment Options",
     "seoDescription": "PCOS explained: symptoms, PCOS vs PCOD, insulin resistance, Rotterdam criteria diagnosis, fertility links, long-term health and management options.",
     "canonicalUrl": "https://healthanswerhub.com/blog/pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options/",
@@ -900,7 +909,9 @@
         "date": "2025"
       }
     ],
-    "relatedArticles": ["understanding-normal-blood-pressure-readings"],
+    "relatedArticles": [
+      "understanding-normal-blood-pressure-readings"
+    ],
     "seoTitle": "High Blood Pressure: Understanding BP Readings, Diagnosis and Treatment",
     "seoDescription": "Learn what blood pressure readings mean, BP categories, how hypertension is diagnosed, its risks, and how lifestyle and medication control it.",
     "canonicalUrl": "https://healthanswerhub.com/blog/high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment/",
@@ -951,7 +962,9 @@
         "date": "2025"
       }
     ],
-    "relatedArticles": ["high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment"],
+    "relatedArticles": [
+      "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment"
+    ],
     "seoTitle": "Understanding Normal Blood Pressure Readings",
     "seoDescription": "What a normal blood pressure reading is, systolic vs diastolic, how to measure at home, and why one high reading is not a diagnosis.",
     "canonicalUrl": "https://healthanswerhub.com/blog/understanding-normal-blood-pressure-readings/",
@@ -1071,6 +1084,66 @@
     "sponsorName": "",
     "disclosure": "",
     "status": "draft",
+    "body": ""
+  },
+  {
+    "title": "Diabetes Diet: Foods to Eat and Answers to Common Questions",
+    "slug": "diabetes-diet-foods-to-eat-and-common-questions",
+    "description": "A practical guide to what people with diabetes can eat, foods to limit, and clear answers to the questions most often searched about diabetes.",
+    "category": "diabetes",
+    "subcategory": "",
+    "tags": [
+      "diabetes",
+      "diabetes diet",
+      "foods to eat",
+      "blood sugar",
+      "nutrition",
+      "type 2 diabetes",
+      "healthy eating"
+    ],
+    "featuredImage": "/images/nutrition-editorial.webp",
+    "featuredImageAlt": "Fresh vegetables, whole grains and fruit arranged on a soft background",
+    "author": "HealthAnswerHub Editorial Team",
+    "medicalReviewer": "",
+    "publishedDate": "2026-12-03",
+    "updatedDate": "2026-12-03",
+    "reviewedDate": "",
+    "readingTime": 7,
+    "language": "en",
+    "country": "global",
+    "references": [
+      {
+        "title": "Diabetes meal planning — Centers for Disease Control and Prevention (CDC)",
+        "url": "https://www.cdc.gov/diabetes/healthy-eating/diabetes-meal-planning.html",
+        "date": "2025"
+      },
+      {
+        "title": "Eating well with diabetes — American Diabetes Association (ADA)",
+        "url": "https://diabetes.org/food-nutrition",
+        "date": "2025"
+      },
+      {
+        "title": "Diabetes and healthy eating — NHS",
+        "url": "https://www.nhs.uk/conditions/type-2-diabetes/food-and-keeping-active/",
+        "date": "2025"
+      },
+      {
+        "title": "Diabetes diet: Create your healthy-eating plan — Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/diabetes/in-depth/diabetes-diet/art-20044295",
+        "date": "2025"
+      }
+    ],
+    "relatedArticles": [
+      "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
+      "hba1c-test-meaning-procedure-and-costs"
+    ],
+    "seoTitle": "Diabetes Diet: Foods to Eat and Common Questions Answered",
+    "seoDescription": "What to eat with diabetes, foods to limit, and clear answers to the most-searched diabetes questions, in a simple guide with a foods-to-eat table.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/diabetes-diet-foods-to-eat-and-common-questions/",
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "status": "published",
     "body": ""
   }
 ]
