@@ -39,12 +39,11 @@ export const slugify = (value: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 export const nav = [
-  ["Health Conditions", "/conditions"],
+  ["Conditions", "/conditions"],
   ["Symptoms", "/symptoms"],
-  ["Medical Tests", "/tests"],
-  ["Medicines", "/medicines"],
+  ["Tests", "/tests"],
   ["Nutrition", "/nutrition"],
-  ["Health Tools", "/tools"],
+  ["Tools", "/tools"],
   ["Articles", "/blog"],
 ] as const;
 export const pageTitles: Record<string, string> = {

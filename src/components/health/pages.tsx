@@ -3,13 +3,18 @@ import { useState, type FormEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
+  ArrowLeft,
   ArrowRight,
   BadgeCheck,
   BookOpen,
+  Check,
+  ChevronDown,
   ChevronRight,
+  Copy,
   Download,
   Globe2,
   Leaf,
+  Mail,
   Microscope,
   Search,
   ShieldCheck,
@@ -547,14 +552,7 @@ export function WriteForUsPage() {
               <h2>Frequently asked questions</h2>
             </div>
           </div>
-          <div className="wfu-faq">
-            {writeFaqs.map(({ q, a }) => (
-              <div className="wfu-faq-item" key={q}>
-                <h3>{q}</h3>
-                <p>{a}</p>
-              </div>
-            ))}
-          </div>
+          <WriteFaq />
         </section>
         <section className="content-section" id="submit">
           <div className="section-heading">
@@ -564,20 +562,10 @@ export function WriteForUsPage() {
             </div>
           </div>
           <p className="page-lead">
-            Have an idea? Email us your pitch with a short summary, your proposed title and your
-            qualifications, and our editors will get back to you.
+            Build your pitch in three quick steps. We put it together as an email and open it in your
+            own email app — nothing is sent or stored by this website.
           </p>
-          <div className="wfu-cta">
-            <Button asChild size="lg">
-              <a
-                href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(
-                  "Editorial inquiry",
-                )}`}
-              >
-                Email us at {site.contactEmail} <ArrowRight />
-              </a>
-            </Button>
-          </div>
+          <PitchBuilder />
         </section>
       </div>
       <section className="contribute-band">
@@ -598,6 +586,228 @@ export function WriteForUsPage() {
         </div>
       </section>
     </main>
+  );
+}
+function WriteFaq() {
+  const [open, setOpen] = useState(0);
+  return (
+    <div className="wfu-accordion">
+      {writeFaqs.map(({ q, a }, i) => {
+        const isOpen = open === i;
+        return (
+          <div className={`wfu-acc-item${isOpen ? " open" : ""}`} key={q}>
+            <button
+              type="button"
+              className="wfu-acc-q"
+              aria-expanded={isOpen}
+              onClick={() => setOpen(isOpen ? -1 : i)}
+            >
+              <span>{q}</span>
+              <ChevronDown size={18} className="wfu-acc-chevron" />
+            </button>
+            {isOpen && <p className="wfu-acc-a">{a}</p>}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+const pitchTopics = [
+  "Conditions & symptoms",
+  "Diagnostic tests",
+  "Treatments & medicines",
+  "Nutrition & diet",
+  "Mental health",
+  "Women’s health",
+  "Healthy living & prevention",
+  "Global & public health",
+];
+function PitchBuilder() {
+  const [step, setStep] = useState(0);
+  const [topic, setTopic] = useState("");
+  const [title, setTitle] = useState("");
+  const [pitch, setPitch] = useState("");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [creds, setCreds] = useState("");
+  const [copied, setCopied] = useState(false);
+  const labels = ["Topic", "Your article", "About you"];
+  const last = labels.length - 1;
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const canAdvance =
+    step === 0
+      ? Boolean(topic)
+      : step === 1
+        ? Boolean(title.trim() && pitch.trim())
+        : Boolean(name.trim() && emailValid);
+  const subject = `Article pitch${title.trim() ? `: ${title.trim()}` : ""}`;
+  const body = [
+    "Hello HealthAnswerHub editorial team,",
+    "",
+    "I would like to pitch an article for your consideration.",
+    "",
+    `Topic area: ${topic || "—"}`,
+    `Working title: ${title.trim() || "—"}`,
+    "",
+    "Pitch / angle:",
+    pitch.trim() || "—",
+    "",
+    `About me: ${name.trim() || "—"}${creds.trim() ? ` — ${creds.trim()}` : ""}`,
+    `Reply to: ${email.trim() || "—"}`,
+  ].join("\n");
+  const mailto = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(body)}`;
+  function go(delta: number) {
+    setCopied(false);
+    setStep((s) => Math.min(Math.max(s + delta, 0), last));
+  }
+  function copy() {
+    const text = `To: ${site.contactEmail}\nSubject: ${subject}\n\n${body}`;
+    navigator.clipboard
+      ?.writeText(text)
+      .then(() => setCopied(true))
+      .catch(() => setCopied(false));
+  }
+  return (
+    <div className="pitch-builder">
+      <div className="pb-form">
+        <ol className="pb-steps">
+          {labels.map((l, i) => (
+            <li key={l} className={i === step ? "active" : i < step ? "done" : ""}>
+              <span className="pb-dot">{i < step ? <Check size={13} /> : i + 1}</span>
+              <span className="pb-step-label">{l}</span>
+            </li>
+          ))}
+        </ol>
+        {step === 0 && (
+          <div className="pb-panel">
+            <h3>What would you like to write about?</h3>
+            <p className="pb-hint">Pick the area that best fits your idea.</p>
+            <div className="pb-chips">
+              {pitchTopics.map((t) => (
+                <button
+                  type="button"
+                  key={t}
+                  className={topic === t ? "selected" : ""}
+                  aria-pressed={topic === t}
+                  onClick={() => setTopic(t)}
+                >
+                  {t}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+        {step === 1 && (
+          <div className="pb-panel">
+            <h3>Tell us about your article</h3>
+            <label className="field">
+              Working title
+              <input
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                placeholder="e.g. How to read your HbA1c results"
+                maxLength={120}
+              />
+            </label>
+            <label className="field">
+              Your pitch / angle
+              <textarea
+                value={pitch}
+                onChange={(e) => setPitch(e.target.value)}
+                placeholder="In 2–4 sentences, what will the article cover and why does it matter to readers?"
+                maxLength={600}
+              />
+              <span className="pb-count">{pitch.length}/600</span>
+            </label>
+          </div>
+        )}
+        {step === 2 && (
+          <div className="pb-panel">
+            <h3>About you</h3>
+            <label className="field">
+              Full name
+              <input
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Dr. Jane Smith"
+              />
+            </label>
+            <label className="field">
+              Email address
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="you@example.com"
+              />
+              {email.trim() && !emailValid && (
+                <span className="pb-error">Enter a valid email address.</span>
+              )}
+            </label>
+            <label className="field">
+              Credentials (optional)
+              <input
+                value={creds}
+                onChange={(e) => setCreds(e.target.value)}
+                placeholder="MBBS, Registered Dietitian, etc."
+              />
+            </label>
+          </div>
+        )}
+        <div className="pb-nav">
+          {step > 0 && (
+            <Button type="button" variant="outline" onClick={() => go(-1)}>
+              <ArrowLeft /> Back
+            </Button>
+          )}
+          {step < last ? (
+            <Button type="button" onClick={() => go(1)} disabled={!canAdvance}>
+              Next <ArrowRight />
+            </Button>
+          ) : canAdvance ? (
+            <Button asChild>
+              <a href={mailto}>
+                <Mail /> Open in email app
+              </a>
+            </Button>
+          ) : (
+            <Button type="button" disabled>
+              <Mail /> Open in email app
+            </Button>
+          )}
+        </div>
+        <p className="fine-print">
+          Your pitch opens in your own email app — nothing is sent or stored by this website.
+        </p>
+      </div>
+      <aside className="pb-preview" aria-label="Email preview">
+        <span className="pb-preview-label">Live preview</span>
+        <div className="pb-preview-head">
+          <span>To</span>
+          {site.contactEmail}
+        </div>
+        <div className="pb-preview-head">
+          <span>Subject</span>
+          {subject}
+        </div>
+        <pre className="pb-preview-body">{body}</pre>
+        {step === last && (
+          <Button type="button" variant="outline" size="sm" onClick={copy}>
+            {copied ? (
+              <>
+                <Check /> Copied
+              </>
+            ) : (
+              <>
+                <Copy /> Copy to clipboard
+              </>
+            )}
+          </Button>
+        )}
+      </aside>
+    </div>
   );
 }
 export function InquiryPage({

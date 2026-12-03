@@ -7,7 +7,6 @@ import {
   Bone,
   Brain,
   ChevronRight,
-  CircleHelp,
   Droplets,
   Heart,
   Leaf,
@@ -17,14 +16,13 @@ import {
   Search,
   ShieldCheck,
   Stethoscope,
-  TestTube2,
   Users,
   Wind,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { topics } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
-import { conditionTitles, questions, reports, collectionAvailable } from "@/lib/collections";
+import { conditionTitles, questions, collectionAvailable } from "@/lib/collections";
 import { ToolCards } from "./tools";
 const icons = [
   Droplets,
@@ -159,9 +157,6 @@ export function Home() {
     .map((slug) => publishedArticles.find((a) => a.slug === slug))
     .filter((a) => a !== undefined);
   const answers = questions.filter((q) => publishedArticles.some((a) => a.slug === q.slug));
-  const latest = [...publishedArticles]
-    .sort((a, b) => b.publishedDate.localeCompare(a.publishedDate))
-    .slice(0, 4);
   return (
     <main className="discovery-home">
       <section className="search-hero">
@@ -261,49 +256,6 @@ export function Home() {
           </div>
         </section>
         <section className="content-section">
-          <Heading
-            eyebrow="STRAIGHT TO THE ANSWER"
-            title="Health questions people ask"
-            to="/questions"
-            label="All questions"
-          />
-          <div className="question-grid">
-            {answers.map((q) => (
-              <Link key={q.slug} to="/blog/$slug" params={{ slug: q.slug }}>
-                <span className="question-symbol">
-                  <CircleHelp size={22} />
-                </span>
-                <span>{q.title}</span>
-                <ArrowRight size={17} />
-              </Link>
-            ))}
-          </div>
-        </section>
-      </div>
-      <section className="tests-band">
-        <div className="site-width">
-          <Heading
-            eyebrow="BEYOND THE NUMBERS"
-            title="Make sense of your medical reports"
-            to="/tests"
-            label="Reports library"
-          />
-          <p className="section-intro">
-            What a test measures, why it matters and what to ask your clinician.
-          </p>
-          <div className="report-home-grid">
-            {reports.map((r) => (
-              <Link key={r.slug} to="/tests/$test" params={{ test: r.slug }}>
-                <TestTube2 size={24} />
-                <h3>{r.title}</h3>
-                <ArrowRight size={16} />
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-      <div className="site-width">
-        <section className="content-section">
           <div className="section-heading">
             <div>
               <span className="eyebrow">UNDERSTAND YOUR NUMBERS</span>
@@ -314,21 +266,6 @@ export function Home() {
             </Link>
           </div>
           <ToolCards />
-        </section>
-        <section className="content-section latest-section">
-          <Heading title="Latest from HealthAnswerHub" to="/blog" label="All articles" />
-          <div className="latest-grid">
-            {latest.map((a) => (
-              <Link key={a.slug} to="/blog/$slug" params={{ slug: a.slug }}>
-                <span className="eyebrow">{a.category.replaceAll("-", " ")}</span>
-                <h3>{a.title}</h3>
-                <span className="article-date">
-                  {a.publishedDate} · {a.readingTime} min read
-                </span>
-                <ArrowRight size={17} />
-              </Link>
-            ))}
-          </div>
         </section>
       </div>
       <section className="editorial-standard-band">

@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Activity, ArrowUpRight, ChevronDown, Globe2, Menu, Search, X } from "lucide-react";
+import { Activity, ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { nav } from "@/lib/site";
 import { conditionTitles, collectionAvailable } from "@/lib/collections";
@@ -23,27 +23,9 @@ export function Header() {
   const [mega, setMega] = useState(false);
   return (
     <>
-      <div className="utility-bar">
-        <div className="site-width utility-inner">
-          <span>Discover. Understand. Stay Informed.</span>
-          <div>
-            <Link to="/write-for-us">
-              Write for Us <ArrowUpRight size={12} />
-            </Link>
-            <Link to="/advertise">Advertise</Link>
-            <span className="region-control">
-              <Globe2 size={14} /> Global · English
-            </span>
-          </div>
-        </div>
-      </div>
       <header className="main-header">
         <div className="site-width brand-row">
           <Logo />
-          <div className="header-note">
-            <span className="small-pulse" />
-            Independent health information. A global perspective.
-          </div>
           <Button asChild variant="ghost" size="icon">
             <Link
               to="/search"
@@ -138,11 +120,12 @@ export function Footer() {
           </div>
           <div>
             <h3>Explore health</h3>
-            {nav.slice(0, 6).map(([name, to]) => (
+            {nav.map(([name, to]) => (
               <Link key={to} to={to}>
                 {name}
               </Link>
             ))}
+            <Link to="/medicines">Medicines</Link>
           </div>
           <div>
             <h3>Our publication</h3>
