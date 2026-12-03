@@ -10,9 +10,17 @@ const escape = (s: string) =>
 mkdirSync("public", { recursive: true });
 mkdirSync("src/generated", { recursive: true });
 writeFileSync("src/generated/published-articles.json", JSON.stringify(published, null, 2) + "\n");
+const lastmodBySlug = new Map(
+  published.map((a) => [`/blog/${a.slug}/`, a.updatedDate || a.publishedDate]),
+);
 writeFileSync(
   "public/sitemap.xml",
-  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${site.origin}${p}</loc></url>`).join("")}</urlset>`,
+  `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths
+    .map((p) => {
+      const lastmod = lastmodBySlug.get(p);
+      return `<url><loc>${site.origin}${p}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ""}</url>`;
+    })
+    .join("")}</urlset>`,
 );
 writeFileSync(
   "public/rss.xml",

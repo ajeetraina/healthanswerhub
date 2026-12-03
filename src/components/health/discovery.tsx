@@ -8,7 +8,9 @@ import {
   Brain,
   ChevronRight,
   Droplets,
+  FileText,
   Heart,
+  HelpCircle,
   Leaf,
   PersonStanding,
   Ribbon,
@@ -22,7 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { topics } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
-import { conditionTitles, questions, collectionAvailable } from "@/lib/collections";
+import { conditionTitles, questions, collectionAvailable, reports } from "@/lib/collections";
 import { ToolCards } from "./tools";
 const icons = [
   Droplets,
@@ -45,9 +47,11 @@ const icons = [
 export function SearchBox({
   initial = "",
   compact = false,
+  placeholder = "Search symptoms, diseases, tests or health questions...",
 }: {
   initial?: string;
   compact?: boolean;
+  placeholder?: string;
 }) {
   const [query, setQuery] = useState(initial);
   const navigate = useNavigate();
@@ -69,7 +73,7 @@ export function SearchBox({
         <Search size={22} />
         <input
           aria-label="Search health information"
-          placeholder="Search symptoms, diseases, tests or health questions..."
+          placeholder={placeholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           aria-expanded={focused && suggestions.length > 0}
@@ -165,16 +169,27 @@ export function Home() {
             <span /> HEALTH INFORMATION, MADE CLEAR
           </div>
           <h1>
-            Your health questions.
-            <br />A clearer place to start.
+            Your Health Questions.
+            <br />
+            Clear, Reliable Answers.
           </h1>
-          <p>Understand your health, your medical reports and your everyday choices.</p>
-          <SearchBox />
+          <p>
+            Understand your symptoms, medical reports, health conditions and everyday wellness
+            through accessible, evidence-based information.
+          </p>
+          <SearchBox placeholder="What would you like to understand today?" />
           <div className="suggested">
-            <span>Popular answers</span>
-            {answers.slice(1, 4).map((q) => (
-              <Link key={q.slug} to="/blog/$slug" params={{ slug: q.slug }}>
-                {q.title}
+            <span>Suggested topics</span>
+            {[
+              "HbA1c",
+              "Fatty liver",
+              "PCOS",
+              "Vitamin D deficiency",
+              "High cholesterol",
+              "Insulin resistance",
+            ].map((t) => (
+              <Link key={t} to="/search" search={{ q: t, category: "all" }}>
+                {t}
                 <ChevronRight size={14} />
               </Link>
             ))}
@@ -255,6 +270,50 @@ export function Home() {
             ))}
           </div>
         </section>
+        <section className="content-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">UNDERSTAND YOUR MEDICAL REPORTS</span>
+              <h2>Make sense of your test results</h2>
+            </div>
+            <Link className="text-link" to="/tests">
+              All medical tests <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="report-home-grid">
+            {reports.map((r) => (
+              <Link key={r.slug} to="/tests/$test" params={{ test: r.slug }}>
+                <FileText size={20} />
+                <h3>{r.title}</h3>
+                <ArrowRight size={16} />
+              </Link>
+            ))}
+          </div>
+        </section>
+        {answers.length > 0 && (
+          <section className="content-section">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">COMMON HEALTH QUESTIONS</span>
+                <h2>Straight answers to everyday questions</h2>
+              </div>
+              <Link className="text-link" to="/questions">
+                All questions <ArrowRight size={16} />
+              </Link>
+            </div>
+            <div className="question-grid">
+              {answers.map((q) => (
+                <Link key={q.slug} to="/blog/$slug" params={{ slug: q.slug }}>
+                  <span className="question-symbol">
+                    <HelpCircle size={18} />
+                  </span>
+                  {q.title}
+                  <ArrowRight size={16} />
+                </Link>
+              ))}
+            </div>
+          </section>
+        )}
         <section className="content-section">
           <div className="section-heading">
             <div>

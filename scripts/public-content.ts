@@ -7,6 +7,7 @@ import {
   conditionTitles,
   reports,
 } from "../src/lib/collections";
+import { conditionDiet } from "../src/lib/condition-diet";
 import { toolDefinitions } from "../src/lib/health-tools";
 import { contributors } from "../src/lib/contributors";
 export const records = (
@@ -46,9 +47,15 @@ export const publicPaths = [
     ...toolDefinitions.map((t) => `/tools/${t.slug}/`),
     "/authors/",
     ...contributors.map((c) => `/authors/${c.slug}/`),
-    ...Object.keys(conditionTitles)
-      .filter((k) => collectionAvailable(published, "conditions", k))
-      .map((k) => `/conditions/${k}/`),
+    // Condition pages with genuine content: published articles OR foods-to-eat diet guidance.
+    ...Array.from(
+      new Set([
+        ...Object.keys(conditionTitles).filter((k) =>
+          collectionAvailable(published, "conditions", k),
+        ),
+        ...Object.keys(conditionDiet),
+      ]),
+    ).map((k) => `/conditions/${k}/`),
     ...reports.map((r) => `/tests/${r.slug}/`),
     ...published.map((a) => `/blog/${a.slug}/`),
   ]),

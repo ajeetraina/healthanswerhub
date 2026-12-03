@@ -15,23 +15,17 @@ export const Route = createFileRoute("/blog_/$slug")({
       loaderData?.seoTitle || loaderData?.title || "Article unavailable",
       loaderData?.seoDescription || loaderData?.description || "This article is unavailable.",
       !loaderData,
+      loaderData?.featuredImage,
     );
     if (!loaderData) return head;
     const article = loaderData;
     const author = contributors.find((c) => c.name === article.author);
     const reviewer = verifiedReview(article);
-    const imageMeta = article.featuredImage.startsWith("https://")
-      ? [
-          { property: "og:image", content: article.featuredImage },
-          { name: "twitter:image", content: article.featuredImage },
-        ]
-      : [];
     return {
       ...head,
       meta: [
         ...head.meta.filter((meta) => !("property" in meta && meta.property === "og:type")),
         { property: "og:type", content: "article" },
-        ...imageMeta,
       ],
       scripts: [
         {
@@ -63,6 +57,10 @@ export const Route = createFileRoute("/blog_/$slug")({
             "@type": "Article",
             headline: article.title,
             description: article.description,
+            image: article.featuredImage.startsWith("http")
+              ? article.featuredImage
+              : `https://healthanswerhub.com${article.featuredImage}`,
+            ...(article.tags.length ? { keywords: article.tags.join(", ") } : {}),
             datePublished: article.publishedDate,
             dateModified: article.updatedDate || article.publishedDate,
             inLanguage: article.language,

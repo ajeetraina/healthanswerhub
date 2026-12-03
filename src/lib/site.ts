@@ -128,7 +128,19 @@ export const policies: Record<string, string[]> = {
     "These launch terms should receive legal review before commercial operations begin.",
   ],
 };
-export function pageHead(path: string, title: string, description: string, noindex = false) {
+export function pageHead(
+  path: string,
+  title: string,
+  description: string,
+  noindex = false,
+  image?: string,
+) {
+  const canonical = `${site.origin}${path === "/" ? "/" : `${path.replace(/\/$/, "")}/`}`;
+  const imageUrl = image
+    ? image.startsWith("http")
+      ? image
+      : `${site.origin}${image}`
+    : `${site.origin}/health-sharing-template.png`;
   return {
     meta: [
       { title: `${title} | HealthAnswerHub` },
@@ -136,11 +148,11 @@ export function pageHead(path: string, title: string, description: string, noind
       { property: "og:title", content: `${title} | HealthAnswerHub` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      {
-        property: "og:url",
-        content: `${site.origin}${path === "/" ? "/" : `${path.replace(/\/$/, "")}/`}`,
-      },
+      { property: "og:url", content: canonical },
+      { property: "og:image", content: imageUrl },
+      { property: "og:image:alt", content: `${title} — HealthAnswerHub` },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: imageUrl },
       ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],
     links: [

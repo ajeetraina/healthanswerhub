@@ -29,6 +29,14 @@ export const Route = createFileRoute("/")({
             name: site.name,
             url: site.origin,
             inLanguage: "en",
+            potentialAction: {
+              "@type": "SearchAction",
+              target: {
+                "@type": "EntryPoint",
+                urlTemplate: `${site.origin}/search?q={search_term_string}`,
+              },
+              "query-input": "required name=search_term_string",
+            },
           }),
         },
       ],
