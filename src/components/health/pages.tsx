@@ -553,8 +553,13 @@ export function WriteForUsPage() {
           </p>
           <div className="wfu-cta">
             <Button asChild size="lg">
-              <a href="#submit">
-                Pitch Your Article <ArrowRight />
+              <a
+                className="wfu-email-cta"
+                href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(
+                  "Editorial inquiry",
+                )}`}
+              >
+                <Mail size={18} /> Pitch Your Article — {site.contactEmail}
               </a>
             </Button>
             <Button asChild variant="outline" size="lg">
@@ -675,7 +680,7 @@ export function WriteForUsPage() {
             </p>
           </div>
           <Button asChild size="lg">
-            <a href="#submit">
+            <a className="wfu-filled-cta" href="#submit">
               Pitch Your Article <ArrowRight />
             </a>
           </Button>
