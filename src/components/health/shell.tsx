@@ -2,7 +2,9 @@ import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { Activity, ArrowUpRight, ChevronDown, Globe2, Menu, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { countries, nav, topics } from "@/lib/site";
+import { nav } from "@/lib/site";
+import { conditionTitles, collectionAvailable } from "@/lib/collections";
+import { publishedArticles } from "@/lib/content";
 export function Logo() {
   return (
     <Link to="/" className="brand" aria-label="HealthAnswerHub home">
@@ -29,23 +31,9 @@ export function Header() {
               Write for Us <ArrowUpRight size={12} />
             </Link>
             <Link to="/advertise">Advertise</Link>
-            <label className="region-control">
-              <Globe2 size={14} />
-              <select aria-label="Country or region">
-                <option>Global</option>
-                {countries.map((c) => (
-                  <option key={c}>{c}</option>
-                ))}
-              </select>
-            </label>
-            <select aria-label="Language">
-              <option>English</option>
-              <option disabled>Hindi — coming later</option>
-              <option disabled>Spanish — coming later</option>
-              <option disabled>French — coming later</option>
-              <option disabled>Arabic — coming later</option>
-              <option disabled>German — coming later</option>
-            </select>
+            <span className="region-control">
+              <Globe2 size={14} /> Global · English
+            </span>
           </div>
         </div>
       </div>
@@ -112,20 +100,22 @@ export function Header() {
               </Button>
             </div>
             <div className="mega-links">
-              {topics.map(([name, slug]) => (
-                <Link
-                  key={slug}
-                  to="/conditions/$condition"
-                  params={{ condition: slug }}
-                  onClick={() => {
-                    setMega(false);
-                    setOpen(false);
-                  }}
-                >
-                  {name}
-                  <ArrowUpRight size={14} />
-                </Link>
-              ))}
+              {Object.entries(conditionTitles)
+                .filter(([slug]) => collectionAvailable(publishedArticles, "conditions", slug))
+                .map(([slug, name]) => (
+                  <Link
+                    key={slug}
+                    to="/conditions/$condition"
+                    params={{ condition: slug }}
+                    onClick={() => {
+                      setMega(false);
+                      setOpen(false);
+                    }}
+                  >
+                    {name}
+                    <ArrowUpRight size={14} />
+                  </Link>
+                ))}
             </div>
           </div>
         )}

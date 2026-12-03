@@ -20,13 +20,23 @@ import { Button } from "@/components/ui/button";
 import { TopicGrid, SearchBox } from "./discovery";
 import { countries, pageTitles, policies, site, slugify } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
+import {
+  collectionArticles,
+  collectionAvailable,
+  conditionTitles,
+  reports,
+  questions,
+} from "@/lib/collections";
+import { contributors, verifiedReview } from "@/lib/contributors";
+import { articleOutline, keyTakeaways } from "@/lib/article-outline";
+import { ArticleNavigation } from "./article-navigation";
 export function Breadcrumb({ title }: { title: string }) {
   return (
-    <div className="breadcrumb">
+    <nav className="breadcrumb" aria-label="Breadcrumb">
       <Link to="/">Home</Link>
       <ChevronRight size={12} />
       <span>{title}</span>
-    </div>
+    </nav>
   );
 }
 const emptySections = new Set([
@@ -55,16 +65,17 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
         .split("-")
         .map((s) => s.charAt(0).toUpperCase() + s.slice(1))
         .join(" ")
-    : (pageTitles[section] ?? "Health information");
+    : (pageTitles[section] ??
+      (section === "medicines" ? "Medicines and treatment explainers" : "Health information"));
   const text = policies[section];
-  const collection = publishedArticles.filter(
-    (article) => section === "blog" || article.category === (detail ?? section),
-  );
+  const collection = collectionArticles(publishedArticles, section, detail);
+  const report = section === "tests" ? reports.find((r) => r.slug === detail) : undefined;
+  const displayTitle = report?.title ?? (detail ? (conditionTitles[detail] ?? title) : title);
   return (
     <main className="site-width page-main" id="main-content">
-      <Breadcrumb title={title} />
+      <Breadcrumb title={displayTitle} />
       <span className="eyebrow">HEALTHANSWERHUB</span>
-      <h1>{title}</h1>
+      <h1>{displayTitle}</h1>
       {text ? (
         <div className="policy-content">
           <h2>{text[0]}</h2>
@@ -80,90 +91,150 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
       ) : (
         <>
           <p className="page-lead">
-            {section === "countries"
-              ? "Healthcare systems, access and costs vary around the world. Explore information with local context."
-              : section === "authors" || section === "medical-reviewers"
-                ? "Real expertise, transparently credited. Verified profiles will appear when contributors and reviewers join the publication."
-                : "Discover questions, terminology and educational perspectives. Our first health articles are being prepared for approval."}
+            {report
+              ? report.summary
+              : section === "tests"
+                ? "Understand what common medical tests measure. Reference ranges depend on the laboratory, units and your clinical circumstances."
+                : section === "medicines" || section === "treatments"
+                  ? "Explore medicine classes and treatment options within our published condition guides. Never start or stop medication without professional advice."
+                  : `Explore published ${displayTitle.toLowerCase()} guides, explanations and health questions.`}
           </p>
-          {section === "conditions" && !detail && <TopicGrid all />}
+          {section === "conditions" && detail && collection[0] && (
+            <section className="hub-links">
+              <h2>Symptoms, tests and treatment</h2>
+              <div>
+                {articleOutline(collection[0].body)
+                  .filter((h) => /symptom|test|diagnos|treat|doctor|grade/i.test(h.text))
+                  .map((h) => (
+                    <Link
+                      key={h.id}
+                      to="/blog/$slug"
+                      params={{ slug: collection[0]?.slug ?? "" }}
+                      hash={h.id}
+                    >
+                      {h.text}
+                    </Link>
+                  ))}
+              </div>
+              <h2>Common questions</h2>
+              <div>
+                {questions
+                  .filter((q) => collection.some((a) => a.slug === q.slug))
+                  .map((q) => (
+                    <Link key={q.slug} to="/blog/$slug" params={{ slug: q.slug }}>
+                      {q.title}
+                    </Link>
+                  ))}
+              </div>
+            </section>
+          )}
+          {section === "symptoms" && (
+            <div className="emergency-notice">
+              <ShieldCheck size={22} />
+              <p>
+                For chest pain, difficulty breathing or sudden weakness, vision changes or
+                difficulty speaking, contact your local emergency service. Do not wait for an online
+                explanation.
+              </p>
+            </div>
+          )}
+          {section === "conditions" && !detail && (
+            <div className="home-topic-links">
+              {Object.entries(conditionTitles)
+                .filter(([slug]) => collectionAvailable(publishedArticles, "conditions", slug))
+                .map(([slug, name]) => (
+                  <Link key={slug} to="/conditions/$condition" params={{ condition: slug }}>
+                    {name}
+                    <ArrowRight size={16} />
+                  </Link>
+                ))}
+            </div>
+          )}
           {section === "tests" && !detail && (
-            <div className="test-grid">
-              {[
-                "HbA1c",
-                "Complete Blood Count",
-                "Lipid Profile",
-                "Liver Function Test",
-                "Kidney Function Test",
-                "Thyroid Profile",
-                "Vitamin D Test",
-                "Vitamin B12 Test",
-                "ECG",
-                "MRI",
-                "CT Scan",
-                "FibroScan",
-              ].map((t) => (
-                <Link to="/tests/$test" params={{ test: slugify(t) }} key={t}>
+            <div className="report-library">
+              {reports.map((r) => (
+                <Link key={r.slug} to="/tests/$test" params={{ test: r.slug }}>
                   <BookOpen size={22} />
-                  <h3>{t}</h3>
-                  <span>
-                    Explore topic <ArrowRight size={14} />
-                  </span>
+                  <div>
+                    <h2>{r.title}</h2>
+                    <p>{r.summary}</p>
+                  </div>
+                  <ArrowRight size={18} />
                 </Link>
               ))}
             </div>
           )}
-          {section === "countries" && !detail && (
-            <div className="country-grid">
-              {countries.map((c) => (
-                <Link to="/countries/$country" params={{ country: slugify(c) }} key={c}>
-                  {c}
+          {report && (
+            <>
+              <section className="tool-method">
+                <h2>Understanding your report</h2>
+                <p>
+                  Use the units and reference interval printed by your laboratory. An out-of-range
+                  result is not a diagnosis on its own. Your clinician considers symptoms,
+                  medications, other results and previous measurements.
+                </p>
+                <h2>Questions to ask your clinician</h2>
+                <ul>
+                  <li>Why was this test requested?</li>
+                  <li>Does this result need repeating or comparing with earlier tests?</li>
+                  <li>Could medicines or another health condition affect the result?</li>
+                  <li>What is the next step for my circumstances?</li>
+                </ul>
+                <h2>Reference</h2>
+                <a
+                  className="text-link"
+                  href={report.source}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {report.slug === "hba1c"
+                    ? "American Diabetes Association"
+                    : "MedlinePlus — US National Library of Medicine"}{" "}
                   <ArrowRight size={16} />
-                </Link>
-              ))}
-            </div>
+                </a>
+              </section>
+              {publishedArticles
+                .filter((a) => a.slug === report.articleSlug)
+                .map((a) => (
+                  <Link
+                    className="report-related"
+                    key={a.slug}
+                    to="/blog/$slug"
+                    params={{ slug: a.slug }}
+                  >
+                    <h3>{a.title}</h3>
+                    <p>{a.description}</p>
+                    <span className="text-link">
+                      Read the complete guide <ArrowRight size={16} />
+                    </span>
+                  </Link>
+                ))}
+              <div className="notice">
+                Educational information, not interpretation of your individual test result. Consult
+                a qualified healthcare professional.
+              </div>
+            </>
           )}
-          {section === "lifestyle" && !detail && (
-            <div className="mega-links">
-              {[
-                "Nutrition",
-                "Exercise",
-                "Sleep",
-                "Weight Management",
-                "Stress Management",
-                "Preventive Health",
-                "Healthy Ageing",
-                "Metabolic Health",
-              ].map((t) => (
-                <Link key={t} to="/search" search={{ q: t, category: "all" }}>
-                  {t}
-                  <ArrowRight size={14} />
-                </Link>
-              ))}
-            </div>
-          )}
-          {section === "questions" && !detail && (
+          {section === "questions" && (
             <div className="question-grid">
-              {[
-                "What is insulin resistance?",
-                "What does HbA1c mean?",
-                "What causes high blood pressure?",
-                "What are the symptoms of vitamin D deficiency?",
-                "What is the difference between PCOS and PCOD?",
-                "What is the difference between a screening test and a diagnostic test?",
-              ].map((q) => (
-                <Link key={q} to="/search" search={{ q, category: "all" }}>
-                  {q}
-                  <ArrowRight size={16} />
-                </Link>
-              ))}
+              {questions
+                .filter((q) => publishedArticles.some((a) => a.slug === q.slug))
+                .map((q) => (
+                  <Link key={q.slug} to="/blog/$slug" params={{ slug: q.slug }}>
+                    {q.title}
+                    <ArrowRight size={16} />
+                  </Link>
+                ))}
             </div>
           )}
-          {collection.length > 0 ? (
+          {section === "tests" || section === "questions" ? null : collection.length > 0 ? (
             <div className="question-grid">
               {collection.map((article) => (
                 <Link key={article.slug} to="/blog/$slug" params={{ slug: article.slug }}>
-                  <span>{article.title}</span>
+                  <div>
+                    <h3>{article.title}</h3>
+                    <p>{article.description}</p>
+                  </div>
                   <ArrowRight size={16} />
                 </Link>
               ))}
@@ -191,7 +262,7 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
   );
 }
 export function isEmptySection(section: string) {
-  return emptySections.has(section);
+  return emptySections.has(section) && !collectionAvailable(publishedArticles, section);
 }
 export function SearchPage({
   query,
@@ -717,15 +788,25 @@ export function InquiryPage({
 export function ArticlePage({ slug }: { slug: string }) {
   const article = publishedArticles.find((a) => a.slug === slug);
   if (!article) return <GeneralPage section="blog" detail="Article not published" />;
+  const outline = articleOutline(article.body);
+  const author = contributors.find((c) => c.name === article.author);
+  const reviewer = verifiedReview(article);
+  const takeaways = keyTakeaways(article.body);
+  const related = publishedArticles.filter((a) => article.relatedArticles.includes(a.slug));
+  const idFor = (offset = 0) =>
+    outline[[...article.body.slice(0, offset).matchAll(/^(#{2,3})\s+(.+?)\s*#*$/gm)].length]?.id;
   return (
-    <main className="site-width page-main">
-      <Breadcrumb title={article.title} />
+    <main className="site-width page-main article-page">
+      <nav className="breadcrumb" aria-label="Breadcrumb">
+        <Link to="/">Home</Link>
+        <ChevronRight size={12} />
+        <Link to="/blog">Articles</Link>
+        <ChevronRight size={12} />
+        <span>{article.title}</span>
+      </nav>
       <div className="article-layout">
         <aside className="article-toc">
-          <strong>In this article</strong>
-          <a href="#overview">Overview</a>
-          <a href="#sources">Sources</a>
-          <a href="#disclaimer">Medical disclaimer</a>
+          <ArticleNavigation outline={outline} related={related.length > 0} />
         </aside>
         <article className="article-main">
           {article.sponsored && (
@@ -733,66 +814,129 @@ export function ArticlePage({ slug }: { slug: string }) {
               Sponsored by {article.sponsorName}. {article.disclosure}
             </div>
           )}
+          <span className="eyebrow">{article.category.replaceAll("-", " ")}</span>
           <h1>{article.title}</h1>
-          <p className="page-lead">{article.description}</p>
-          <p>
-            By {article.author} · {article.publishedDate} · {article.readingTime} min read
-          </p>
-          {article.medicalReviewer && (
+          <p className="article-deck">{article.description}</p>
+          <div className="article-byline">
             <p>
-              Medically reviewed by {article.medicalReviewer} · {article.reviewedDate}
+              By{" "}
+              {author ? (
+                <Link to="/authors/$slug" params={{ slug: author.slug }}>
+                  {author.name}
+                </Link>
+              ) : (
+                article.author
+              )}
             </p>
-          )}
-          <img src={article.featuredImage} alt={article.featuredImageAlt} />
-          <h2 id="overview">Overview</h2>
-          <ReactMarkdown
-            remarkPlugins={[remarkGfm]}
-            components={{
-              h1: ({ children }) => <h2>{children}</h2>,
-              h2: ({ children }) => <h2 id={slugify(String(children))}>{children}</h2>,
-              a: ({ href, children }) => (
-                <a
-                  href={href}
-                  rel={article.sponsored ? "sponsored noopener noreferrer" : "noopener noreferrer"}
-                >
-                  {children}
-                </a>
-              ),
-            }}
-          >
-            {article.body}
-          </ReactMarkdown>
-          {article.relatedArticles.length > 0 && (
-            <>
-              <h2>Related articles</h2>
-              <div className="policy-links">
-                {publishedArticles
-                  .filter((related) => article.relatedArticles.includes(related.slug))
-                  .map((related) => (
-                    <Link key={related.slug} to="/blog/$slug" params={{ slug: related.slug }}>
-                      {related.title}
-                    </Link>
-                  ))}
-              </div>
-            </>
-          )}
-          <h2 id="sources">Authoritative references</h2>
-          <ol>
-            {article.references.map((r) => (
-              <li key={r.url}>
-                <a href={r.url} rel="noopener noreferrer" target="_blank">
-                  {r.title}
-                </a>{" "}
-                · {r.date}
-              </li>
-            ))}
-          </ol>
-          <div className="notice" id="disclaimer">
-            <ShieldCheck size={20} />
-            HealthAnswerHub provides educational information, not medical advice, diagnosis or
-            treatment.
+            <p>
+              Published <time dateTime={article.publishedDate}>{article.publishedDate}</time>
+              {article.updatedDate && article.updatedDate !== article.publishedDate && (
+                <>
+                  {" "}
+                  · Updated <time dateTime={article.updatedDate}>{article.updatedDate}</time>
+                </>
+              )}{" "}
+              · {article.readingTime} min read
+            </p>
+            {reviewer && (
+              <p className="review-credit">
+                <ShieldCheck size={16} /> Medically reviewed by{" "}
+                <Link to="/medical-reviewers/$slug" params={{ slug: reviewer.slug }}>
+                  {reviewer.name}
+                </Link>{" "}
+                · <time dateTime={article.reviewedDate}>{article.reviewedDate}</time>
+              </p>
+            )}
           </div>
-          <Link to="/contact">Report a correction</Link>
+          <details className="mobile-article-toc">
+            <summary>In this article</summary>
+            <ArticleNavigation outline={outline} related={related.length > 0} />
+          </details>
+          <img
+            className="article-cover"
+            src={article.featuredImage}
+            alt={article.featuredImageAlt}
+            width={1200}
+            height={800}
+          />
+          <section className="direct-answer" id="answer">
+            <span className="eyebrow">AT A GLANCE</span>
+            <p>{article.description}</p>
+            {takeaways && (
+              <>
+                <h2>Key takeaways</h2>
+                <ReactMarkdown>{takeaways}</ReactMarkdown>
+              </>
+            )}
+          </section>
+          <div className="article-prose">
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                h1: ({ children }) => <h2>{children}</h2>,
+                h2: ({ node, children }) => (
+                  <h2 id={idFor(node?.position?.start.offset)}>{children}</h2>
+                ),
+                h3: ({ node, children }) => (
+                  <h3 id={idFor(node?.position?.start.offset)}>{children}</h3>
+                ),
+                table: ({ children }) => (
+                  <div className="table-scroll">
+                    <table>{children}</table>
+                  </div>
+                ),
+                a: ({ href, children }) => (
+                  <a
+                    href={href}
+                    rel={
+                      article.sponsored ? "sponsored noopener noreferrer" : "noopener noreferrer"
+                    }
+                  >
+                    {children}
+                  </a>
+                ),
+              }}
+            >
+              {article.body}
+            </ReactMarkdown>
+          </div>
+          {related.length > 0 && (
+            <section id="related">
+              <h2>Continue reading</h2>
+              <div className="article-related">
+                {related.map((a) => (
+                  <Link key={a.slug} to="/blog/$slug" params={{ slug: a.slug }}>
+                    <h3>{a.title}</h3>
+                    <ArrowRight size={18} />
+                  </Link>
+                ))}
+              </div>
+            </section>
+          )}
+          <section id="sources" className="article-sources">
+            <h2>Authoritative references</h2>
+            <ol>
+              {article.references.map((r) => (
+                <li key={r.url}>
+                  <a href={r.url} rel="noopener noreferrer" target="_blank">
+                    {r.title}
+                  </a>{" "}
+                  · {r.date}
+                </li>
+              ))}
+            </ol>
+            <p>
+              Sources support the article; citation is not a claim that the source’s authors
+              reviewed this page.
+            </p>
+          </section>
+          <div className="notice" id="disclaimer">
+            <ShieldCheck size={20} /> HealthAnswerHub provides educational information, not medical
+            advice, diagnosis or treatment. For an emergency, contact your local emergency service.
+          </div>
+          <Link className="text-link" to="/contact">
+            Report a correction <ArrowRight size={16} />
+          </Link>
         </article>
       </div>
     </main>

@@ -1,4 +1,5 @@
 <!-- LOVABLE:BEGIN -->
+
 > [!IMPORTANT]
 > This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
 > published git history — force pushing, or rebasing/amending/squashing commits
@@ -27,11 +28,19 @@ use the editor.
   `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
+
 <!-- LOVABLE:END -->
 
 ## Application architecture
+
 - Keep content in the repository and share a validated publication index across search, listings, metadata and feeds so drafts cannot leak into public discovery.
 - Use TanStack Start leaf routes and un-nested detail filenames for complete HTML and independent category/detail navigation.
 - Define the editorial design system in global CSS and use shared health layout components so pages remain consistent.
 - Prerender public concrete paths and generate discovery files from the approved content index at build time so independent hosting needs no database or private service.
 - Inquiry forms only prepare messages locally; configured mailto links must never imply confirmed delivery.
+
+- Share build-only public-content enumeration between prerendering and discovery files; both validate complete article bodies and exclude unfinished collections.
+- Keep educational tool calculations in pure, independently tested functions with explicit source-boundary rules; UI outputs never provide diagnoses or medication instructions.
+- Render reviewer credits only through the verified contributor registry and documented article review dates; a name alone is not verification.
+- Derive article anchors and concise excerpts from published Markdown so navigation and summaries do not fabricate new medical claims.
+- Generate a published-only content module before build and commit it alongside source; browser search and rendering must never import draft records or bodies.

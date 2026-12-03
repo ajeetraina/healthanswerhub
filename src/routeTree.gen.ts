@@ -27,6 +27,7 @@ import { Route as LifestyleRouteImport } from './routes/lifestyle'
 import { Route as MedicalDisclaimerRouteImport } from './routes/medical-disclaimer'
 import { Route as MedicalReviewPolicyRouteImport } from './routes/medical-review-policy'
 import { Route as MedicalReviewersRouteImport } from './routes/medical-reviewers'
+import { Route as MedicinesRouteImport } from './routes/medicines'
 import { Route as MensHealthRouteImport } from './routes/mens-health'
 import { Route as MentalHealthRouteImport } from './routes/mental-health'
 import { Route as NewsRouteImport } from './routes/news'
@@ -38,6 +39,7 @@ import { Route as SeniorHealthRouteImport } from './routes/senior-health'
 import { Route as SymptomsRouteImport } from './routes/symptoms'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as TestsRouteImport } from './routes/tests'
+import { Route as ToolsRouteImport } from './routes/tools'
 import { Route as TreatmentsRouteImport } from './routes/treatments'
 import { Route as WomensHealthRouteImport } from './routes/womens-health'
 import { Route as WriteForUsRouteImport } from './routes/write-for-us'
@@ -49,6 +51,7 @@ import { Route as MedicalReviewersSlugRouteImport } from './routes/medical-revie
 import { Route as QuestionsQuestionRouteImport } from './routes/questions_.$question'
 import { Route as SymptomsSymptomRouteImport } from './routes/symptoms_.$symptom'
 import { Route as TestsTestRouteImport } from './routes/tests_.$test'
+import { Route as ToolsToolRouteImport } from './routes/tools_.$tool'
 import { Route as TreatmentsTreatmentRouteImport } from './routes/treatments_.$treatment'
 
 const IndexRoute = IndexRouteImport.update({
@@ -141,6 +144,11 @@ const MedicalReviewersRoute = MedicalReviewersRouteImport.update({
   path: '/medical-reviewers',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MedicinesRoute = MedicinesRouteImport.update({
+  id: '/medicines',
+  path: '/medicines',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MensHealthRoute = MensHealthRouteImport.update({
   id: '/mens-health',
   path: '/mens-health',
@@ -194,6 +202,11 @@ const TermsRoute = TermsRouteImport.update({
 const TestsRoute = TestsRouteImport.update({
   id: '/tests',
   path: '/tests',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ToolsRoute = ToolsRouteImport.update({
+  id: '/tools',
+  path: '/tools',
   getParentRoute: () => rootRouteImport,
 } as any)
 const TreatmentsRoute = TreatmentsRouteImport.update({
@@ -251,6 +264,11 @@ const TestsTestRoute = TestsTestRouteImport.update({
   path: '/tests/$test',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ToolsToolRoute = ToolsToolRouteImport.update({
+  id: '/tools_/$tool',
+  path: '/tools/$tool',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TreatmentsTreatmentRoute = TreatmentsTreatmentRouteImport.update({
   id: '/treatments_/$treatment',
   path: '/treatments/$treatment',
@@ -276,6 +294,7 @@ export interface FileRoutesByFullPath {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/medical-review-policy': typeof MedicalReviewPolicyRoute
   '/medical-reviewers': typeof MedicalReviewersRoute
+  '/medicines': typeof MedicinesRoute
   '/mens-health': typeof MensHealthRoute
   '/mental-health': typeof MentalHealthRoute
   '/news': typeof NewsRoute
@@ -287,6 +306,7 @@ export interface FileRoutesByFullPath {
   '/symptoms': typeof SymptomsRoute
   '/terms': typeof TermsRoute
   '/tests': typeof TestsRoute
+  '/tools': typeof ToolsRoute
   '/treatments': typeof TreatmentsRoute
   '/womens-health': typeof WomensHealthRoute
   '/write-for-us': typeof WriteForUsRoute
@@ -298,6 +318,7 @@ export interface FileRoutesByFullPath {
   '/questions/$question': typeof QuestionsQuestionRoute
   '/symptoms/$symptom': typeof SymptomsSymptomRoute
   '/tests/$test': typeof TestsTestRoute
+  '/tools/$tool': typeof ToolsToolRoute
   '/treatments/$treatment': typeof TreatmentsTreatmentRoute
 }
 export interface FileRoutesByTo {
@@ -319,6 +340,7 @@ export interface FileRoutesByTo {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/medical-review-policy': typeof MedicalReviewPolicyRoute
   '/medical-reviewers': typeof MedicalReviewersRoute
+  '/medicines': typeof MedicinesRoute
   '/mens-health': typeof MensHealthRoute
   '/mental-health': typeof MentalHealthRoute
   '/news': typeof NewsRoute
@@ -330,6 +352,7 @@ export interface FileRoutesByTo {
   '/symptoms': typeof SymptomsRoute
   '/terms': typeof TermsRoute
   '/tests': typeof TestsRoute
+  '/tools': typeof ToolsRoute
   '/treatments': typeof TreatmentsRoute
   '/womens-health': typeof WomensHealthRoute
   '/write-for-us': typeof WriteForUsRoute
@@ -341,6 +364,7 @@ export interface FileRoutesByTo {
   '/questions/$question': typeof QuestionsQuestionRoute
   '/symptoms/$symptom': typeof SymptomsSymptomRoute
   '/tests/$test': typeof TestsTestRoute
+  '/tools/$tool': typeof ToolsToolRoute
   '/treatments/$treatment': typeof TreatmentsTreatmentRoute
 }
 export interface FileRoutesById {
@@ -363,6 +387,7 @@ export interface FileRoutesById {
   '/medical-disclaimer': typeof MedicalDisclaimerRoute
   '/medical-review-policy': typeof MedicalReviewPolicyRoute
   '/medical-reviewers': typeof MedicalReviewersRoute
+  '/medicines': typeof MedicinesRoute
   '/mens-health': typeof MensHealthRoute
   '/mental-health': typeof MentalHealthRoute
   '/news': typeof NewsRoute
@@ -374,6 +399,7 @@ export interface FileRoutesById {
   '/symptoms': typeof SymptomsRoute
   '/terms': typeof TermsRoute
   '/tests': typeof TestsRoute
+  '/tools': typeof ToolsRoute
   '/treatments': typeof TreatmentsRoute
   '/womens-health': typeof WomensHealthRoute
   '/write-for-us': typeof WriteForUsRoute
@@ -385,6 +411,7 @@ export interface FileRoutesById {
   '/questions_/$question': typeof QuestionsQuestionRoute
   '/symptoms_/$symptom': typeof SymptomsSymptomRoute
   '/tests_/$test': typeof TestsTestRoute
+  '/tools_/$tool': typeof ToolsToolRoute
   '/treatments_/$treatment': typeof TreatmentsTreatmentRoute
 }
 export interface FileRouteTypes {
@@ -408,6 +435,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/medical-review-policy'
     | '/medical-reviewers'
+    | '/medicines'
     | '/mens-health'
     | '/mental-health'
     | '/news'
@@ -419,6 +447,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/terms'
     | '/tests'
+    | '/tools'
     | '/treatments'
     | '/womens-health'
     | '/write-for-us'
@@ -430,6 +459,7 @@ export interface FileRouteTypes {
     | '/questions/$question'
     | '/symptoms/$symptom'
     | '/tests/$test'
+    | '/tools/$tool'
     | '/treatments/$treatment'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -451,6 +481,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/medical-review-policy'
     | '/medical-reviewers'
+    | '/medicines'
     | '/mens-health'
     | '/mental-health'
     | '/news'
@@ -462,6 +493,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/terms'
     | '/tests'
+    | '/tools'
     | '/treatments'
     | '/womens-health'
     | '/write-for-us'
@@ -473,6 +505,7 @@ export interface FileRouteTypes {
     | '/questions/$question'
     | '/symptoms/$symptom'
     | '/tests/$test'
+    | '/tools/$tool'
     | '/treatments/$treatment'
   id:
     | '__root__'
@@ -494,6 +527,7 @@ export interface FileRouteTypes {
     | '/medical-disclaimer'
     | '/medical-review-policy'
     | '/medical-reviewers'
+    | '/medicines'
     | '/mens-health'
     | '/mental-health'
     | '/news'
@@ -505,6 +539,7 @@ export interface FileRouteTypes {
     | '/symptoms'
     | '/terms'
     | '/tests'
+    | '/tools'
     | '/treatments'
     | '/womens-health'
     | '/write-for-us'
@@ -516,6 +551,7 @@ export interface FileRouteTypes {
     | '/questions_/$question'
     | '/symptoms_/$symptom'
     | '/tests_/$test'
+    | '/tools_/$tool'
     | '/treatments_/$treatment'
   fileRoutesById: FileRoutesById
 }
@@ -538,6 +574,7 @@ export interface RootRouteChildren {
   MedicalDisclaimerRoute: typeof MedicalDisclaimerRoute
   MedicalReviewPolicyRoute: typeof MedicalReviewPolicyRoute
   MedicalReviewersRoute: typeof MedicalReviewersRoute
+  MedicinesRoute: typeof MedicinesRoute
   MensHealthRoute: typeof MensHealthRoute
   MentalHealthRoute: typeof MentalHealthRoute
   NewsRoute: typeof NewsRoute
@@ -549,6 +586,7 @@ export interface RootRouteChildren {
   SymptomsRoute: typeof SymptomsRoute
   TermsRoute: typeof TermsRoute
   TestsRoute: typeof TestsRoute
+  ToolsRoute: typeof ToolsRoute
   TreatmentsRoute: typeof TreatmentsRoute
   WomensHealthRoute: typeof WomensHealthRoute
   WriteForUsRoute: typeof WriteForUsRoute
@@ -560,6 +598,7 @@ export interface RootRouteChildren {
   QuestionsQuestionRoute: typeof QuestionsQuestionRoute
   SymptomsSymptomRoute: typeof SymptomsSymptomRoute
   TestsTestRoute: typeof TestsTestRoute
+  ToolsToolRoute: typeof ToolsToolRoute
   TreatmentsTreatmentRoute: typeof TreatmentsTreatmentRoute
 }
 
@@ -691,6 +730,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MedicalReviewersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/medicines': {
+      id: '/medicines'
+      path: '/medicines'
+      fullPath: '/medicines'
+      preLoaderRoute: typeof MedicinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/mens-health': {
       id: '/mens-health'
       path: '/mens-health'
@@ -766,6 +812,13 @@ declare module '@tanstack/react-router' {
       path: '/tests'
       fullPath: '/tests'
       preLoaderRoute: typeof TestsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tools': {
+      id: '/tools'
+      path: '/tools'
+      fullPath: '/tools'
+      preLoaderRoute: typeof ToolsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/treatments': {
@@ -845,6 +898,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestsTestRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tools_/$tool': {
+      id: '/tools_/$tool'
+      path: '/tools/$tool'
+      fullPath: '/tools/$tool'
+      preLoaderRoute: typeof ToolsToolRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/treatments_/$treatment': {
       id: '/treatments_/$treatment'
       path: '/treatments/$treatment'
@@ -874,6 +934,7 @@ const rootRouteChildren: RootRouteChildren = {
   MedicalDisclaimerRoute: MedicalDisclaimerRoute,
   MedicalReviewPolicyRoute: MedicalReviewPolicyRoute,
   MedicalReviewersRoute: MedicalReviewersRoute,
+  MedicinesRoute: MedicinesRoute,
   MensHealthRoute: MensHealthRoute,
   MentalHealthRoute: MentalHealthRoute,
   NewsRoute: NewsRoute,
@@ -885,6 +946,7 @@ const rootRouteChildren: RootRouteChildren = {
   SymptomsRoute: SymptomsRoute,
   TermsRoute: TermsRoute,
   TestsRoute: TestsRoute,
+  ToolsRoute: ToolsRoute,
   TreatmentsRoute: TreatmentsRoute,
   WomensHealthRoute: WomensHealthRoute,
   WriteForUsRoute: WriteForUsRoute,
@@ -896,6 +958,7 @@ const rootRouteChildren: RootRouteChildren = {
   QuestionsQuestionRoute: QuestionsQuestionRoute,
   SymptomsSymptomRoute: SymptomsSymptomRoute,
   TestsTestRoute: TestsTestRoute,
+  ToolsToolRoute: ToolsToolRoute,
   TreatmentsTreatmentRoute: TreatmentsTreatmentRoute,
 }
 export const routeTree = rootRouteImport

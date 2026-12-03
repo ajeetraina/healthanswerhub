@@ -41,12 +41,11 @@ export const slugify = (value: string) =>
 export const nav = [
   ["Health Conditions", "/conditions"],
   ["Symptoms", "/symptoms"],
-  ["Tests & Reports", "/tests"],
-  ["Healthy Living", "/lifestyle"],
-  ["Treatments", "/treatments"],
-  ["Health Questions", "/questions"],
-  ["Blog", "/blog"],
-  ["Health News", "/news"],
+  ["Medical Tests", "/tests"],
+  ["Medicines", "/medicines"],
+  ["Nutrition", "/nutrition"],
+  ["Health Tools", "/tools"],
+  ["Articles", "/blog"],
 ] as const;
 export const pageTitles: Record<string, string> = {
   conditions: "Health Conditions",
@@ -138,6 +137,10 @@ export function pageHead(path: string, title: string, description: string, noind
       { property: "og:title", content: `${title} | HealthAnswerHub` },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
+      {
+        property: "og:url",
+        content: `${site.origin}${path === "/" ? "/" : `${path.replace(/\/$/, "")}/`}`,
+      },
       { name: "twitter:card", content: "summary_large_image" },
       ...(noindex ? [{ name: "robots", content: "noindex, follow" }] : []),
     ],

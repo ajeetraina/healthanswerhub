@@ -1,51 +1,15 @@
-import { mkdirSync, readFileSync, writeFileSync, existsSync } from "node:fs";
-import { pageTitles, site } from "../src/lib/site";
-import { isPublishable, type Article } from "../src/lib/publication";
-const drafts = JSON.parse(readFileSync("content/editorial-drafts.json", "utf8")) as Article[];
-const records = drafts.map((a) => ({
-  ...a,
-  body: existsSync(`content/blog/${a.slug}.md`)
-    ? readFileSync(`content/blog/${a.slug}.md`, "utf8")
-    : a.body,
-}));
-for (const article of records)
-  if (article.status === "published" && !isPublishable(article))
-    throw new Error(`Publication validation failed: ${article.slug}`);
-const published = records.filter(isPublishable);
+import { mkdirSync, writeFileSync } from "node:fs";
+import { site } from "../src/lib/site";
+import { published, publicPaths as paths } from "./public-content";
 const escape = (s: string) =>
   s
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
-const empty = new Set([
-  "conditions",
-  "symptoms",
-  "tests",
-  "treatments",
-  "lifestyle",
-  "nutrition",
-  "mental-health",
-  "womens-health",
-  "mens-health",
-  "childrens-health",
-  "senior-health",
-  "questions",
-  "healthcare-costs",
-  "countries",
-  "news",
-  "blog",
-  "authors",
-  "medical-reviewers",
-]);
-const paths = [
-  "/",
-  ...Object.keys(pageTitles)
-    .filter((p) => !empty.has(p))
-    .map((p) => `/${p}/`),
-  ...published.map((a) => `/blog/${a.slug}/`),
-];
 mkdirSync("public", { recursive: true });
+mkdirSync("src/generated", { recursive: true });
+writeFileSync("src/generated/published-articles.json", JSON.stringify(published, null, 2) + "\n");
 writeFileSync(
   "public/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths.map((p) => `<url><loc>${site.origin}${p}</loc></url>`).join("")}</urlset>`,

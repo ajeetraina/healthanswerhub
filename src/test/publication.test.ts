@@ -32,9 +32,11 @@ const sample: Article = {
   body: "A test fixture, not public medical content.",
 };
 describe("Editorial publication safeguards", () => {
-  it("creates exactly 30 initial draft entries", () => {
-    expect(drafts).toHaveLength(30);
-    expect(drafts.every((a) => a.status === "draft")).toBe(true);
+  it("keeps unique editorial records without publishing drafts", () => {
+    expect(new Set(drafts.map((a) => a.slug)).size).toBe(drafts.length);
+    const unpublished = (drafts as Article[]).filter((a) => a.status !== "published");
+    expect(unpublished.length).toBeGreaterThan(0);
+    expect(unpublished.filter(isPublishable)).toEqual([]);
   });
   it("excludes drafts from public search", () => {
     expect(searchPublished([{ ...sample, status: "draft" }], "blood pressure")).toEqual([]);

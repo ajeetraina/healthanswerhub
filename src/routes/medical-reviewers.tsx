@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GeneralPage, InquiryPage } from "@/components/health/pages";
+import { Profiles } from "@/components/health/profiles";
 import { pageHead, pageTitles } from "@/lib/site";
 export const Route = createFileRoute("/medical-reviewers")({
   head: () =>
@@ -12,5 +12,5 @@ export const Route = createFileRoute("/medical-reviewers")({
   component: Page,
 });
 function Page() {
-  return <GeneralPage section="medical-reviewers" />;
+  return <Profiles reviewer />;
 }

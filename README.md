@@ -14,11 +14,11 @@ bun run content:validate
 bun run build
 ```
 
-`prebuild` validates publication data and generates sitemap.xml, rss.xml, llms.txt and the manifest. `vite.config.ts` explicitly prerenders the homepage, informational pages, category routes and configured country/test pages. Search runs locally in the browser, using published content only. No private service is needed for these features.
+`prebuild` validates publication data and generates sitemap.xml, rss.xml, llms.txt, the manifest and a published-only browser content module. `vite.config.ts` explicitly prerenders the homepage, informational pages, category routes and configured country/test pages. Search runs locally in the browser, using published content only. No private service is needed for these features.
 
 ## Content publishing through GitHub
 
-The initial 30 entries in `content/editorial-drafts.json` are structured editorial drafts, with empty Markdown bodies in `content/blog/`. They are NOT medical articles and are NOT approved. Do not change status just to populate the website.
+The existing repository contains 10 published articles and 21 unpublished draft records. Preserve published article URLs and content. Never change a draft’s status just to populate the website.
 
 1. Add/update metadata in `content/editorial-drafts.json`; write the body in `content/blog/<slug>.md`. Markdown supports headings, lists, comparison tables, source links and FAQ sections. Raw HTML is not enabled. Use headings for key takeaways and frequently asked questions where appropriate.
 2. Add a real author, evidence-based body, description, descriptive image alt text, image, source titles/HTTPS URLs/source publication dates, publication/update dates, language, country context and canonical URL. Optional medical reviewers must be real, verified and include a review date.
@@ -39,12 +39,12 @@ This app has been exercised through the running development preview, not an exte
 
 ## Configuration before launch
 
-- **Inquiry email:** `site.contactEmail` in `src/lib/site.ts` is intentionally empty. The user must supply the real receiving address. Until configured, contributor/advertiser/contact forms prepare downloadable text only. Configured mailto opens the visitor's email application; it does not confirm delivery.
-- **Newsletter:** intentionally inactive and labelled coming soon. Configure a real mailing provider and consent/privacy requirements before enabling subscriptions. `site.newsletterUrl` is reserved for that integration.
+- **Inquiry email:** the existing `site.contactEmail` is preserved. Contributor/advertiser/contact forms prepare messages locally. Configured mailto opens the visitor's email application; it does not confirm delivery.
+- **Newsletter:** intentionally inactive and hidden from the homepage. Configure a real mailing provider and consent/privacy requirements before enabling subscriptions. `site.newsletterUrl` is reserved for that integration.
 - **Authors and medical reviewers:** no fabricated profiles, credentials or review badges. Verify identities and credentials before publishing real profiles.
-- **Medical content:** all 30 launch entries require actual writing, factual checking and approval. Empty collections are intentionally noindex.
+- **Medical content:** unpublished drafts still require factual checking and approval; no drafts were published by the redesign. Empty collections remain noindex and are hidden from homepage discovery.
 - **Legal:** editorial safeguards are visible; launch privacy/terms must receive legal review and match actual business operations before commercial launch.
-- **Localization:** English only. Other languages are disabled in the selector until approved translations and their actual routes/hreflang exist. Region selection does not imply a translated edition or change clinical recommendations.
+- **Localization:** English only. The header displays Global · English; no nonfunctional locale selectors are shown. Approved translations and actual routes/hreflang are required before adding another edition.
 - **Analytics:** none enabled. Add consent before third-party tracking where required. Never send health search terms or personal inquiry data to analytics.
 - **AI crawlers:** configure public crawler permissions in `public/robots.txt`. llms.txt is experimental, not a ranking guarantee.
 - **Domain:** metadata uses the requested healthanswerhub.com domain. Connecting a domain and publishing is a separate deployment step.
@@ -52,3 +52,23 @@ This app has been exercised through the running development preview, not an exte
 ## Assets and accessibility
 
 Original generated editorial illustrations/photos are bundled with descriptive alt text and explicit dimensions. The speech-bubble pulse logo is rendered by the shared shell. The favicon and social template are original local assets. Below-the-fold images are lazy loaded; reduced-motion preferences are respected. Main navigation, search and forms have accessible labels. No third-party tracking is enabled.
+
+## Incremental discovery and tools refresh
+
+- Homepage questions and live suggestions link to the existing published article URLs. Empty regional, newsletter and news sections are hidden.
+- `/conditions/<topic>/` gathers existing published explainers with links to their symptom, test, treatment and question sections; it is not a new or duplicated medical article.
+- `/tests/` and six existing `/tests/<test>/` URLs provide concise source-backed test explanations and links to full articles where available. No universal result ranges or automatic diagnoses are invented.
+- `/medicines/` links to existing published condition treatment explainers, not a prescribing or drug-dose database.
+- `/tools/` contains five independent pages: BMI, HbA1c/eAG, glucose units, blood pressure and GI. Calculations use pure tested functions; inputs stay on the page. Reference methods and limitations are visible without running the tool.
+- Article contents links cover every level-two and level-three Markdown heading with unique anchors. Mobile contents are collapsible below the title and byline. At-a-glance copy and takeaways are extracted only from existing published material.
+- Contributor profiles are configured in `src/lib/contributors.ts`. The current editorial organization is not a fictional doctor. Personal medical-review credit requires verified identity, reviewer eligibility and a recorded review date.
+- `scripts/public-content.ts` shares validated URL enumeration between discovery generation and prerendering; sitemap URLs match canonical, indexable pages. No sitemap lastmod is emitted because no authoritative significant-change timestamps are maintained for all pages.
+- `src/generated/published-articles.json` is refreshed by `bun run content:validate` and prebuild. It contains only validated published records/bodies; no draft index or draft Markdown is imported into browser modules. Commit regenerated source when editing content.
+
+### Modified file groups
+
+Homepage and shared navigation: `src/components/health/discovery.tsx`, `shell.tsx`, and `src/styles.css`. Article, collection and report presentation: `pages.tsx`, `article-navigation.tsx`, `profiles.tsx`. Tools: `tools.tsx`, `src/lib/health-tools.ts`, and tool routes. Shared publication/discovery logic: `collections.ts`, `contributors.ts`, `article-outline.ts`, `content.ts`, `scripts/public-content.ts`, `scripts/generate-discovery.ts`, `vite.config.ts` and generated publication/discovery files. Existing collection, article, author, report and root metadata were extended; no existing URLs were renamed. Tests cover calculations, publication isolation, heading anchors and all public discovery route matches.
+
+### Remaining gaps
+
+No genuine personal author/reviewer credentials or review evidence were supplied, so no such profiles or badges are fabricated. The reports library is an introductory reference library; comprehensive new CBC/lipid/kidney/thyroid articles require editorial approval. No video material was supplied, so no video or transcript was invented. More original illustrations can be commissioned later; existing medical illustrations are reused with dimensions and appropriate loading. Independent production deployment, emitted prerender-file inspection and measured Core Web Vitals remain to be verified in the actual hosting environment; development HTML checks alone do not prove a static export or field performance. Page title and description changes reach the live domain only after publishing the updated build.

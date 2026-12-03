@@ -8,35 +8,11 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
-import { pageTitles, topics, countries, slugify } from "./src/lib/site";
-import drafts from "./content/editorial-drafts.json";
+import { publicPaths } from "./scripts/public-content";
 
 export default defineConfig({
   tanstackStart: {
-    pages: [
-      { path: "/" },
-      ...Object.keys(pageTitles).map((slug) => ({ path: `/${slug}/` })),
-      { path: "/search/" },
-      ...drafts
-        .filter((article) => article.status === "published")
-        .map((article) => ({ path: `/blog/${article.slug}/` })),
-      ...topics.map(([, slug]) => ({ path: `/conditions/${slug}/` })),
-      ...countries.map((country) => ({ path: `/countries/${slugify(country)}/` })),
-      ...[
-        "HbA1c",
-        "Complete Blood Count",
-        "Lipid Profile",
-        "Liver Function Test",
-        "Kidney Function Test",
-        "Thyroid Profile",
-        "Vitamin D Test",
-        "Vitamin B12 Test",
-        "ECG",
-        "MRI",
-        "CT Scan",
-        "FibroScan",
-      ].map((test) => ({ path: `/tests/${slugify(test)}/` })),
-    ],
+    pages: [...publicPaths, "/search/"].map((path) => ({ path })),
     prerender: { enabled: true, autoStaticPathsDiscovery: false },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
