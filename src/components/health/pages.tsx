@@ -22,7 +22,7 @@ import {
   Users,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TopicGrid, SearchBox } from "./discovery";
+import { TopicGrid, SearchBox, ConditionDirectory } from "./discovery";
 import { countries, pageTitles, policies, site, slugify } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
 import {
@@ -146,6 +146,7 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
               </p>
             </div>
           )}
+          {section === "conditions" && !detail && <ConditionDirectory />}
           {section === "conditions" && !detail && (
             <>
               <h2 className="conditions-section-title">Browse by topic</h2>

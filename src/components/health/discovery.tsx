@@ -25,7 +25,86 @@ import { Button } from "@/components/ui/button";
 import { topics } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
 import { conditionTitles, questions, collectionAvailable, reports } from "@/lib/collections";
+import { conditionDiet } from "@/lib/condition-diet";
 import { ToolCards } from "./tools";
+function conditionDirectory() {
+  const map = new Map<string, string>();
+  for (const [slug, name] of Object.entries(conditionTitles))
+    if (collectionAvailable(publishedArticles, "conditions", slug)) map.set(slug, name);
+  for (const slug of Object.keys(conditionDiet))
+    if (!map.has(slug)) map.set(slug, conditionTitles[slug] ?? conditionDiet[slug]?.title ?? slug);
+  return [...map.entries()]
+    .map(([slug, title]) => ({ slug, title }))
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
+const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+export function ConditionDirectory() {
+  const [query, setQuery] = useState("");
+  const directory = conditionDirectory();
+  const activeLetters = new Set(directory.map((d) => d.title[0]?.toUpperCase()));
+  const q = query.trim().toLowerCase();
+  const filtered = q ? directory.filter((d) => d.title.toLowerCase().includes(q)) : directory;
+  const groups = ALPHABET.map((letter) => ({
+    letter,
+    items: filtered.filter((d) => d.title[0]?.toUpperCase() === letter),
+  })).filter((g) => g.items.length > 0);
+  return (
+    <section className="content-section condition-directory">
+      <div className="cd-grid">
+        <div className="cd-panel">
+          <h2>Find conditions by alphabet</h2>
+          <div className="cd-alphabet">
+            {ALPHABET.map((letter) =>
+              activeLetters.has(letter) ? (
+                <a key={letter} href={`#cond-${letter}`} className="cd-letter active">
+                  {letter}
+                </a>
+              ) : (
+                <span key={letter} className="cd-letter" aria-disabled="true">
+                  {letter}
+                </span>
+              ),
+            )}
+          </div>
+        </div>
+        <div className="cd-panel">
+          <h2>Search conditions</h2>
+          <div className="cd-search">
+            <Search size={18} />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search conditions..."
+              aria-label="Search conditions"
+            />
+          </div>
+          <p>
+            Explore our published condition guides — including foods to eat, symptoms, tests and
+            common questions. Jump to a letter or search to find a topic quickly.
+          </p>
+        </div>
+      </div>
+      <div className="cd-listings">
+        {groups.map((g) => (
+          <div className="cd-group" id={`cond-${g.letter}`} key={g.letter}>
+            <span className="cd-group-letter">{g.letter}</span>
+            <ul>
+              {g.items.map((d) => (
+                <li key={d.slug}>
+                  <Link to="/conditions/$condition" params={{ condition: d.slug }}>
+                    {d.title}
+                    <ChevronRight size={14} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        {filtered.length === 0 && <p className="cd-empty">No conditions match “{query}”.</p>}
+      </div>
+    </section>
+  );
+}
 const icons = [
   Droplets,
   Heart,
