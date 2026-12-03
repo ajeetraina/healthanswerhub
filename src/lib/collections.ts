@@ -6,6 +6,12 @@ export const conditionTitles: Record<string, string> = {
   pcos: "PCOS and PCOD",
   "womens-health": "Women’s health",
   "metabolic-health": "Metabolic health",
+  hypertension: "Hypertension (high blood pressure)",
+  "kidney-health": "Kidney health",
+  "thyroid-health": "Thyroid health",
+  "iron-deficiency-anaemia": "Iron-deficiency anaemia",
+  "vitamin-d-deficiency": "Vitamin D deficiency",
+  "vitamin-b12-deficiency": "Vitamin B12 deficiency",
 };
 export const questions = [
   {

@@ -33,6 +33,7 @@ import {
   questions,
 } from "@/lib/collections";
 import { contributors, verifiedReview } from "@/lib/contributors";
+import { conditionDiet, dietOrder } from "@/lib/condition-diet";
 import { articleOutline, keyTakeaways } from "@/lib/article-outline";
 import { ArticleNavigation } from "./article-navigation";
 export function Breadcrumb({ title }: { title: string }) {
@@ -76,9 +77,10 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
   const collection = collectionArticles(publishedArticles, section, detail);
   const report = section === "tests" ? reports.find((r) => r.slug === detail) : undefined;
   const displayTitle = report?.title ?? (detail ? (conditionTitles[detail] ?? title) : title);
-  return (
-    <main className="site-width page-main" id="main-content">
-      <Breadcrumb title={displayTitle} />
+  const isConditions = section === "conditions";
+  const diet = detail ? conditionDiet[detail] : undefined;
+  const inner = (
+    <>
       <span className="eyebrow">HEALTHANSWERHUB</span>
       <h1>{displayTitle}</h1>
       {text ? (
@@ -104,6 +106,7 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
                   ? "Explore medicine classes and treatment options within our published condition guides. Never start or stop medication without professional advice."
                   : `Explore published ${displayTitle.toLowerCase()} guides, explanations and health questions.`}
           </p>
+          {diet && <ConditionDietPanel entry={diet} />}
           {section === "conditions" && detail && collection[0] && (
             <section className="hub-links">
               <h2>Symptoms, tests and treatment</h2>
@@ -263,7 +266,91 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
           )}
         </>
       )}
+    </>
+  );
+  return (
+    <main className="site-width page-main" id="main-content">
+      <Breadcrumb title={displayTitle} />
+      {isConditions ? (
+        <div className="conditions-layout">
+          <ConditionSidebar active={detail} />
+          <div className="conditions-content">{inner}</div>
+        </div>
+      ) : (
+        inner
+      )}
     </main>
+  );
+}
+function ConditionSidebar({ active }: { active: string | undefined }) {
+  return (
+    <aside className="condition-sidebar" aria-label="Health topics">
+      <span className="condition-sidebar-title">Health topics</span>
+      <nav>
+        <Link to="/conditions" className={active ? undefined : "active"}>
+          All health topics
+        </Link>
+        {dietOrder.map((slug) => (
+          <Link
+            key={slug}
+            to="/conditions/$condition"
+            params={{ condition: slug }}
+            className={active === slug ? "active" : undefined}
+          >
+            {conditionDiet[slug]?.title}
+          </Link>
+        ))}
+      </nav>
+    </aside>
+  );
+}
+function ConditionDietPanel({ entry }: { entry: (typeof conditionDiet)[string] }) {
+  return (
+    <section className="diet-panel" aria-label={`Foods for ${entry.title}`}>
+      <div className="diet-panel-head">
+        <span className="wfu-card-icon">
+          <Leaf size={22} />
+        </span>
+        <div>
+          <span className="eyebrow">WHAT TO EAT</span>
+          <h2>Foods to eat with {entry.title}</h2>
+          <p>{entry.intro}</p>
+        </div>
+      </div>
+      <div className="diet-cols">
+        <div className="diet-eat">
+          <h3>Foods to eat</h3>
+          <ul>
+            {entry.eat.map((f) => (
+              <li key={f.food}>
+                <span className="diet-food">{f.food}</span>
+                <span className="diet-why">{f.why}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        {entry.limit && entry.limit.length > 0 && (
+          <div className="diet-limit">
+            <h3>Foods to limit</h3>
+            <ul>
+              {entry.limit.map((f) => (
+                <li key={f}>{f}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+      </div>
+      {entry.note && <p className="diet-note">{entry.note}</p>}
+      <div className="diet-foot">
+        <span>
+          General educational information, not a personalized meal plan. Confirm changes with your
+          doctor or a dietitian.
+        </span>
+        <a className="text-link" href={entry.source.url} target="_blank" rel="noopener noreferrer">
+          {entry.source.title} <ArrowRight size={14} />
+        </a>
+      </div>
+    </section>
   );
 }
 export function isEmptySection(section: string) {
