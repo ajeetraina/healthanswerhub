@@ -493,18 +493,20 @@ export function WriteForUsPage() {
             </div>
           </div>
           <p className="page-lead">
-            Prepare your pitch below. No messages are stored or sent by this website.{" "}
-            {site.contactEmail
-              ? "Your email application will open; delivery is not confirmed here."
-              : "A submission address has not been configured yet, so you can download your prepared message to send yourself."}
+            Have an idea? Email us your pitch with a short summary, your proposed title and your
+            qualifications, and our editors will get back to you.
           </p>
-          {site.contactEmail && (
-            <p className="page-lead">
-              You can also email us directly at{" "}
-              <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
-            </p>
-          )}
-          <PitchForm />
+          <div className="wfu-cta">
+            <Button asChild size="lg">
+              <a
+                href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(
+                  "Editorial inquiry",
+                )}`}
+              >
+                Email us at {site.contactEmail} <ArrowRight />
+              </a>
+            </Button>
+          </div>
         </section>
       </div>
       <section className="contribute-band">
@@ -525,102 +527,6 @@ export function WriteForUsPage() {
         </div>
       </section>
     </main>
-  );
-}
-function PitchForm() {
-  const [prepared, setPrepared] = useState("");
-  function submit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    const data = new FormData(e.currentTarget);
-    const body = Array.from(data.entries())
-      .map(([name, value]) => `${name}: ${String(value)}`)
-      .join("\n\n");
-    setPrepared(body);
-    if (site.contactEmail) {
-      window.location.href = `mailto:${site.contactEmail}?subject=${encodeURIComponent(
-        "Editorial inquiry",
-      )}&body=${encodeURIComponent(body)}`;
-    }
-  }
-  function download() {
-    const blob = new Blob([prepared], { type: "text/plain" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "healthanswerhub-pitch.txt";
-    a.click();
-    URL.revokeObjectURL(url);
-  }
-  return (
-    <form className="inquiry-form" onSubmit={submit}>
-      {[
-        "Full name",
-        "Email address",
-        "Professional designation",
-        "Website",
-        "Proposed article title",
-      ].map((t) => (
-        <label className="field" key={t}>
-          {t}
-          <input
-            name={t}
-            type={t === "Email address" ? "email" : t === "Website" ? "url" : "text"}
-            required={["Full name", "Email address", "Proposed article title"].includes(t)}
-          />
-        </label>
-      ))}
-      <label className="field">
-        Target category
-        <select name="Category">
-          {[
-            "Health conditions",
-            "Symptoms",
-            "Diagnostic tests",
-            "Treatments",
-            "Nutrition",
-            "Healthy living",
-            "Women’s health",
-            "Men’s health",
-            "Mental health",
-            "Senior care",
-            "Global health",
-          ].map((t) => (
-            <option key={t}>{t}</option>
-          ))}
-        </select>
-      </label>
-      {[
-        "Article summary or pitch",
-        "Relevant qualifications",
-        "Commercial relationships and disclosures",
-      ].map((t) => (
-        <label className="field wide-field" key={t}>
-          {t}
-          <textarea name={t} required={t === "Article summary or pitch"} />
-        </label>
-      ))}
-      <div className="wide-field">
-        <Button type="submit">
-          {site.contactEmail ? "Prepare email" : "Prepare pitch"} <ArrowRight />
-        </Button>
-        <p className="fine-print">Preparing a message does not send it or confirm delivery.</p>
-      </div>
-      {prepared && (
-        <div className="wide-field">
-          <div role="status" className="notice">
-            Message prepared, not sent.{" "}
-            {site.contactEmail
-              ? "Complete sending in your email application."
-              : "Delivery is unavailable until a contact address is configured."}
-          </div>
-          <div className="form-result">{prepared}</div>
-          <Button className="mt-4" variant="outline" type="button" onClick={download}>
-            <Download />
-            Download prepared message
-          </Button>
-        </div>
-      )}
-    </form>
   );
 }
 export function InquiryPage({
