@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Activity, ArrowUpRight, ChevronDown, Menu, Search, X } from "lucide-react";
+import { Activity, ArrowUpRight, ChevronDown, Menu, PenLine, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { nav } from "@/lib/site";
 import { conditionTitles, collectionAvailable } from "@/lib/collections";
@@ -26,6 +26,10 @@ export function Header() {
       <header className="main-header">
         <div className="site-width brand-row">
           <Logo />
+          <Link to="/write-for-us" className="header-cta">
+            <PenLine size={16} />
+            Write for Us
+          </Link>
           <Button asChild variant="ghost" size="icon">
             <Link
               to="/search"
@@ -66,6 +70,10 @@ export function Header() {
                 )}
               </div>
             ))}
+            <Link to="/write-for-us" className="nav-cta" onClick={() => setOpen(false)}>
+              <PenLine size={16} />
+              Write for Us
+            </Link>
           </nav>
         </div>
         {mega && (
