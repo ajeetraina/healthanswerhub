@@ -291,6 +291,66 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
     </main>
   );
 }
+function formatArticleDate(value: string) {
+  const d = new Date(`${value}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return value;
+  return d.toLocaleDateString("en-US", { year: "numeric", month: "short", day: "numeric" });
+}
+export function BlogPage() {
+  const articles = [...publishedArticles].sort((a, b) =>
+    (b.updatedDate || b.publishedDate).localeCompare(a.updatedDate || a.publishedDate),
+  );
+  return (
+    <main className="site-width page-main" id="main-content">
+      <Breadcrumb title="Blog" />
+      <span className="eyebrow">HEALTHANSWERHUB</span>
+      <h1>Latest Health Articles</h1>
+      <p className="page-lead">
+        Evidence-based health guides, explanations and answers — written clearly and checked against
+        authoritative sources.
+      </p>
+      <div className="blog-grid">
+        {articles.map((article) => (
+          <Link
+            className="blog-card"
+            key={article.slug}
+            to="/blog/$slug"
+            params={{ slug: article.slug }}
+          >
+            <div className="blog-card-media">
+              <img
+                src={article.featuredImage}
+                alt={article.featuredImageAlt}
+                width={1200}
+                height={800}
+                loading="lazy"
+              />
+              <span className="image-label">
+                {conditionTitles[article.category] ?? article.category.replaceAll("-", " ")}
+              </span>
+            </div>
+            <div className="blog-card-body">
+              <div className="blog-card-meta">
+                <span>{formatArticleDate(article.publishedDate)}</span>
+                {article.readingTime ? (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{article.readingTime} min read</span>
+                  </>
+                ) : null}
+              </div>
+              <h3>{article.title}</h3>
+              <p>{article.description}</p>
+              <span className="guide-link">
+                Read article <ArrowRight size={16} />
+              </span>
+            </div>
+          </Link>
+        ))}
+      </div>
+    </main>
+  );
+}
 function ConditionSidebar({ active }: { active: string | undefined }) {
   return (
     <aside className="condition-sidebar" aria-label="Health topics">
