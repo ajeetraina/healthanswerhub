@@ -1943,6 +1943,65 @@ html {
     gap: 0 44px;
   }
 }
+/* Homepage nutrition image banners */
+.nutrition-banners .nutri-banner {
+  display: grid;
+  grid-template-columns: minmax(0, 380px) 1fr;
+  gap: 36px;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 26px;
+  background: var(--background);
+}
+.nutri-figure {
+  display: block;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  line-height: 0;
+}
+.nutri-figure img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.35s ease;
+}
+.nutri-figure:hover img {
+  transform: scale(1.02);
+}
+.nutri-copy h3 {
+  font-size: 26px;
+  font-weight: 650;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.nutri-copy p {
+  font-size: 15px;
+  color: var(--muted-foreground);
+  line-height: 1.65;
+  margin-bottom: 18px;
+}
+.nutri-note {
+  display: block;
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--muted-foreground);
+  line-height: 1.5;
+}
+@media (max-width: 820px) {
+  .nutrition-banners .nutri-banner {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 18px;
+  }
+  .nutri-figure {
+    max-width: 380px;
+    margin: 0 auto;
+  }
+  .nutri-copy h3 {
+    font-size: 22px;
+  }
+}
 /* A–Z condition directory */
 .condition-directory .cd-grid {
   display: grid;

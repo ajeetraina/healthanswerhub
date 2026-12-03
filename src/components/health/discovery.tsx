@@ -38,6 +38,20 @@ function conditionDirectory() {
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+// Visual nutrition banners shown on the homepage. Add a new entry here to publish
+// another banner — image goes in public/images, href points to a published article.
+const nutritionBanners = [
+  {
+    src: "/images/fruits-glycemic-index.webp",
+    width: 1052,
+    height: 1600,
+    title: "Fruits by glycemic index",
+    blurb:
+      "Choose smart, eat right and manage blood sugar better. See which fruits are low, medium or high GI — and how to pair them for steadier blood sugar.",
+    alt: "Infographic grouping fruits by glycemic index — low GI such as apple, pear, guava, cherries and avocado; medium GI such as pineapple, mango and banana; and high GI such as watermelon, dates and ripe banana — with tips for smart fruit choices.",
+    href: "diabetes-diet-foods-to-eat-and-common-questions",
+  },
+];
 export function ConditionDirectory() {
   const [query, setQuery] = useState("");
   const directory = conditionDirectory();
@@ -349,6 +363,48 @@ export function Home() {
             ))}
           </div>
         </section>
+        {nutritionBanners.length > 0 && (
+          <section className="content-section nutrition-banners">
+            <div className="section-heading">
+              <div>
+                <span className="eyebrow">NUTRITION, MADE VISUAL</span>
+                <h2>Eat smart with simple visual guides</h2>
+              </div>
+              <Link className="text-link" to="/nutrition">
+                All nutrition <ArrowRight size={16} />
+              </Link>
+            </div>
+            {nutritionBanners.map((b) => (
+              <article className="nutri-banner" key={b.src}>
+                <Link
+                  className="nutri-figure"
+                  to="/blog/$slug"
+                  params={{ slug: b.href }}
+                  aria-label={b.title}
+                >
+                  <img
+                    src={b.src}
+                    alt={b.alt}
+                    width={b.width}
+                    height={b.height}
+                    loading="lazy"
+                  />
+                </Link>
+                <div className="nutri-copy">
+                  <h3>{b.title}</h3>
+                  <p>{b.blurb}</p>
+                  <Link className="guide-link" to="/blog/$slug" params={{ slug: b.href }}>
+                    Read the full guide <ArrowRight size={16} />
+                  </Link>
+                  <span className="nutri-note">
+                    Educational information, not medical advice. Glycemic index varies with
+                    ripeness, portion size and preparation.
+                  </span>
+                </div>
+              </article>
+            ))}
+          </section>
+        )}
         <section className="content-section">
           <div className="section-heading">
             <div>
