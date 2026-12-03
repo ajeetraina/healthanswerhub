@@ -1844,6 +1844,64 @@ html {
   border-left-color: var(--primary);
   font-weight: 650;
 }
+/* Conditions index/detail content spacing */
+.conditions-content .page-lead {
+  max-width: 680px;
+}
+.conditions-section-title {
+  font-size: 19px;
+  font-weight: 650;
+  margin: 40px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.conditions-content .home-topic-links {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.conditions-content .home-topic-links > a {
+  padding: 18px 20px;
+  border-radius: 8px;
+  font-size: 15px;
+  transition:
+    border-color 0.15s,
+    transform 0.15s;
+}
+.conditions-content .home-topic-links > a:hover {
+  transform: translateY(-2px);
+}
+.conditions-content .question-grid {
+  grid-template-columns: 1fr;
+  gap: 0;
+}
+.conditions-content .question-grid a {
+  align-items: center;
+  gap: 28px;
+  min-height: 0;
+  padding: 22px 4px;
+}
+.conditions-content .question-grid a:hover {
+  background: var(--accent);
+}
+.conditions-content .question-grid h3 {
+  font-size: 16px;
+  line-height: 1.35;
+}
+.conditions-content .question-grid p {
+  font-size: 13px;
+  margin-top: 6px;
+  color: var(--muted-foreground);
+  line-height: 1.55;
+}
+.conditions-content .question-grid a:hover h3 {
+  color: var(--primary);
+}
+@media (min-width: 1200px) {
+  .conditions-content .question-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 44px;
+  }
+}
 /* Foods-to-eat panel */
 .diet-panel {
   border: 1px solid var(--border);

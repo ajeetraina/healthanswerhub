@@ -147,16 +147,19 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
             </div>
           )}
           {section === "conditions" && !detail && (
-            <div className="home-topic-links">
-              {Object.entries(conditionTitles)
-                .filter(([slug]) => collectionAvailable(publishedArticles, "conditions", slug))
-                .map(([slug, name]) => (
-                  <Link key={slug} to="/conditions/$condition" params={{ condition: slug }}>
-                    {name}
-                    <ArrowRight size={16} />
-                  </Link>
-                ))}
-            </div>
+            <>
+              <h2 className="conditions-section-title">Browse by topic</h2>
+              <div className="home-topic-links">
+                {Object.entries(conditionTitles)
+                  .filter(([slug]) => collectionAvailable(publishedArticles, "conditions", slug))
+                  .map(([slug, name]) => (
+                    <Link key={slug} to="/conditions/$condition" params={{ condition: slug }}>
+                      {name}
+                      <ArrowRight size={16} />
+                    </Link>
+                  ))}
+              </div>
+            </>
           )}
           {section === "tests" && !detail && (
             <div className="report-library">
@@ -234,6 +237,11 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
                   </Link>
                 ))}
             </div>
+          )}
+          {isConditions && collection.length > 0 && (
+            <h2 className="conditions-section-title">
+              {detail ? "Related articles" : "Published articles"}
+            </h2>
           )}
           {section === "tests" || section === "questions" ? null : collection.length > 0 ? (
             <div className="question-grid">
