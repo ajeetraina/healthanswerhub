@@ -38,7 +38,7 @@ function conditionDirectory() {
     .sort((a, b) => a.title.localeCompare(b.title));
 }
 const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-// Visual nutrition banners shown on the homepage. Add a new entry here to publish
+// Visual health banners shown on the homepage. Add a new entry here to publish
 // another banner — image goes in public/images, href points to a published article.
 const nutritionBanners = [
   {
@@ -50,6 +50,40 @@ const nutritionBanners = [
       "Choose smart, eat right and manage blood sugar better. See which fruits are low, medium or high GI — and how to pair them for steadier blood sugar.",
     alt: "Infographic grouping fruits by glycemic index — low GI such as apple, pear, guava, cherries and avocado; medium GI such as pineapple, mango and banana; and high GI such as watermelon, dates and ripe banana — with tips for smart fruit choices.",
     href: "diabetes-diet-foods-to-eat-and-common-questions",
+    note: "Educational information, not medical advice. Glycemic index varies with ripeness, portion size and preparation.",
+  },
+  {
+    src: "/images/glucose-cost-of-poor-sleep.webp",
+    width: 1456,
+    height: 1500,
+    title: "The glucose cost of poor sleep",
+    blurb:
+      "Less sleep can mean higher glucose — even when your diet and medicines are on track. See how poor sleep raises stress hormones and blunts insulin sensitivity, plus simple habits to protect your levels.",
+    alt: "Infographic explaining how poor sleep raises blood glucose: stress hormones (cortisol) increase, the liver releases more glucose and insulin sensitivity decreases, with a chart showing up to 20–40% higher glucose after a single night of poor sleep and tips to aim for 7–8 hours of quality sleep.",
+    href: "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
+    note: "Educational information, not medical advice. Effects may vary between individuals.",
+  },
+  {
+    src: "/images/hidden-truths-about-fatty-liver.webp",
+    width: 1083,
+    height: 1414,
+    title: "Hidden truths about fatty liver",
+    blurb:
+      "Liver enzymes can look normal even with early fibrosis, and it isn’t only about alcohol. Understand the biomarkers that really matter — ALT/AST, triglycerides, HOMA-IR, FIB-4 and FibroScan — and the clinical nutrition that helps.",
+    alt: "Infographic on lesser-known facts about fatty liver disease: liver enzymes can be normal despite fat and early fibrosis, insulin resistance, visceral fat and poor sleep are major drivers, and it can progress silently — with key biomarkers (ALT/AST, triglycerides, fasting insulin and HOMA-IR, FIB-4/NFS, FibroScan) and an action plan covering protein, fibre, omega-3 and curcumin.",
+    href: "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
+    note: "Educational information, not medical advice. Discuss tests and treatment with a qualified clinician.",
+  },
+  {
+    src: "/images/fatty-liver-weight-loss-strategies.webp",
+    width: 1083,
+    height: 1390,
+    title: "Fatty liver & weight loss: newer strategies",
+    blurb:
+      "Beyond diet and exercise, science-backed habits can make a real difference — time-restricted eating, gut health, strength training, better sleep, morning sunlight, stress management and meal sequencing.",
+    alt: "Infographic on lesser-known, evidence-informed strategies for fatty liver and weight loss: time your eating with a 10–12 hour overnight fast, feed your gut microbiome with fermented foods and plant fibres, build muscle with resistance training, fix sleep quality, get morning sunlight, manage everyday stress and try a meal sequence of vegetables then protein then carbs.",
+    href: "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
+    note: "Educational information, not medical advice. Small, consistent changes add up — individual results vary.",
   },
 ];
 export function ConditionDirectory() {
@@ -367,11 +401,11 @@ export function Home() {
           <section className="content-section nutrition-banners">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">NUTRITION, MADE VISUAL</span>
-                <h2>Eat smart with simple visual guides</h2>
+                <span className="eyebrow">HEALTH, MADE VISUAL</span>
+                <h2>Understand your health with simple visual guides</h2>
               </div>
-              <Link className="text-link" to="/nutrition">
-                All nutrition <ArrowRight size={16} />
+              <Link className="text-link" to="/conditions">
+                All guides <ArrowRight size={16} />
               </Link>
             </div>
             {nutritionBanners.map((b) => (
@@ -396,10 +430,7 @@ export function Home() {
                   <Link className="guide-link" to="/blog/$slug" params={{ slug: b.href }}>
                     Read the full guide <ArrowRight size={16} />
                   </Link>
-                  <span className="nutri-note">
-                    Educational information, not medical advice. Glycemic index varies with
-                    ripeness, portion size and preparation.
-                  </span>
+                  <span className="nutri-note">{b.note}</span>
                 </div>
               </article>
             ))}
