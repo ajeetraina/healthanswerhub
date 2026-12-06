@@ -54,8 +54,8 @@ const nutritionBanners = [
   },
   {
     src: "/images/glucose-cost-of-poor-sleep.webp",
-    width: 1456,
-    height: 1500,
+    width: 1368,
+    height: 1362,
     title: "The glucose cost of poor sleep",
     blurb:
       "Less sleep can mean higher glucose — even when your diet and medicines are on track. See how poor sleep raises stress hormones and blunts insulin sensitivity, plus simple habits to protect your levels.",
@@ -63,20 +63,21 @@ const nutritionBanners = [
     href: "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
     note: "Educational information, not medical advice. Effects may vary between individuals.",
   },
-  {
-    src: "/images/hidden-truths-about-fatty-liver.webp",
-    width: 1083,
-    height: 1414,
-    title: "Hidden truths about fatty liver",
-    blurb:
-      "Liver enzymes can look normal even with early fibrosis, and it isn’t only about alcohol. Understand the biomarkers that really matter — ALT/AST, triglycerides, HOMA-IR, FIB-4 and FibroScan — and the clinical nutrition that helps.",
-    alt: "Infographic on lesser-known facts about fatty liver disease: liver enzymes can be normal despite fat and early fibrosis, insulin resistance, visceral fat and poor sleep are major drivers, and it can progress silently — with key biomarkers (ALT/AST, triglycerides, fasting insulin and HOMA-IR, FIB-4/NFS, FibroScan) and an action plan covering protein, fibre, omega-3 and curcumin.",
-    href: "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
-    note: "Educational information, not medical advice. Discuss tests and treatment with a qualified clinician.",
-  },
+  // Temporarily disabled until the image is added at public/images/hidden-truths-about-fatty-liver.webp
+  // {
+  //   src: "/images/hidden-truths-about-fatty-liver.webp",
+  //   width: 1083,
+  //   height: 1414,
+  //   title: "Hidden truths about fatty liver",
+  //   blurb:
+  //     "Liver enzymes can look normal even with early fibrosis, and it isn’t only about alcohol. Understand the biomarkers that really matter — ALT/AST, triglycerides, HOMA-IR, FIB-4 and FibroScan — and the clinical nutrition that helps.",
+  //   alt: "Infographic on lesser-known facts about fatty liver disease: liver enzymes can be normal despite fat and early fibrosis, insulin resistance, visceral fat and poor sleep are major drivers, and it can progress silently — with key biomarkers (ALT/AST, triglycerides, fasting insulin and HOMA-IR, FIB-4/NFS, FibroScan) and an action plan covering protein, fibre, omega-3 and curcumin.",
+  //   href: "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
+  //   note: "Educational information, not medical advice. Discuss tests and treatment with a qualified clinician.",
+  // },
   {
     src: "/images/fatty-liver-weight-loss-strategies.webp",
-    width: 1083,
+    width: 1090,
     height: 1390,
     title: "Fatty liver & weight loss: newer strategies",
     blurb:
