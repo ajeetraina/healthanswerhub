@@ -17,6 +17,7 @@ import {
   Scale,
   Search,
   ShieldCheck,
+  Sparkles,
   Stethoscope,
   Users,
   Wind,
@@ -25,6 +26,7 @@ import { Button } from "@/components/ui/button";
 import { topics } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
 import { conditionTitles, questions, collectionAvailable, reports } from "@/lib/collections";
+import { howItWorksTopics } from "@/lib/how-it-works";
 import { conditionDiet } from "@/lib/condition-diet";
 import { ToolCards } from "./tools";
 function conditionDirectory() {
@@ -85,6 +87,47 @@ const nutritionBanners = [
     alt: "Infographic on lesser-known, evidence-informed strategies for fatty liver and weight loss: time your eating with a 10–12 hour overnight fast, feed your gut microbiome with fermented foods and plant fibres, build muscle with resistance training, fix sleep quality, get morning sunlight, manage everyday stress and try a meal sequence of vegetables then protein then carbs.",
     href: "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
     note: "Educational information, not medical advice. Small, consistent changes add up — individual results vary.",
+  },
+  {
+    src: "/images/diabetes-favourite-foods.webp",
+    width: 1030,
+    height: 1030,
+    title: "Diabetes doesn’t mean declaring war on your favourite foods",
+    blurb:
+      "Roti, rice and potatoes aren’t automatically forbidden. What matters is your portion size, food combinations and overall eating habits. Learn to balance your meals instead of fearing every carbohydrate — stop fearing food and start understanding it.",
+    alt: "Infographic titled ‘Diabetes doesn’t mean declaring war on your favourite foods’: roti, rice and potatoes are not automatically forbidden; what matters is portion size, food combinations and overall eating habits; learn to balance your meals instead of fearing every carbohydrate.",
+    href: "diabetes-diet-foods-to-eat-and-common-questions",
+    note: "Educational information, not medical advice. Discuss personalised portions and targets with your clinician or dietitian.",
+  },
+  {
+    src: "/images/resistant-starch-gut-health.webp",
+    width: 1040,
+    height: 1370,
+    title: "How resistant starch supports your gut health",
+    blurb:
+      "Resistant starch is a special carbohydrate that resists digestion in the small intestine and feeds the good bacteria in your gut. Find it in green bananas, cooked-and-cooled oats, potatoes, rice, lentils and beans — cook, cool for 4–12 hours, then enjoy cold or reheated.",
+    alt: "Infographic ‘How resistant starch supports your gut health’: resistant starch is a carbohydrate that resists digestion and feeds good gut bacteria; top food sources include green bananas, cooked-and-cooled oats, potatoes, rice, lentils and beans; benefits include feeding beneficial gut bacteria, supporting a healthy gut barrier, promoting regular bowel movements, reducing inflammation and a diverse microbiome; use it by cooking, cooling for 4–12 hours, then eating cold or reheated.",
+    href: "insulin-resistance-meaning-symptoms-and-tests",
+    note: "Educational information, not medical advice. Introduce high-fibre foods gradually and discuss changes with your clinician.",
+    source: {
+      label: "Dr Adarsha Gowda on LinkedIn",
+      url: "https://www.linkedin.com/posts/dr-adarsha-gowda-854a421a6_one-of-my-favorite-gut-health-tips-is-something-share-7535879437494476800-wzqP/",
+    },
+  },
+  {
+    src: "/images/gluten-free-snacks-evening.webp",
+    width: 1368,
+    height: 1358,
+    title: "Gluten-free snacks: 5 easy bites for evening munching",
+    blurb:
+      "Naturally gluten-free and nutritious evening snacks that curb cravings and keep you energized — masala makhana, besan chilla bites, sweet potato chaat, poha chivra and corn & paneer tikkis, each offering a good mix of protein, fibre and key micronutrients.",
+    alt: "Infographic ‘Gluten-free snacks: 5 easy bites for evening munching’ featuring masala makhana (light, crunchy, antioxidant-rich), besan chilla bites (protein-packed), sweet potato chaat (fibre-rich and gut-friendly), poha chivra (light, nutty crunch) and corn & paneer tikkis (protein-rich), with a dietitian’s note that they are naturally gluten-free, provide protein, fibre and micronutrients and help curb unhealthy cravings.",
+    href: "diabetes-diet-foods-to-eat-and-common-questions",
+    note: "Educational information, not medical advice. Portion sizes still matter — adjust to your own nutrition goals.",
+    source: {
+      label: "Tarang Jassal on LinkedIn",
+      url: "https://www.linkedin.com/posts/tarang-jassal-59a48419a_fuelchemy-glutenfreesnacks-healthysnacking-share-7535594169931563008-cxIh/",
+    },
   },
 ];
 export function ConditionDirectory() {
@@ -200,7 +243,9 @@ export function SearchBox({
       <form className={`health-search ${compact ? "compact-search" : ""}`} onSubmit={submit}>
         <Search size={22} />
         <input
+          role="combobox"
           aria-label="Search health information"
+          aria-autocomplete="list"
           placeholder={placeholder}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -417,13 +462,7 @@ export function Home() {
                   params={{ slug: b.href }}
                   aria-label={b.title}
                 >
-                  <img
-                    src={b.src}
-                    alt={b.alt}
-                    width={b.width}
-                    height={b.height}
-                    loading="lazy"
-                  />
+                  <img src={b.src} alt={b.alt} width={b.width} height={b.height} loading="lazy" />
                 </Link>
                 <div className="nutri-copy">
                   <h3>{b.title}</h3>
@@ -432,6 +471,14 @@ export function Home() {
                     Read the full guide <ArrowRight size={16} />
                   </Link>
                   <span className="nutri-note">{b.note}</span>
+                  {"source" in b && b.source ? (
+                    <span className="nutri-note nutri-source">
+                      Source:{" "}
+                      <a href={b.source.url} target="_blank" rel="noopener noreferrer nofollow">
+                        {b.source.label}
+                      </a>
+                    </span>
+                  ) : null}
                 </div>
               </article>
             ))}
@@ -452,6 +499,26 @@ export function Home() {
               <Link key={r.slug} to="/tests/$test" params={{ test: r.slug }}>
                 <FileText size={20} />
                 <h3>{r.title}</h3>
+                <ArrowRight size={16} />
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section className="content-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">HOW IT WORKS</span>
+              <h2>Understand how your body works</h2>
+            </div>
+            <Link className="text-link" to="/how-it-works">
+              All explainers <ArrowRight size={16} />
+            </Link>
+          </div>
+          <div className="report-home-grid">
+            {howItWorksTopics.slice(0, 6).map((t) => (
+              <Link key={t.slug} to="/how-it-works/$topic" params={{ topic: t.slug }}>
+                <Sparkles size={20} />
+                <h3>{t.title}</h3>
                 <ArrowRight size={16} />
               </Link>
             ))}
