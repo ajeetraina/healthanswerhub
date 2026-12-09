@@ -17,7 +17,6 @@ import {
   Scale,
   Search,
   ShieldCheck,
-  Sparkles,
   Stethoscope,
   Users,
   Wind,
@@ -26,7 +25,6 @@ import { Button } from "@/components/ui/button";
 import { topics } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
 import { conditionTitles, questions, collectionAvailable, reports } from "@/lib/collections";
-import { howItWorksTopics } from "@/lib/how-it-works";
 import { conditionDiet } from "@/lib/condition-diet";
 import { ToolCards } from "./tools";
 function conditionDirectory() {
@@ -499,26 +497,6 @@ export function Home() {
               <Link key={r.slug} to="/tests/$test" params={{ test: r.slug }}>
                 <FileText size={20} />
                 <h3>{r.title}</h3>
-                <ArrowRight size={16} />
-              </Link>
-            ))}
-          </div>
-        </section>
-        <section className="content-section">
-          <div className="section-heading">
-            <div>
-              <span className="eyebrow">HOW IT WORKS</span>
-              <h2>Understand how your body works</h2>
-            </div>
-            <Link className="text-link" to="/how-it-works">
-              All explainers <ArrowRight size={16} />
-            </Link>
-          </div>
-          <div className="report-home-grid">
-            {howItWorksTopics.slice(0, 6).map((t) => (
-              <Link key={t.slug} to="/how-it-works/$topic" params={{ topic: t.slug }}>
-                <Sparkles size={20} />
-                <h3>{t.title}</h3>
                 <ArrowRight size={16} />
               </Link>
             ))}
