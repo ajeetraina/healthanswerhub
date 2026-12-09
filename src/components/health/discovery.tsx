@@ -127,6 +127,53 @@ const nutritionBanners = [
       url: "https://www.linkedin.com/posts/tarang-jassal-59a48419a_fuelchemy-glutenfreesnacks-healthysnacking-share-7535594169931563008-cxIh/",
     },
   },
+  {
+    src: "/images/pcos-explained-guide.webp",
+    width: 1200,
+    height: 1553,
+    title: "Understanding PCOS",
+    blurb:
+      "PCOS is a cluster of features, not a single problem — diagnosed when at least two of three signs are present: irregular ovulation, signs of excess androgens and polycystic ovaries on a scan. Insulin resistance is a key driver, which is why lifestyle changes often ease several symptoms at once. It is very manageable once understood.",
+    alt: "Infographic ‘Understanding PCOS (Polycystic Ovary Syndrome)’: diagnosed with the Rotterdam criteria when at least two of three features are present — irregular or absent ovulation, signs of excess androgens such as acne and excess hair, and polycystic ovaries on ultrasound; common symptoms include irregular periods, excess hair growth, scalp hair thinning, darkened skin patches and weight around the middle; insulin resistance is a key driver, and managing PCOS involves a balanced whole-food diet, regular activity, good sleep and modest weight loss if needed.",
+    href: "pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options",
+    note: "Educational information, not medical advice. Diagnosis rules out other causes — discuss symptoms with a clinician.",
+  },
+  // Temporarily disabled until the image is added at public/images/blood-pressure-numbers-guide.webp
+  // {
+  //   src: "/images/blood-pressure-numbers-guide.webp",
+  //   width: 1200,
+  //   height: 1553,
+  //   title: "Know your blood pressure numbers",
+  //   blurb:
+  //     "A reading has two numbers — systolic (heart contracting) over diastolic (heart resting). See where yours falls: normal, elevated, stage 1, stage 2 or a hypertensive crisis that needs urgent care — plus the lifestyle steps that lower pressure, from less salt to regular activity.",
+  //   alt: "Infographic ‘Know your blood pressure numbers (mmHg)’ explaining systolic (heart contracts) over diastolic (heart rests), with a colour-banded category table — normal below 120 and below 80; elevated 120–129 and below 80; stage 1 high 130–139 or 80–89; stage 2 high 140+ or 90+; and crisis higher than 180 and/or higher than 120, needing urgent care — and a ‘lifestyle first’ strip covering less salt, more vegetables and fruit, regular activity, healthy weight, limiting alcohol and not smoking.",
+  //   href: "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment",
+  //   note: "Educational information, not medical advice. Thresholds vary between guidelines — your clinician interprets your numbers.",
+  // },
+  // Temporarily disabled until the image is added at public/images/hba1c-number-guide.webp
+  // {
+  //   src: "/images/hba1c-number-guide.webp",
+  //   width: 1200,
+  //   height: 1553,
+  //   title: "What your HbA1c number means",
+  //   blurb:
+  //     "HbA1c reflects your average blood glucose over the past two to three months — no fasting needed, just a simple blood sample. See the ranges that signal normal, prediabetes and diabetes, and why the right target for people with diabetes is personal, agreed with your clinician.",
+  //   alt: "Infographic ‘What your HbA1c number means’: HbA1c shows your average blood glucose over the past 2–3 months, needs no fasting and uses a simple blood sample; a colour-banded range table shows normal below 5.7%, prediabetes 5.7% to 6.4% and diabetes 6.5% or higher; a common general target for people with diabetes is around 7%, but the right target is personal and agreed with a clinician.",
+  //   href: "hba1c-test-meaning-procedure-and-costs",
+  //   note: "Educational information, not medical advice. Cut-offs vary slightly between labs and guidelines.",
+  // },
+  // Temporarily disabled until the image is added at public/images/insulin-resistance-explained.webp
+  // {
+  //   src: "/images/insulin-resistance-explained.webp",
+  //   width: 1200,
+  //   height: 1553,
+  //   title: "Insulin resistance explained",
+  //   blurb:
+  //     "When cells respond poorly to insulin, the pancreas makes more — so blood glucose can stay normal for years and the process goes unnoticed. Learn the quiet signs to watch for, the conditions it links to, and the everyday habits that improve insulin sensitivity.",
+  //   alt: "Infographic ‘Insulin resistance explained’: cells respond poorly to insulin so the pancreas makes more, keeping blood glucose normal for years so it often goes unnoticed; often-silent signs to watch for include darkened velvety skin patches (acanthosis nigricans), a larger waist measurement and skin tags; it is linked with prediabetes and type 2 diabetes, PCOS, fatty liver and metabolic syndrome; what helps includes regular movement and strength training, losing some waist weight, vegetables and whole grains, less sugary and processed food, better sleep and less stress.",
+  //   href: "insulin-resistance-meaning-symptoms-and-tests",
+  //   note: "Educational information, not medical advice. No single test diagnoses it — clinicians look at the whole picture.",
+  // },
 ];
 export function ConditionDirectory() {
   const [query, setQuery] = useState("");
