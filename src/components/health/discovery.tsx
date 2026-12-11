@@ -42,6 +42,28 @@ const ALPHABET = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 // another banner — image goes in public/images, href points to a published article.
 const nutritionBanners = [
   {
+    src: "/images/insulin-resistance-silent-epidemic.webp",
+    width: 551,
+    height: 789,
+    title: "Insulin resistance: the silent epidemic",
+    blurb:
+      "Insulin resistance can build for years — often decades — before blood glucose rises enough to be called diabetes. See the five stages from metabolic health to type 2 diabetes, why treating only the glucose number misses the root cause, and the habits that improve insulin sensitivity.",
+    alt: "Infographic ‘Insulin resistance: the silent epidemic’ showing five stages of progressive insulin resistance — stage 1 metabolic health, stage 2 compensation, stage 3 insulin resistance established, stage 4 pre-diabetes and stage 5 type 2 diabetes — with insulin, blood glucose and insulin sensitivity curves, the consequences of adding more insulin to lower glucose, and a ‘right approach’ of lowering insulin and improving insulin sensitivity through nutrition, weight management, strength training, movement, sleep and stress reduction.",
+    href: "insulin-resistance-meaning-symptoms-and-tests",
+    note: "Educational information, not medical advice. Discuss testing and treatment with a qualified clinician.",
+  },
+  {
+    src: "/images/iron-absorption-vitamin-c-vs-calcium.webp",
+    width: 810,
+    height: 533,
+    title: "Iron absorption: when vitamin C and calcium push in opposite directions",
+    blurb:
+      "Vitamin C helps your body absorb iron from plant foods, while large amounts of calcium can get in the way. See how to pair foods for better iron uptake — and why, in most real-world meals, vitamin C still offers meaningful benefits unless a lot of calcium is eaten at the same time.",
+    alt: "Infographic ‘Iron absorption: when vitamin C and calcium push in opposite directions’ showing vitamin C as an enhancer that reduces iron to its absorbable form and keeps it soluble, non-heme iron from plant foods such as lentils, beans, tofu and leafy greens, and calcium as an inhibitor that interferes with iron uptake inside intestinal cells; the outcome depends on the vitamin C to iron ratio, amount of calcium, individual iron status and total amount of non-heme iron, with a reminder to balance variety and make smarter choices.",
+    href: "diabetes-diet-foods-to-eat-and-common-questions",
+    note: "Educational information, not medical advice. Individual iron needs and absorption vary — discuss supplements and testing with your clinician.",
+  },
+  {
     src: "/images/fruits-glycemic-index.webp",
     width: 1052,
     height: 1600,
@@ -492,8 +514,8 @@ export function Home() {
           <section className="content-section nutrition-banners">
             <div className="section-heading">
               <div>
-                <span className="eyebrow">HEALTH, MADE VISUAL</span>
-                <h2>Understand your health with simple visual guides</h2>
+                <span className="eyebrow">NUTRITION, MADE VISUAL</span>
+                <h2>Eat smart with simple visual guides</h2>
               </div>
               <Link className="text-link" to="/conditions">
                 All guides <ArrowRight size={16} />
