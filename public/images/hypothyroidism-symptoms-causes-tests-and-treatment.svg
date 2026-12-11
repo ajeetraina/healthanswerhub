@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Illustration of the butterfly-shaped thyroid gland at the front of the neck with a TSH feedback arrow">
+  <rect width="1200" height="800" fill="#e6f4f1"/>
+  <rect x="0" y="0" width="1200" height="800" fill="url(#g)"/>
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#eef8f5"/>
+      <stop offset="1" stop-color="#d8efe9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- neck silhouette -->
+  <path d="M470 800 C470 620 500 560 500 480 L700 480 C700 560 730 620 730 800 Z" fill="#ffffff" opacity="0.65"/>
+  <circle cx="600" cy="360" r="130" fill="#ffffff" opacity="0.65"/>
+
+  <!-- butterfly-shaped thyroid -->
+  <g transform="translate(600 470)">
+    <path d="M0 -20 C-70 -70 -150 -55 -150 10 C-150 70 -80 95 -30 55 C-15 44 -6 30 0 14 C6 30 15 44 30 55 C80 95 150 70 150 10 C150 -55 70 -70 0 -20 Z" fill="#2f9d8f" stroke="#1f7a6f" stroke-width="5"/>
+    <rect x="-10" y="-30" width="20" height="70" rx="8" fill="#1f7a6f"/>
+  </g>
+
+  <!-- feedback arrow motif -->
+  <defs>
+    <marker id="a" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L9 4 L0 8 Z" fill="#1f7a6f"/>
+    </marker>
+  </defs>
+  <path d="M600 230 C520 250 520 310 560 345" fill="none" stroke="#1f7a6f" stroke-width="5" marker-end="url(#a)"/>
+  <text x="600" y="210" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#16343a">TSH</text>
+
+  <text x="80" y="120" font-family="system-ui, sans-serif" font-size="56" font-weight="800" fill="#16343a">Hypothyroidism</text>
+  <text x="82" y="175" font-family="system-ui, sans-serif" font-size="30" fill="#4f7a74">Understanding the underactive thyroid</text>
+</svg>

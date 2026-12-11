@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="The pituitary gland releases TSH, which signals the thyroid to release T4 and T3; rising thyroid hormone lowers TSH in a feedback loop">
+  <rect width="1200" height="675" fill="#f3faf8"/>
+  <text x="600" y="60" text-anchor="middle" font-family="system-ui, sans-serif" font-size="30" font-weight="700" fill="#16343a">How thyroid hormone is regulated</text>
+
+  <!-- Pituitary -->
+  <rect x="120" y="150" width="300" height="140" rx="16" fill="#ffffff" stroke="#1f7a6f" stroke-width="3"/>
+  <text x="270" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#16343a">Pituitary gland</text>
+  <text x="270" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#4f7a74">in the brain</text>
+
+  <!-- Thyroid -->
+  <rect x="780" y="150" width="300" height="140" rx="16" fill="#ffffff" stroke="#1f7a6f" stroke-width="3"/>
+  <text x="930" y="205" text-anchor="middle" font-family="system-ui, sans-serif" font-size="26" font-weight="700" fill="#16343a">Thyroid gland</text>
+  <text x="930" y="245" text-anchor="middle" font-family="system-ui, sans-serif" font-size="20" fill="#4f7a74">in the neck</text>
+
+  <!-- Body tissues -->
+  <rect x="450" y="470" width="300" height="130" rx="16" fill="#e6f4f1" stroke="#1f7a6f" stroke-width="3"/>
+  <text x="600" y="520" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" font-weight="700" fill="#16343a">Body tissues</text>
+  <text x="600" y="556" text-anchor="middle" font-family="system-ui, sans-serif" font-size="19" fill="#4f7a74">metabolism, energy use</text>
+
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="9" refY="4" orient="auto">
+      <path d="M0 0 L9 4 L0 8 Z" fill="#1f7a6f"/>
+    </marker>
+  </defs>
+
+  <!-- TSH: pituitary -> thyroid -->
+  <line x1="420" y1="200" x2="770" y2="200" stroke="#1f7a6f" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="595" y="185" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="700" fill="#1f7a6f">TSH</text>
+  <text x="595" y="228" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#4f7a74">"work harder"</text>
+
+  <!-- T4/T3: thyroid -> tissues -->
+  <line x1="880" y1="290" x2="700" y2="470" stroke="#1f7a6f" stroke-width="4" marker-end="url(#arrow)"/>
+  <text x="840" y="400" text-anchor="middle" font-family="system-ui, sans-serif" font-size="21" font-weight="700" fill="#1f7a6f">T4 &#8594; T3</text>
+
+  <!-- Feedback: tissues/hormone level -> pituitary -->
+  <path d="M450 520 C260 520 270 360 270 300" fill="none" stroke="#9a6a2f" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#arrow)"/>
+  <text x="300" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#9a6a2f">feedback: more hormone</text>
+  <text x="300" y="454" text-anchor="middle" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#9a6a2f">lowers TSH</text>
+
+  <text x="600" y="648" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#6b8f89">In hypothyroidism the thyroid cannot keep up, so hormone levels fall and TSH rises.</text>
+</svg>

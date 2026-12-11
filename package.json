@@ -13,7 +13,9 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "prebuild": "bun scripts/generate-discovery.ts",
-    "content:validate": "bun scripts/generate-discovery.ts"
+    "content:validate": "bun scripts/generate-discovery.ts",
+    "content:new": "bun scripts/new-article.ts new",
+    "content:check": "bun scripts/new-article.ts check"
   },
   "overrides": {
     "rolldown": "1.2.1",

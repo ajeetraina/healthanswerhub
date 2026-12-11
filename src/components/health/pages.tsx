@@ -1266,6 +1266,13 @@ export function ArticlePage({ slug }: { slug: string }) {
                     {children}
                   </a>
                 ),
+                img: ({ src, alt }) =>
+                  typeof src === "string" ? (
+                    <figure className="article-figure">
+                      <img src={src} alt={alt ?? ""} loading="lazy" width={1200} height={675} />
+                      {alt ? <figcaption>{alt}</figcaption> : null}
+                    </figure>
+                  ) : null,
               }}
             >
               {article.body}

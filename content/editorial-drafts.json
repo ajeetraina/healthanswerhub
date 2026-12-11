@@ -1806,5 +1806,65 @@
     "disclosure": "",
     "status": "draft",
     "body": ""
+  },
+  {
+    "title": "Hypothyroidism (Underactive Thyroid): Symptoms, Causes, Tests and Treatment",
+    "slug": "hypothyroidism-symptoms-causes-tests-and-treatment",
+    "description": "A clear guide to hypothyroidism (underactive thyroid): common symptoms, what causes it, the TSH and thyroid hormone tests used to diagnose it, and how it is treated.",
+    "category": "thyroid-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-11",
+    "updatedDate": "2026-12-11",
+    "featuredImage": "/images/hypothyroidism-symptoms-causes-tests-and-treatment.svg",
+    "featuredImageAlt": "Illustration of the butterfly-shaped thyroid gland at the front of the neck with a TSH feedback arrow",
+    "references": [
+      {
+        "title": "Underactive thyroid (hypothyroidism) — NHS",
+        "url": "https://www.nhs.uk/conditions/underactive-thyroid-hypothyroidism/",
+        "date": "2025"
+      },
+      {
+        "title": "Hypothyroidism (underactive thyroid) — Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/hypothyroidism/symptoms-causes/syc-20350284",
+        "date": "2025"
+      },
+      {
+        "title": "Hypothyroidism (Underactive Thyroid) — NIDDK, National Institutes of Health",
+        "url": "https://www.niddk.nih.gov/health-information/endocrine-diseases/hypothyroidism",
+        "date": "2025"
+      },
+      {
+        "title": "Hypothyroidism — Cleveland Clinic",
+        "url": "https://my.clevelandclinic.org/health/diseases/12120-hypothyroidism",
+        "date": "2025"
+      },
+      {
+        "title": "Hypothyroidism — American Thyroid Association",
+        "url": "https://www.thyroid.org/hypothyroidism/",
+        "date": "2025"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 6,
+    "tags": [
+      "hypothyroidism",
+      "underactive thyroid",
+      "thyroid",
+      "tsh",
+      "thyroid health"
+    ],
+    "relatedArticles": [],
+    "seoTitle": "Hypothyroidism (Underactive Thyroid): Symptoms, Causes, Tests & Treatment",
+    "seoDescription": "What hypothyroidism is, its common symptoms and causes, the TSH and thyroid hormone tests used to diagnose it, and how an underactive thyroid is treated.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/hypothyroidism-symptoms-causes-tests-and-treatment/",
+    "subcategory": "",
+    "body": ""
   }
 ]

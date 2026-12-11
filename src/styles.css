@@ -3102,6 +3102,24 @@ html {
   aspect-ratio: 3 / 2;
   object-fit: cover;
 }
+.article-figure {
+  margin: 28px 0;
+}
+.article-figure img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: var(--accent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+.article-figure figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
 .direct-answer {
   background: var(--accent);
   border-left: 3px solid var(--primary);
