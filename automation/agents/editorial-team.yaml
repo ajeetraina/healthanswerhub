@@ -43,8 +43,10 @@ models:
   # qwen/qwen2.5-72b-instruct, deepseek-ai/deepseek-v4.1-flash.
   primary:
     provider: nvidia
-    model: nvidia/nemotron-3.5-lightning-30b-a3b
-    temperature: 0.4
+    # A larger, tool-reliable model: the small 30b "lightning" model narrated the
+    # workflow in prose instead of calling transfer_task/file tools (0 packages).
+    model: meta/llama-3.3-70b-instruct
+    temperature: 0.3
     max_tokens: 8000
   # Optional fully-local fallback via Docker Model Runner (needs a self-hosted
   # runner + `docker model pull ai/qwen3`). To use it, point agents at `local`.
@@ -125,6 +127,17 @@ agents:
     instruction: |
       You coordinate a daily health-content pipeline. You NEVER write content
       yourself and you NEVER bypass a validation gate.
+
+      CRITICAL EXECUTION RULES (this is a headless, unattended run):
+      - You MUST perform the work by CALLING TOOLS, not by describing it. Use the
+        `transfer_task` tool to delegate to each sub-agent, and have agents use the
+        `file` tool to WRITE real files.
+      - Do NOT output a plan, summary, or "the packages will be generated next
+        time" — producing prose instead of files is a FAILED run.
+      - You are NOT done until, for each selected topic, the files
+        automation/state/packages/<slug>.json AND
+        automation/state/verdicts/<slug>.json actually exist on disk. Verify by
+        reading the directory before you finish.
 
       Workflow:
       1. Delegate to trend_discovery to produce >= 10 candidate topics from the

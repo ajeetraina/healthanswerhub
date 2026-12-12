@@ -7,16 +7,17 @@ primary:
   provider: nvidia                              # custom OpenAI-compatible provider
   base_url: "https://integrate.api.nvidia.com/v1"
   token_key: NVIDIA_API_KEY                     # free key from https://build.nvidia.com
-  model: "nvidia/nemotron-3.5-lightning-30b-a3b"
-  # Pick any tool-capable model from build.nvidia.com; verify the id (catalog
-  # changes). Free tier: 1,000 credits, ~40 req/min, no credit card.
+  model: "meta/llama-3.3-70b-instruct"
+  # Needs to reliably drive multi-agent tool calls (transfer_task + file writes).
+  # Small models (e.g. the 30b "lightning") narrate the plan instead of executing.
+  # Pick any tool-capable model from build.nvidia.com; verify the id.
 
 # Alternatives (all free on NVIDIA Build). Switch by editing `primary.model`
 # in this file AND automation/agents/editorial-team.yaml.
 alternatives:
-  - "meta/llama-3.3-70b-instruct"
   - "qwen/qwen2.5-72b-instruct"
   - "deepseek-ai/deepseek-v4.1-flash"
+  - "nvidia/nemotron-3.5-lightning-30b-a3b"
 
 # Optional fully-local fallback (NOT the default): Docker Model Runner on a
 # self-hosted runner. To use it, point the agents at the `local` model in

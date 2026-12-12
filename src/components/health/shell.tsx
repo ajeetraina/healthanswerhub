@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Activity, ArrowUpRight, ChevronDown, Menu, PenLine, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, PenLine, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { nav } from "@/lib/site";
 import { conditionTitles, collectionAvailable } from "@/lib/collections";
@@ -8,13 +8,13 @@ import { publishedArticles } from "@/lib/content";
 export function Logo() {
   return (
     <Link to="/" className="brand" aria-label="HealthAnswerHub home">
-      <span className="brand-mark">
-        <Activity size={25} />
-      </span>
-      <span>
-        Health<span className="text-primary">Answer</span>Hub
-        <span className="brand-tagline">YOUR HEALTH QUESTIONS. EVIDENCE-BASED ANSWERS.</span>
-      </span>
+      <img
+        src="/images/logo.webp"
+        alt="HealthAnswerHub — Trusted health answers for a better life"
+        className="brand-logo"
+        width={900}
+        height={300}
+      />
     </Link>
   );
 }

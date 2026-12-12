@@ -154,6 +154,13 @@ p {
   font-weight: 730;
   white-space: nowrap;
 }
+.brand-logo {
+  display: block;
+  height: auto;
+  width: auto;
+  max-height: 60px;
+  max-width: 100%;
+}
 .brand-mark {
   display: grid;
   place-items: center;
@@ -967,6 +974,9 @@ h2 {
 .footer .brand-mark {
   width: 32px;
   height: 30px;
+}
+.footer .brand-logo {
+  max-height: 46px;
 }
 .footer-grid p {
   font-size: 11px;
