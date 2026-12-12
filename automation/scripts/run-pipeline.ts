@@ -81,13 +81,17 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
     "independent medical-evidence, safety and quality validators, and WRITE each finished article package " +
     `to ${PACKAGES_DIR}/<slug>.json and its validator verdicts to ${VERDICTS_DIR}/<slug>.json. ` +
     "Publish nothing yourself; the deterministic publisher handles that. If no topic qualifies, write no files.";
+  // No --json: we read results from files on disk (packages/verdicts), not from
+  // stdout, and the JSON transcript is huge. maxBuffer is raised well above the
+  // 1 MB default so a long transcript can't trigger ENOBUFS and kill the agent.
   const res = spawnSync(
     "docker",
-    ["agent", "run", "--exec", "--safety", "restricted", "--json", AGENT_FILE, prompt],
+    ["agent", "run", "--exec", "--safety", "restricted", AGENT_FILE, prompt],
     {
       cwd: REPO_ROOT,
       encoding: "utf8",
       timeout: 55 * 60 * 1000,
+      maxBuffer: 256 * 1024 * 1024,
       env: { ...process.env, TELEMETRY_ENABLED: "false" },
     },
   );
