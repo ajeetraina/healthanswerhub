@@ -73,7 +73,7 @@ export function toMarkdown(s: RunState): string {
   if (s.warnings.length) lines.push(`## Warnings\n${s.warnings.map((w) => `- ${w}`).join("\n")}\n`);
   lines.push("---");
   lines.push(
-    "_Infrastructure cost: $0 (local open-weight model via Docker Model Runner; free RSS/API sources). AI-assisted content with automated evidence and safety checks — not physician-reviewed._",
+    `_Infrastructure cost: $0 (free model via ${s.model}; free RSS/API sources). AI-assisted content with automated evidence and safety checks — not physician-reviewed._`,
   );
   return lines.join("\n");
 }

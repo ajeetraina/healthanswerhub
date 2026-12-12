@@ -81,19 +81,33 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
     "independent medical-evidence, safety and quality validators, and WRITE each finished article package " +
     `to ${PACKAGES_DIR}/<slug>.json and its validator verdicts to ${VERDICTS_DIR}/<slug>.json. ` +
     "Publish nothing yourself; the deterministic publisher handles that. If no topic qualifies, write no files.";
+  // No --json: we read results from files on disk (packages/verdicts), not from
+  // stdout, and the JSON transcript is huge. maxBuffer is raised well above the
+  // 1 MB default so a long transcript can't trigger ENOBUFS and kill the agent.
   const res = spawnSync(
     "docker",
-    ["agent", "run", "--exec", "--safety", "restricted", "--json", AGENT_FILE, prompt],
+    ["agent", "run", "--exec", "--safety", "restricted", AGENT_FILE, prompt],
     {
       cwd: REPO_ROOT,
       encoding: "utf8",
       timeout: 55 * 60 * 1000,
+      maxBuffer: 256 * 1024 * 1024,
       env: { ...process.env, TELEMETRY_ENABLED: "false" },
     },
   );
+  // Surface the Docker Agent transcript so CI logs show what the model actually
+  // did (and any NVIDIA/model error). Previously this was swallowed.
+  const stdout = res.stdout ?? "";
+  const stderr = res.stderr ?? "";
+  if (stdout.trim()) console.error(`[editorial-team stdout]\n${stdout.slice(-4000)}`);
+  if (stderr.trim()) console.error(`[editorial-team stderr]\n${stderr.slice(-4000)}`);
+  const tail = (stderr.trim() || stdout.trim() || "no output").slice(-800);
   return {
     ok: res.status === 0,
-    detail: res.status === 0 ? "editorial team completed" : (res.stderr || "").slice(-600),
+    detail:
+      res.status === 0
+        ? "editorial team completed"
+        : `docker agent exited ${res.status ?? "null"}${res.error ? ` (${res.error.message})` : ""}: ${tail}`,
   };
 }
 
