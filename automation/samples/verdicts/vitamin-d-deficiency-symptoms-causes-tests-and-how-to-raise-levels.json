@@ -1,0 +1,44 @@
+[
+  {
+    "validator": "medical-evidence",
+    "slug": "vitamin-d-deficiency-symptoms-causes-tests-and-how-to-raise-levels",
+    "verdict": "pass",
+    "riskLevel": "LOW",
+    "checks": [
+      { "name": "claims_supported_by_authoritative_sources", "passed": true, "detail": "All substantive claims map to NHS, NIH ODS or MedlinePlus." },
+      { "name": "no_fabricated_citations", "passed": true, "detail": "All three references were retrieved and read in full." },
+      { "name": "no_overstated_claims", "passed": true, "detail": "Ranges described as laboratory-dependent; no causation overreach." },
+      { "name": "uncertainty_communicated", "passed": true, "detail": "Notes symptoms are non-specific and a single number is not diagnostic." }
+    ],
+    "unsupportedClaims": [],
+    "revisionInstructions": []
+  },
+  {
+    "validator": "medical-safety",
+    "slug": "vitamin-d-deficiency-symptoms-causes-tests-and-how-to-raise-levels",
+    "verdict": "pass",
+    "riskLevel": "LOW",
+    "checks": [
+      { "name": "no_individualized_dosing", "passed": true, "detail": "No specific prescription doses; defers to clinician." },
+      { "name": "no_dangerous_advice", "passed": true, "detail": "Warns against high-dose self-treatment and hypercalcaemia." },
+      { "name": "red_flags_present", "passed": true, "detail": "Includes when-to-see-a-doctor and emergency calcium symptoms." },
+      { "name": "educational_low_risk", "passed": true, "detail": "General preventive nutrition education; non-personalized." }
+    ],
+    "unsupportedClaims": [],
+    "revisionInstructions": []
+  },
+  {
+    "validator": "originality-quality",
+    "slug": "vitamin-d-deficiency-symptoms-causes-tests-and-how-to-raise-levels",
+    "verdict": "pass",
+    "riskLevel": "LOW",
+    "checks": [
+      { "name": "readability", "passed": true, "detail": "Plain language, question-based headings." },
+      { "name": "no_keyword_stuffing", "passed": true, "detail": "Natural keyword use." },
+      { "name": "complete_structure", "passed": true, "detail": "Direct answer, takeaways, FAQ, when-to-see-a-doctor, references, disclosure." },
+      { "name": "metadata_present", "passed": true, "detail": "SEO title/description and alt text within limits." }
+    ],
+    "unsupportedClaims": [],
+    "revisionInstructions": []
+  }
+]

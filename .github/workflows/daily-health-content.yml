@@ -1,0 +1,141 @@
+name: Daily Health Content Publishing
+
+# Runs at 09:00 IST (03:30 UTC) daily. Also runnable on demand (dry run by default).
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run (no writes, no publish)"
+        type: boolean
+        default: true
+      publish_mode:
+        description: "How approved LOW-risk articles are published"
+        type: choice
+        options: [pr, direct]
+        default: pr
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-health-content
+  cancel-in-progress: false
+
+env:
+  # Pin for reproducibility. Replace action tags below with commit SHAs and the
+  # model tag with a digest (docker model pull ai/qwen3@sha256:...) before enabling
+  # unattended publication.
+  DOCKER_AGENT_VERSION: "v1.157.2"
+  MODEL_REF: "dmr/ai/qwen3:latest"
+  TELEMETRY_ENABLED: "false"
+
+jobs:
+  # ---------------------------------------------------------------------------
+  # Job 1 — deterministic checks. Free, runs on GitHub-hosted runners, needs no
+  # model. Proves the gates and tests pass and runs an offline pipeline dry run.
+  # ---------------------------------------------------------------------------
+  deterministic-checks:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4 # pin to SHA for full reproducibility
+      - uses: oven-sh/setup-bun@v2 # pin to SHA for full reproducibility
+        with:
+          bun-version: "1.1.x"
+      - run: bun install --frozen-lockfile
+      - name: Gate + unit tests
+        run: bun run test
+      - name: Build content inventory (read-only)
+        run: bun automation/scripts/audit-content.ts --print
+      - name: Offline pipeline dry run (no model, no writes)
+        run: bun automation/scripts/run-pipeline.ts --offline
+      - name: Website build still succeeds
+        run: bun run content:validate
+
+  # ---------------------------------------------------------------------------
+  # Job 2 — generate + validate + (optionally) publish. Needs Docker Model Runner
+  # and a pulled open-weight model, so it targets a self-hosted runner. CPU-only
+  # GitHub-hosted runners cannot reliably run multi-GB local inference in time or
+  # within free limits (see automation/README.md -> Self-hosted runners).
+  # ---------------------------------------------------------------------------
+  generate-and-publish:
+    needs: deterministic-checks
+    # Use a self-hosted runner with Docker + Model Runner + the pinned model pulled.
+    # To experiment on hosted runners, change to `ubuntu-latest` and expect long,
+    # possibly-timing-out CPU inference.
+    runs-on: [self-hosted, linux, docker-model-runner]
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4 # pin to SHA
+      - uses: oven-sh/setup-bun@v2 # pin to SHA
+        with:
+          bun-version: "1.1.x"
+      - run: bun install --frozen-lockfile
+
+      - name: Verify Docker Agent + Model Runner (fail-closed)
+        run: |
+          docker agent version
+          docker agent doctor
+          docker model ls
+
+      - name: Discover trend signals (free RSS, read-only)
+        run: bun automation/scripts/discover-trends.ts || true
+
+      - name: Build content inventory (read-only)
+        run: bun automation/scripts/audit-content.ts
+
+      - name: Run editorial team + gates (dry run unless publishing directly)
+        id: pipeline
+        env:
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+        run: |
+          if [ "${DRY_RUN}" = "false" ]; then
+            bun automation/scripts/run-pipeline.ts --live
+          else
+            bun automation/scripts/run-pipeline.ts
+          fi
+
+      - name: Publish results
+        if: ${{ (github.event_name == 'schedule') || inputs.dry_run == false }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PUBLISH_MODE: ${{ inputs.publish_mode || 'pr' }}
+        run: |
+          if [ -z "$(git status --porcelain content public src/generated)" ]; then
+            echo "No published content changes this run."; exit 0
+          fi
+          DATE=$(date +%F)
+          git config user.name "healthanswerhub-bot"
+          git config user.email "bot@healthanswerhub.com"
+          # NOTE: pushes made with GITHUB_TOKEN do not trigger other workflows.
+          # The Lovable/Cloudflare deploy runs on push to the connected branch.
+          if [ "${PUBLISH_MODE}" = "direct" ]; then
+            git add content public src/generated
+            git commit -m "Auto-publish daily health content (${DATE})"
+            git push origin HEAD:main
+          else
+            BRANCH="auto/content-${DATE}"
+            git checkout -b "${BRANCH}"
+            git add content public src/generated
+            git commit -m "Auto-publish daily health content (${DATE})"
+            git push origin "${BRANCH}"
+            gh pr create --title "Daily health content (${DATE})" \
+              --body-file automation/state/report-${DATE}.md --base main --head "${BRANCH}" || true
+          fi
+
+      - name: Upload audit artifacts
+        if: always()
+        uses: actions/upload-artifact@v4 # pin to SHA
+        with:
+          name: daily-report-${{ github.run_id }}
+          path: |
+            automation/state/report-*.json
+            automation/state/report-*.md
+            automation/state/content-inventory.json
+            automation/state/trend-signals.json
+          if-no-files-found: ignore

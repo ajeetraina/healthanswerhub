@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healthanswerhub.com/automation/schemas/validation.schema.json",
+  "title": "ValidatorVerdict",
+  "description": "The structured verdict returned by an independent validator agent (Medical Evidence Validator, Safety Validator, or Quality Validator). Validators run with access to the original evidence dossier and must not be the writing agent. A verdict is advisory; deterministic gates in automation/scripts make the final publish/quarantine decision.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["validator", "slug", "verdict", "riskLevel", "checks"],
+  "properties": {
+    "validator": {
+      "type": "string",
+      "enum": ["medical-evidence", "medical-safety", "originality-quality"]
+    },
+    "slug": { "type": "string" },
+    "verdict": {
+      "type": "string",
+      "enum": ["pass", "revise", "quarantine", "reject"],
+      "description": "pass = all checks clear; revise = fixable issues (max 2 attempts); quarantine = needs human/clinical review; reject = must not publish."
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH"],
+      "description": "Independent harm classification. Only LOW may be autonomously published."
+    },
+    "checks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "passed"],
+        "properties": {
+          "name": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "detail": { "type": "string", "default": "" }
+        }
+      }
+    },
+    "unsupportedClaims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "reason"],
+        "properties": {
+          "claim": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      },
+      "default": []
+    },
+    "revisionInstructions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Specific, actionable fixes when verdict is 'revise'."
+    }
+  }
+}
