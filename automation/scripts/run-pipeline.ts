@@ -91,9 +91,19 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
       env: { ...process.env, TELEMETRY_ENABLED: "false" },
     },
   );
+  // Surface the Docker Agent transcript so CI logs show what the model actually
+  // did (and any NVIDIA/model error). Previously this was swallowed.
+  const stdout = res.stdout ?? "";
+  const stderr = res.stderr ?? "";
+  if (stdout.trim()) console.error(`[editorial-team stdout]\n${stdout.slice(-4000)}`);
+  if (stderr.trim()) console.error(`[editorial-team stderr]\n${stderr.slice(-4000)}`);
+  const tail = (stderr.trim() || stdout.trim() || "no output").slice(-800);
   return {
     ok: res.status === 0,
-    detail: res.status === 0 ? "editorial team completed" : (res.stderr || "").slice(-600),
+    detail:
+      res.status === 0
+        ? "editorial team completed"
+        : `docker agent exited ${res.status ?? "null"}${res.error ? ` (${res.error.message})` : ""}: ${tail}`,
   };
 }
 
