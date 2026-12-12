@@ -394,9 +394,9 @@ function Heading({
 }
 export function Home() {
   const featured = [
+    "cough-worse-at-night-causes-remedies",
     "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
     "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
-    "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment",
   ]
     .map((slug) => publishedArticles.find((a) => a.slug === slug))
     .filter((a) => a !== undefined);

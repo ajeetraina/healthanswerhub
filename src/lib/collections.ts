@@ -12,6 +12,7 @@ export const conditionTitles: Record<string, string> = {
   "iron-deficiency-anaemia": "Iron-deficiency anaemia",
   "vitamin-d-deficiency": "Vitamin D deficiency",
   "vitamin-b12-deficiency": "Vitamin B12 deficiency",
+  "respiratory-health": "Respiratory health",
 };
 export const questions = [
   {
