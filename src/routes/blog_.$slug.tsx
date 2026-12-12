@@ -3,6 +3,7 @@ import { GeneralPage, ArticlePage } from "@/components/health/pages";
 import { pageHead } from "@/lib/site";
 import { publishedArticles } from "@/lib/content";
 import { contributors, verifiedReview } from "@/lib/contributors";
+import { faqPageSchema } from "@/lib/faq";
 export const Route = createFileRoute("/blog_/$slug")({
   loader: ({ params }) => {
     const article = publishedArticles.find((a) => a.slug === params.slug);
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/blog_/$slug")({
     const article = loaderData;
     const author = contributors.find((c) => c.name === article.author);
     const reviewer = verifiedReview(article);
+    const faqSchema = faqPageSchema(article.body);
     return {
       ...head,
       meta: [
@@ -83,6 +85,9 @@ export const Route = createFileRoute("/blog_/$slug")({
               : {}),
           }),
         },
+        ...(faqSchema
+          ? [{ type: "application/ld+json", children: JSON.stringify(faqSchema) }]
+          : []),
       ],
     };
   },

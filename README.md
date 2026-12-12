@@ -2,6 +2,103 @@
 
 An independent, English-first global healthcare editorial frontend built with React 19, TypeScript, TanStack Start and Tailwind CSS v4. No database, paid API, Lovable Cloud or account system is required. Do not use this site for diagnosis or individual treatment recommendations.
 
+## Architecture
+
+HealthAnswerHub is a **content-first static site**: articles are authored as flat files, gated and validated at build time, prerendered to one HTML file per route, and served as static assets from a CDN. There is no runtime database and no paid API.
+
+```mermaid
+flowchart TB
+    subgraph authoring["1 · Authoring (source of truth)"]
+        drafts["content/editorial-drafts.json<br/>article metadata + status"]
+        bodies["content/blog/&lt;slug&gt;.md<br/>article bodies"]
+        cli["scripts/new-article.ts<br/>content:new / content:check"]
+        cli -.scaffolds.-> drafts
+        cli -.scaffolds.-> bodies
+    end
+
+    subgraph build["2 · Build pipeline (Bun + Vite)"]
+        publication["src/lib/publication.ts<br/>isPublishable() gate"]
+        discovery["prebuild: generate-discovery.ts"]
+        gen["src/generated/published-articles.json"]
+        seo["public/ sitemap.xml · rss.xml<br/>llms.txt · site.webmanifest"]
+        paths["scripts/public-content.ts<br/>publicPaths = prerender URL list"]
+        vite["vite build (TanStack Start)"]
+
+        drafts --> publication
+        bodies --> publication
+        publication -->|published + valid only| gen
+        discovery --> gen
+        discovery --> seo
+        gen --> vite
+        paths --> vite
+    end
+
+    subgraph app["3 · Application (React / TanStack Start)"]
+        routes["src/routes/*<br/>file-based routes"]
+        pages["src/components/health/pages.tsx<br/>ArticlePage · ConditionHub · TestReport"]
+        libsite["src/lib/site.ts · collections.ts<br/>head · nav · collections"]
+        routes --> pages
+        pages --> libsite
+        gen --> pages
+    end
+
+    subgraph output["4 · Prerender output (Nitro, Cloudflare preset)"]
+        html["Static HTML per route<br/>canonical trailing-slash URLs"]
+        assets["JS / CSS / images / SVG diagrams"]
+        vite --> html
+        vite --> assets
+        routes --> vite
+    end
+
+    cf["Cloudflare (static hosting / CDN)"]
+    html --> cf
+    assets --> cf
+    seo --> cf
+    visitor(["Visitor / search crawler / LLM"]) --> cf
+    lovable["Lovable (connected editor)"] -.syncs repo.-> authoring
+```
+
+**How a page reaches the browser:** an article is two files (a metadata record in `content/editorial-drafts.json` and a Markdown body in `content/blog/<slug>.md`); at build, `isPublishable()` lets only `status: published` records with a valid schema through, so drafts never reach search, sitemap, listings or the browser; `generate-discovery.ts` emits `src/generated/published-articles.json` plus the SEO files; `scripts/public-content.ts` `publicPaths` is the single source of truth for which URLs are prerendered; Nitro emits one static HTML file per route and the whole bundle ships to Cloudflare — no server round-trip, no DB.
+
+See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full walkthrough and a slide-ready SVG at [`public/images/diagrams/site-architecture.svg`](public/images/diagrams/site-architecture.svg).
+
+### Site structure
+
+Pages come from TanStack Start file-based routing in `src/routes/`. A flat file maps to a page (`about.tsx` → `/about/`); a `foo_.$bar.tsx` leaf un-nests to a detail route (`/foo/:bar/`) that throws `notFound()` for unknown slugs. Collection detail pages only exist for content that passes the publication gate — the prerendered URL set is enumerated in `scripts/public-content.ts` (`publicPaths`). All canonical URLs are trailing-slash except `/`. See [`src/routes/README.md`](src/routes/README.md) for the routing conventions.
+
+```text
+/                                 Home (index.tsx)
+
+Content collections            index route + per-item detail route
+  /blog/            /blog/<slug>/            Articles (editorial drafts, published only)
+  /conditions/      /conditions/<condition>/ Condition explainer hubs
+  /symptoms/        /symptoms/<symptom>/     Symptom explainers
+  /tests/           /tests/<test>/           Lab/diagnostic test reports
+  /treatments/      /treatments/<treatment>/ Treatment explainers
+  /questions/       /questions/<question>/   Q&A pages
+  /nutrition/                                Nutrition hub
+  /lifestyle/                                Lifestyle hub
+  /medicines/                                Links to published treatment explainers
+
+Tools & people
+  /tools/           /tools/<tool>/           BMI, HbA1c/eAG, glucose, BP, GI calculators
+  /authors/         /authors/<slug>/         Contributor profiles
+  /medical-reviewers/ /medical-reviewers/<slug>/   Reviewer profiles
+
+Audience hubs                    womens-health, mens-health, childrens-health,
+                                 senior-health, mental-health, healthcare-costs, news
+  /countries/       /countries/<country>/    Country context
+
+Utility & informational
+  /search/                                   Local in-browser search (published content)
+  /about/ /contact/ /advertise/ /write-for-us/
+  Policies: /editorial-policy/ /fact-checking-policy/ /corrections-policy/
+            /medical-review-policy/ /advertising-policy/ /medical-disclaimer/
+            /privacy-policy/ /terms/
+```
+
+Empty collections and unfinished hubs (e.g. `news`, `countries`, audience hubs without content) are excluded from `publicPaths`, so they are not prerendered, not in the sitemap, and return 404 until they have genuine content.
+
 ## Local development
 
 Install Bun (https://bun.sh), clone your GitHub repository, then:
