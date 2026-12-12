@@ -43,9 +43,10 @@ models:
   # qwen/qwen2.5-72b-instruct, deepseek-ai/deepseek-v4.1-flash.
   primary:
     provider: nvidia
-    # A larger, tool-reliable model: the small 30b "lightning" model narrated the
-    # workflow in prose instead of calling transfer_task/file tools (0 packages).
-    model: meta/llama-3.3-70b-instruct
+    # Known-available on NVIDIA Build (Dec 2026). The CI "List available NVIDIA
+    # models" step prints the live catalog if you want to pick a stronger id.
+    # (meta/llama-3.3-70b-instruct is EOL / 410 Gone.)
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
     temperature: 0.3
     max_tokens: 8000
   # Optional fully-local fallback via Docker Model Runner (needs a self-hosted

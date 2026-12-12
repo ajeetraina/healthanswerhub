@@ -82,6 +82,14 @@ jobs:
             exit 1
           fi
 
+      - name: List available NVIDIA models (diagnostic)
+        run: |
+          echo "Models currently available to this NVIDIA_API_KEY:"
+          curl -fsS https://integrate.api.nvidia.com/v1/models \
+            -H "Authorization: Bearer ${NVIDIA_API_KEY}" \
+            | python3 -c "import sys,json; [print(' -', m['id']) for m in json.load(sys.stdin).get('data',[])]" \
+            | sort || echo "(could not list models — check the key)"
+
       - name: Install Docker Agent CLI plugin
         run: |
           set -euo pipefail
