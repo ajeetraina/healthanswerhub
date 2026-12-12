@@ -6,13 +6,14 @@
 # in the same config (Docker Agent requirement) — this intentionally differs from
 # the "one YAML per agent" layout in the proposal. Run headless with:
 #
-#   docker agent run --exec --safety restricted automation/agents/editorial-team.yaml \
-#     "Execute the daily health content workflow"
+#   NVIDIA_API_KEY=nvapi-... docker agent run --exec --safety restricted \
+#     automation/agents/editorial-team.yaml "Execute the daily health content workflow"
 #
-# Inference is a local open-weight model via Docker Model Runner (dmr). No paid
-# APIs, no automatic paid fallback. Research/writing agents are read-only + fetch
-# restricted to allowlisted sources; only the deterministic publisher
-# (automation/scripts/publish-article.ts) ever writes to the content store.
+# Inference runs on NVIDIA's free, OpenAI-compatible cloud API (build.nvidia.com)
+# — a free API key, not a paid one (no OpenAI/Anthropic/Gemini billing). An
+# optional fully-local Docker Model Runner fallback is kept below. Research/writing
+# agents are read-only + fetch restricted to allowlisted sources; only the
+# deterministic publisher (publish-article.ts) ever writes to the content store.
 version: 16
 
 metadata:
@@ -21,10 +22,35 @@ metadata:
   version: "1.0.0"
   tags: [health, seo, geo, editorial, autonomous]
 
+# Inference runs on NVIDIA's free, OpenAI-compatible cloud API (build.nvidia.com)
+# so the whole pipeline runs on free GitHub-hosted runners — no local model, no
+# self-hosted runner. Get a free key (nvapi-...) at https://build.nvidia.com and
+# store it as the GitHub secret / env var NVIDIA_API_KEY. Free tier: 1,000 credits,
+# ~40 req/min, no card. This is a deliberate project choice to run on the cloud;
+# it uses a free API key rather than a paid one (no OpenAI/Anthropic/Gemini).
+providers:
+  nvidia:
+    provider: openai                 # NVIDIA's endpoint is OpenAI-compatible
+    api_type: openai_chatcompletions
+    base_url: https://integrate.api.nvidia.com/v1
+    token_key: NVIDIA_API_KEY        # env var holding the nvapi-... key
+    max_tokens: 8000
+
 models:
+  # Single switch point for the whole team. Pick any tool-capable model from
+  # https://build.nvidia.com (verify the id — the catalog changes). Good options:
+  # nvidia/nemotron-3.5-lightning-30b-a3b (fast), meta/llama-3.3-70b-instruct,
+  # qwen/qwen2.5-72b-instruct, deepseek-ai/deepseek-v4.1-flash.
+  primary:
+    provider: nvidia
+    model: nvidia/nemotron-3.5-lightning-30b-a3b
+    temperature: 0.4
+    max_tokens: 8000
+  # Optional fully-local fallback via Docker Model Runner (needs a self-hosted
+  # runner + `docker model pull ai/qwen3`). To use it, point agents at `local`.
   local:
-    provider: dmr                 # Docker Model Runner
-    model: ai/qwen3:latest        # pin to a digest in CI for reproducibility
+    provider: dmr
+    model: ai/qwen3:latest
     temperature: 0.4
     max_tokens: 8000
 
@@ -94,7 +120,7 @@ toolsets:
 agents:
   # ---- Agent 1: Editorial Orchestrator -----------------------------------
   root:
-    model: local
+    model: primary
     description: Editorial orchestrator for the daily HealthAnswerHub workflow.
     instruction: |
       You coordinate a daily health-content pipeline. You NEVER write content
@@ -136,7 +162,7 @@ agents:
 
   # ---- Agent 2: Health Trend Discovery -----------------------------------
   trend_discovery:
-    model: local
+    model: primary
     description: Discovers trending/seasonal/evergreen health topics from free sources.
     instruction: |
       Discover what people are searching for in India and globally using only the
@@ -160,7 +186,7 @@ agents:
 
   # ---- Agent 3: Existing Content & Duplicate Detection -------------------
   content_auditor:
-    model: local
+    model: primary
     description: Flags candidate topics that duplicate existing published content.
     instruction: |
       Read automation/state/content-inventory.json (the current published corpus).
@@ -176,7 +202,7 @@ agents:
 
   # ---- Agent 4: Medical Research -----------------------------------------
   medical_research:
-    model: local
+    model: primary
     description: Builds an authoritative evidence dossier for a shortlisted topic.
     instruction: |
       Research the assigned topic using ONLY authoritative sources (WHO, NHS, CDC,
@@ -195,7 +221,7 @@ agents:
 
   # ---- Agent 5: Health Content Writer ------------------------------------
   content_writer:
-    model: local
+    model: primary
     description: Writes original, medically responsible, accessible health articles.
     instruction: |
       Using ONLY the evidence dossier for the topic, write a 1,200-2,000 word
@@ -217,7 +243,7 @@ agents:
 
   # ---- Agent 6: SEO / GEO / AEO ------------------------------------------
   seo_geo:
-    model: local
+    model: primary
     description: Optimizes the article for traditional and generative search.
     instruction: |
       Improve the package produced by content_writer for Google Search, AI
@@ -233,7 +259,7 @@ agents:
 
   # ---- Agent 7: Medical Evidence Validator (independent) -----------------
   medical_validator:
-    model: local
+    model: primary
     description: Independently validates article claims against the evidence dossier.
     instruction: |
       You did NOT write this article. Independently check each substantive claim in
@@ -251,7 +277,7 @@ agents:
 
   # ---- Agent 8: Medical Safety & Editorial Validator (independent) -------
   safety_validator:
-    model: local
+    model: primary
     description: Independently classifies harm risk (LOW/MEDIUM/HIGH).
     instruction: |
       Independently assess potential harm and classify the article LOW, MEDIUM or
@@ -266,7 +292,7 @@ agents:
 
   # ---- Agent 9: Originality & Quality Validator (independent) ------------
   quality_validator:
-    model: local
+    model: primary
     description: Checks readability, completeness, originality and metadata.
     instruction: |
       Check grammar/readability, completeness, duplicate or over-similar content,
@@ -281,7 +307,7 @@ agents:
 
   # ---- Agent 10: Featured Image ------------------------------------------
   image_agent:
-    model: local
+    model: primary
     description: Selects an appropriately licensed featured image.
     instruction: |
       Choose a featured image using ONLY public-domain / compatible Creative Commons
