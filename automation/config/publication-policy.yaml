@@ -1,0 +1,47 @@
+# Deterministic publication gates. Enforced by automation/scripts/validate-article.ts
+# and run-pipeline.ts. An LLM confidence score is NEVER sufficient on its own;
+# every gate below must pass independently or the article is quarantined.
+
+# Only LOW-risk, fully-passing educational content may be published without a
+# human in the loop. MEDIUM/HIGH is quarantined for qualified review.
+autonomous_publish:
+  allowed_risk_levels: [LOW]
+  quarantine_risk_levels: [MEDIUM, HIGH]
+
+# Mandatory gates (all must pass). Names map to checks in validate-article.ts.
+mandatory_gates:
+  - schema_valid              # article matches article.schema.json
+  - is_publishable            # src/lib/publication.ts isPublishable() would pass
+  - no_todo_markers           # body has no leftover <!-- TODO --> markers
+  - min_word_count            # >= editorial-policy.article_structure.min_words
+  - required_sections_present # FAQ + when-to-see-a-doctor + direct answer
+  - references_authoritative  # every reference host is on the allowlist
+  - references_reachable      # every reference URL resolves (verify-sources)
+  - claim_to_source_mapped    # every claim maps to a real reference URL
+  - slug_unique               # slug not already used
+  - no_duplicate_intent       # check-duplicates similarity below threshold
+  - seo_metadata_valid        # seoTitle/seoDescription within length bounds
+  - structured_data_valid     # FAQ parses; schema reflects visible content
+  - image_license_recorded    # featured image has an approved license/attribution
+  - medical_evidence_pass     # Medical Evidence Validator verdict == pass
+  - medical_safety_pass       # Safety Validator verdict == pass AND risk == LOW
+  - quality_pass              # Quality Validator verdict == pass (<= 2 revisions)
+  - site_build_ok             # content:validate (generate-discovery) succeeds
+
+duplicate_detection:
+  # Lexical Jaccard similarity over normalized title + description + tags.
+  # (Free, no vector DB.) Above this against any existing published article
+  # => treated as duplicate intent; recommend updating the existing article.
+  title_similarity_threshold: 0.60
+  slug_token_overlap_threshold: 0.70
+
+seo_limits:
+  seo_title_max: 70
+  seo_description_min: 40
+  seo_description_max: 160
+
+# Fail-closed behaviour: a missing/unavailable validator counts as a FAILED gate.
+fail_closed: true
+
+# Dry run performs every gate but makes NO writes to content/ and NO git/deploy.
+dry_run_default: true

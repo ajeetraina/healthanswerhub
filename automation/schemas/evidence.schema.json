@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healthanswerhub.com/automation/schemas/evidence.schema.json",
+  "title": "EvidenceDossier",
+  "description": "Structured medical-evidence dossier for one shortlisted topic. Every entry must come from an authoritative source whose content was actually retrieved and inspected. References, studies, DOIs, statistics and guidelines must never be fabricated.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["topicSlug", "sources"],
+  "properties": {
+    "topicSlug": { "type": "string" },
+    "sources": {
+      "type": "array",
+      "minItems": 2,
+      "description": "At least two independent authoritative sources that were retrieved and read in full (not search snippets).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url", "publisher", "accessedDate", "claimsSupported"],
+        "properties": {
+          "title": { "type": "string", "minLength": 3 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "publisher": {
+            "type": "string",
+            "description": "Publishing organization, e.g. WHO, NHS, CDC, NIH/NIDDK, ICMR, MedlinePlus, PubMed-indexed journal."
+          },
+          "authoritative": {
+            "type": "boolean",
+            "default": true,
+            "description": "True only for recognized medical/government/peer-reviewed sources. Social media, forums and AI summaries are not authoritative."
+          },
+          "publicationDate": { "type": "string", "default": "" },
+          "accessedDate": { "type": "string", "description": "YYYY-MM-DD the source was retrieved." },
+          "retrievedFullText": {
+            "type": "boolean",
+            "default": true,
+            "description": "Must be true: the actual source content was fetched and read, not a snippet."
+          },
+          "claimsSupported": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "type": "string" },
+            "description": "Specific claims this source directly supports."
+          },
+          "evidenceLimitations": { "type": "string", "default": "" },
+          "geographicApplicability": { "type": "string", "default": "global" }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healthanswerhub.com/automation/schemas/article.schema.json",
+  "title": "ArticlePackage",
+  "description": "A complete candidate article produced by the Writer + SEO agents. Mirrors the HealthAnswerHub Article type (src/lib/publication.ts) plus the markdown body, claim-to-source map and image licensing. The deterministic publisher writes this into content/editorial-drafts.json + content/blog/<slug>.md ONLY after all gates pass. It never fabricates authors, reviewers or review dates.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "slug",
+    "description",
+    "category",
+    "body",
+    "references",
+    "seoTitle",
+    "seoDescription",
+    "featuredImageAlt",
+    "tags",
+    "claimToSource"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 10, "maxLength": 120 },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$",
+      "maxLength": 90,
+      "description": "Lowercase kebab-case; must be unique against existing slugs."
+    },
+    "description": { "type": "string", "minLength": 40, "maxLength": 300 },
+    "category": { "type": "string", "description": "A known category slug." },
+    "subcategory": { "type": "string", "default": "" },
+    "tags": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 10,
+      "items": { "type": "string", "minLength": 2 }
+    },
+    "body": {
+      "type": "string",
+      "minLength": 1200,
+      "description": "Full Markdown body. Must contain a direct-answer opening paragraph, a '## Frequently asked questions' section with '### question' subheadings (drives FAQPage schema), a '## When to see a doctor' section, and must contain no '<!-- TODO' markers."
+    },
+    "references": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["title", "url", "date"],
+        "properties": {
+          "title": { "type": "string", "minLength": 3 },
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "date": { "type": "string", "minLength": 4 }
+        }
+      }
+    },
+    "claimToSource": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Maps each substantive medical claim in the body to a supporting reference URL from the evidence dossier.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["claim", "sourceUrl"],
+        "properties": {
+          "claim": { "type": "string", "minLength": 5 },
+          "sourceUrl": { "type": "string", "format": "uri", "pattern": "^https://" }
+        }
+      }
+    },
+    "seoTitle": { "type": "string", "minLength": 10, "maxLength": 70 },
+    "seoDescription": { "type": "string", "minLength": 40, "maxLength": 160 },
+    "featuredImage": {
+      "type": "string",
+      "default": "",
+      "description": "Optional path like /images/<slug>.webp or .svg. If omitted, the deterministic publisher assigns an approved category illustration or generates a branded SVG."
+    },
+    "featuredImageAlt": { "type": "string", "minLength": 10, "maxLength": 160 },
+    "image": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Licensing record for a sourced image. Required if featuredImage points to an externally sourced file.",
+      "properties": {
+        "sourceUrl": { "type": "string" },
+        "license": { "type": "string", "description": "e.g. CC0, CC-BY-4.0, public-domain, generated-local, approved-site-asset" },
+        "attribution": { "type": "string" }
+      }
+    },
+    "author": { "type": "string", "default": "HealthAnswerHub Editorial Team" },
+    "relatedArticles": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": [],
+      "description": "Slugs of existing published articles for internal linking."
+    }
+  }
+}
