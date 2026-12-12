@@ -33,21 +33,40 @@ const AGENT_FILE = join(AUTOMATION_DIR, "agents", "editorial-team.yaml");
 const PACKAGES_DIR = join(PATHS.state, "packages");
 const VERDICTS_DIR = join(PATHS.state, "verdicts");
 const DOCKER_AGENT_VERSION = "v1.157.2";
-const MODEL = "dmr/ai/qwen3:latest";
+// Default provider is NVIDIA's free cloud API; falls back to local dmr only when
+// no NVIDIA_API_KEY is set. Label only — the real model id lives in editorial-team.yaml.
+const MODEL = process.env.NVIDIA_API_KEY
+  ? "nvidia (build.nvidia.com, free API)"
+  : "dmr/ai/qwen3:latest (local fallback)";
 
 function dockerAgentVersion(): string {
   const r = spawnSync("docker", ["agent", "version"], { encoding: "utf8" });
   return r.status === 0 ? (r.stdout.split("\n")[0] || DOCKER_AGENT_VERSION).trim() : "unavailable";
 }
 
-/** Fail-closed precondition: Docker Agent CLI + Model Runner must be reachable. */
+/**
+ * Fail-closed precondition. Default provider is NVIDIA's free cloud API: require
+ * the `docker agent` CLI and a non-empty NVIDIA_API_KEY. Only when NVIDIA_API_KEY
+ * is absent do we fall back to checking a local Docker Model Runner (dmr).
+ */
 function preflight(): { ok: boolean; detail: string } {
   const cli = spawnSync("docker", ["agent", "version"], { encoding: "utf8" });
   if (cli.status !== 0) return { ok: false, detail: "`docker agent` CLI not available" };
+
+  if (process.env.NVIDIA_API_KEY) {
+    return { ok: true, detail: "NVIDIA cloud API key present" };
+  }
+
+  // No cloud key → expect the optional local Model Runner fallback.
   const doctor = spawnSync("docker", ["agent", "doctor"], { encoding: "utf8" });
   const out = `${doctor.stdout}${doctor.stderr}`;
   if (!/reachable/i.test(out) || /no such file|not running|unable to/i.test(out))
-    return { ok: false, detail: "Docker Model Runner not reachable (`docker agent doctor`)" };
+    return {
+      ok: false,
+      detail:
+        "No NVIDIA_API_KEY set and local Docker Model Runner not reachable. " +
+        "Set NVIDIA_API_KEY (free key from https://build.nvidia.com) or start Model Runner.",
+    };
   return { ok: true, detail: out.split("\n").find((l) => /reachable/i.test(l)) ?? "ok" };
 }
 

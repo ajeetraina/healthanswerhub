@@ -2,9 +2,12 @@
 
 An autonomous, multi-agent pipeline that researches, writes, validates and
 publishes evidence-based health articles for HealthAnswerHub — orchestrated with
-**Docker Agent**, running inference on a **local open-weight model via Docker
-Model Runner**, scheduled by **GitHub Actions**. No paid LLM/SEO/search/image
-APIs, and no automatic fallback to paid providers.
+**Docker Agent**, running inference on **NVIDIA's free, OpenAI-compatible cloud
+API** (`build.nvidia.com`), scheduled by **GitHub Actions**. Runs entirely on
+free GitHub-hosted runners — no local model and no self-hosted runner. It uses a
+**free** API key (`nvapi-...`), not a paid provider: no OpenAI/Anthropic/Gemini
+billing and no automatic paid fallback. An optional fully-local Docker Model
+Runner path is kept as a fallback.
 
 Quality and medical safety take precedence over volume: **if nothing passes the
 gates, nothing is published.**
@@ -40,9 +43,9 @@ they can import the site's real `isPublishable()` and run the real build step.
 GitHub Actions (03:30 UTC / 09:00 IST)
   └─ Job 1 deterministic-checks  (ubuntu-latest, free, no model)
   │    tests → inventory → offline dry run → content:validate build
-  └─ Job 2 generate-and-publish  (self-hosted + Docker Model Runner)
+  └─ Job 2 generate-and-publish  (ubuntu-latest, free; needs NVIDIA_API_KEY)
        discover-trends → audit-content
-       └─ docker agent run editorial-team.yaml  (local qwen3)
+       └─ docker agent run editorial-team.yaml  (NVIDIA cloud model)
             root orchestrator ─ transfer_task ─▶ 10 specialist sub-agents
             agents WRITE packages + verdicts to automation/state/ (never publish)
        └─ run-pipeline.ts  (deterministic trusted driver)
@@ -115,9 +118,8 @@ bun run pipeline:validate automation/samples/packages/<slug>.json \
 # Gate + unit tests (14 gate tests + the site suite):
 bun run test automation/tests/gates.test.ts
 
-# Full run with the local model (needs Docker Desktop + Model Runner up):
-docker model pull ai/qwen3
-docker agent doctor            # must say Model Runner: reachable
+# Full run with the NVIDIA cloud model (get a free key at build.nvidia.com):
+export NVIDIA_API_KEY=nvapi-...
 bun run pipeline               # agents generate → gates → DRY publish
 bun run pipeline -- --live     # actually publish (writes content/, runs build)
 ```
@@ -135,37 +137,36 @@ is git-ignored (run artifacts).
 
 - **Job 1 `deterministic-checks`** — `ubuntu-latest`, free, no model: tests,
   inventory, offline dry run, and the real `content:validate` build. Always runs.
-- **Job 2 `generate-and-publish`** — `[self-hosted, linux, docker-model-runner]`:
-  verifies Model Runner (fail-closed), runs the editorial team, gates each
-  article, and on a scheduled run (or `dry_run=false`) opens a PR (default) or
-  pushes directly.
+- **Job 2 `generate-and-publish`** — `ubuntu-latest` (free), requires the
+  `NVIDIA_API_KEY` secret (fail-closed if absent): installs the Docker Agent CLI,
+  runs the editorial team on the NVIDIA cloud model, gates each article, and on a
+  scheduled run (or `dry_run=false`) opens a PR (default) or pushes directly.
 
 Separation of privilege: Job 1 is `contents: read`; only Job 2 has
 `contents: write` / `pull-requests: write`.
 
-### GitHub-hosted vs self-hosted runners
+### Setup: the NVIDIA_API_KEY secret
 
-Local multi-GB inference is not practical on CPU-only hosted runners (slow, risks
-timeouts and free-minute limits), so generation targets a **self-hosted runner**:
+1. Sign in at <https://build.nvidia.com> (free NVIDIA Developer Program, no card)
+   and create an API key (`nvapi-...`). Free tier: 1,000 credits, ~40 req/min.
+2. Add it as a repo/org secret named `NVIDIA_API_KEY`
+   (`gh secret set NVIDIA_API_KEY`).
+3. That's it — Job 2 runs on free hosted runners. No self-hosted runner needed.
 
-1. A Linux host with Docker + Docker Model Runner enabled and the model pulled
-   (`docker model pull ai/qwen3`), ideally with a GPU.
-2. Register it as a self-hosted runner with labels `self-hosted, linux,
-   docker-model-runner`.
-3. Install the pinned Docker Agent CLI (`DOCKER_AGENT_VERSION`).
-
-The deterministic gates themselves run fine on hosted runners (Job 1), so
-duplicate/source/safety checks and the build are exercised for free on every run.
+**Optional local fallback:** to run fully offline instead, point the agents at the
+`local` model in `editorial-team.yaml`, register a self-hosted runner with Docker
+Model Runner + `docker model pull ai/qwen3`, and change Job 2's `runs-on`.
 
 ---
 
 ## Zero-cost model
 
-Inference: local **`ai/qwen3`** via Docker Model Runner (`model-config.yaml`).
-Swap models only by editing that file — never silent paid fallback. Research uses
-free RSS/news feeds and the DuckDuckGo MCP; images use Wikimedia/government media
-or generated SVGs. Estimated infra cost per run: **$0** (excluding self-hosted
-compute you already own).
+Inference: **NVIDIA Build** (`build.nvidia.com`) via a custom OpenAI-compatible
+provider (`model-config.yaml`) — a free API key, not paid billing. Default model
+`nvidia/nemotron-3.5-lightning-30b-a3b`; swap for any tool-capable model from the
+catalog by editing `model-config.yaml` + `editorial-team.yaml`. Research uses free
+RSS/news feeds and the DuckDuckGo MCP; images use Wikimedia/government media or
+generated SVGs. Estimated infra cost per run: **$0** within the free tier.
 
 ---
 
@@ -188,8 +189,10 @@ compute you already own).
 
 | Symptom | Fix |
 | --- | --- |
-| `docker agent doctor` → "Model Runner not reachable" | Start Docker Desktop, enable Settings → AI → Model Runner, `docker model pull ai/qwen3` |
-| Pipeline aborts "FAIL-CLOSED" | Preflight failed (no CLI / no Model Runner). Intentional — fix the runner, rerun |
+| Job 2 fails "NVIDIA_API_KEY secret is not set" | Add a free key from <https://build.nvidia.com> as the `NVIDIA_API_KEY` secret |
+| Pipeline aborts "FAIL-CLOSED" | Preflight failed (no `docker agent` CLI, or no `NVIDIA_API_KEY` and no local Model Runner). Intentional — set the key, rerun |
+| NVIDIA 401 / 429 | Invalid/expired key, or free-tier rate limit (~40 req/min) / credits exhausted — wait or rotate the key |
+| Unknown model id from NVIDIA | The catalog changes; pick a current tool-capable model from build.nvidia.com and update `editorial-team.yaml` + `model-config.yaml` |
 | `references_authoritative` fails | A reference host isn't in `config/sources.allowlist.txt`; add it only if genuinely authoritative |
 | `min_word_count` fails | Body under 1,200 words — the writer must expand with sourced content |
 | Everything quarantined | Safety validator classified topics MEDIUM/HIGH; that is correct — pick LOW-risk topics |
@@ -205,12 +208,13 @@ compute you already own).
 
 ## One-time setup before enabling automatic publication
 
-1. Provision the self-hosted runner (above) and confirm `docker agent doctor`.
-2. Pin for reproducibility: replace action tags with commit SHAs in the workflow
-   and pin the model to a digest (`docker model pull ai/qwen3@sha256:…`,
-   update `model-config.yaml` + `MODEL_REF`).
-3. Validate the agent config with the daemon up:
-   `docker agent run --dry-run --safety restricted automation/agents/editorial-team.yaml`.
-4. Decide `publish_mode` (`pr` recommended until you trust output quality).
-5. Run `workflow_dispatch` with `dry_run=true`, review `automation/state/report-*.md`.
-6. Only then enable the schedule / `direct` mode.
+1. Add the `NVIDIA_API_KEY` secret (free key from <https://build.nvidia.com>).
+2. Confirm a tool-capable model id in `editorial-team.yaml` + `model-config.yaml`
+   against the current build.nvidia.com catalog.
+3. Pin for reproducibility: replace action tags with commit SHAs in the workflow;
+   confirm the Docker Agent release asset URL for `DOCKER_AGENT_VERSION`.
+4. Validate the agent config locally with Docker running:
+   `NVIDIA_API_KEY=... docker agent run --dry-run --safety restricted automation/agents/editorial-team.yaml`.
+5. Decide `publish_mode` (`pr` recommended until you trust output quality).
+6. Run `workflow_dispatch` with `dry_run=true`, review `automation/state/report-*.md`.
+7. Only then enable the schedule / `direct` mode.
