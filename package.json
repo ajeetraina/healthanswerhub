@@ -15,7 +15,10 @@
     "prebuild": "bun scripts/generate-discovery.ts",
     "content:validate": "bun scripts/generate-discovery.ts",
     "content:new": "bun scripts/new-article.ts new",
-    "content:check": "bun scripts/new-article.ts check"
+    "content:check": "bun scripts/new-article.ts check",
+    "pipeline": "bun automation/scripts/run-pipeline.ts",
+    "pipeline:dry": "bun automation/scripts/run-pipeline.ts --offline",
+    "pipeline:validate": "bun automation/scripts/validate-article.ts"
   },
   "overrides": {
     "rolldown": "1.2.1",

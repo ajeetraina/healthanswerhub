@@ -1,0 +1,24 @@
+# Authoritative reference-host allowlist (one host suffix per line).
+# Consumed by automation/scripts/verify-sources.ts. Keep in sync with the
+# `authoritative_hosts` block in sources.yaml. Lines starting with # are ignored.
+who.int
+nhs.uk
+cdc.gov
+nih.gov
+nlm.nih.gov
+niddk.nih.gov
+ncbi.nlm.nih.gov
+medlineplus.gov
+europepmc.org
+icmr.gov.in
+icmr.nic.in
+mohfw.gov.in
+ncdc.mohfw.gov.in
+mayoclinic.org
+clevelandclinic.org
+hopkinsmedicine.org
+heart.org
+diabetes.org
+cancer.gov
+fda.gov
+ema.europa.eu

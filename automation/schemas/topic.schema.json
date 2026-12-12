@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://healthanswerhub.com/automation/schemas/topic.schema.json",
+  "title": "CandidateTopic",
+  "description": "A single candidate topic produced by the Trend Discovery agent. Search demand, trend statistics and keyword difficulty must never be fabricated; every evidence URL must be a real, reachable source.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "title",
+    "primaryKeyword",
+    "category",
+    "searchIntent",
+    "trendEvidence",
+    "medicalRisk",
+    "opportunityScore"
+  ],
+  "properties": {
+    "title": { "type": "string", "minLength": 10, "maxLength": 120 },
+    "primaryKeyword": { "type": "string", "minLength": 2, "maxLength": 80 },
+    "secondaryKeywords": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 2 },
+      "maxItems": 12,
+      "default": []
+    },
+    "longTailQuestions": {
+      "type": "array",
+      "items": { "type": "string" },
+      "maxItems": 12,
+      "default": []
+    },
+    "category": {
+      "type": "string",
+      "description": "Must be one of the known HealthAnswerHub category slugs (see automation/config/editorial-policy.yaml)."
+    },
+    "geographicRelevance": {
+      "type": "string",
+      "enum": ["india", "global", "india-and-global"],
+      "default": "global"
+    },
+    "seasonalRelevance": { "type": "string", "default": "" },
+    "searchIntent": {
+      "type": "string",
+      "enum": ["informational", "symptom-check", "comparison", "how-to", "definition"]
+    },
+    "trendEvidence": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Real source URLs that motivated this topic. A news/trend signal is NOT medical evidence.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "signal"],
+        "properties": {
+          "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+          "signal": {
+            "type": "string",
+            "enum": ["google-trends-rss", "who-news", "cdc-news", "nhs-news", "pubmed", "europepmc", "rss-feed", "editorial-estimate"]
+          },
+          "publishedDate": { "type": "string", "default": "" },
+          "note": { "type": "string", "default": "" }
+        }
+      }
+    },
+    "medicalRisk": {
+      "type": "string",
+      "enum": ["LOW", "MEDIUM", "HIGH"],
+      "description": "Preliminary risk classification. Only LOW topics may be autonomously published; the Safety Validator re-classifies independently."
+    },
+    "existingContentOverlap": {
+      "type": "array",
+      "description": "Slugs of existing published articles with related intent, from the content audit.",
+      "items": { "type": "string" },
+      "default": []
+    },
+    "opportunityScore": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Internal editorial score (NOT a measured SEO metric). Each component is 0..max.",
+      "required": ["total"],
+      "properties": {
+        "searchDemand": { "type": "number", "minimum": 0, "maximum": 25, "default": 0 },
+        "seasonalGeographic": { "type": "number", "minimum": 0, "maximum": 15, "default": 0 },
+        "contentGap": { "type": "number", "minimum": 0, "maximum": 20, "default": 0 },
+        "medicalEvidence": { "type": "number", "minimum": 0, "maximum": 25, "default": 0 },
+        "seoGeo": { "type": "number", "minimum": 0, "maximum": 15, "default": 0 },
+        "total": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    }
+  }
+}

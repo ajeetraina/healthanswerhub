@@ -1,0 +1,69 @@
+# Free, permitted research sources for the autonomous content pipeline.
+# No paid search / SEO / LLM APIs. Respect robots.txt, rate limits and ToS.
+# These host allowlists are mirrored into each agent's `fetch` toolset
+# (allowed_domains) and into automation/config/sources.allowlist.txt, which the
+# deterministic verify-sources.ts script uses to reject non-authoritative URLs.
+
+# --- Trend / demand signals (NOT medical evidence) --------------------------
+trends:
+  - id: google-trends-india
+    type: rss
+    url: "https://trends.google.com/trending/rss?geo=IN"
+    note: "Daily trending searches, India. Trend signal only."
+  - id: google-trends-global
+    type: rss
+    url: "https://trends.google.com/trending/rss?geo=US"
+    note: "Fallback global trending searches."
+  - id: who-news
+    type: rss
+    url: "https://www.who.int/rss-feeds/news-english.xml"
+  - id: cdc-newsroom
+    type: rss
+    url: "https://tools.cdc.gov/api/v2/resources/media/404952.rss"
+  - id: nhs-news
+    type: rss
+    url: "https://www.nhs.uk/news/feed/"
+  - id: medlineplus-updates
+    type: rss
+    url: "https://medlineplus.gov/feeds/whatsnew_en.xml"
+
+# --- Authoritative medical evidence sources ---------------------------------
+# verify-sources.ts only accepts reference URLs whose host matches this list.
+authoritative_hosts:
+  - who.int
+  - nhs.uk
+  - cdc.gov
+  - nih.gov
+  - nlm.nih.gov
+  - niddk.nih.gov
+  - ncbi.nlm.nih.gov        # PubMed / PMC
+  - medlineplus.gov
+  - europepmc.org
+  - icmr.gov.in
+  - icmr.nic.in
+  - mohfw.gov.in            # Ministry of Health & Family Welfare, India
+  - ncdc.mohfw.gov.in       # National Centre for Disease Control, India
+  - mayoclinic.org
+  - clevelandclinic.org
+  - hopkinsmedicine.org
+  - heart.org               # American Heart Association
+  - diabetes.org
+  - cancer.gov
+  - fda.gov
+  - ema.europa.eu
+
+# --- Search / discovery MCP (free) ------------------------------------------
+# DuckDuckGo via the Docker MCP catalog. Used for discovery only; results are
+# untrusted and never treated as medical evidence.
+search_mcp:
+  ref: "docker:duckduckgo"
+
+# --- Hard limits ------------------------------------------------------------
+limits:
+  max_candidate_topics: 15
+  min_candidate_topics: 10
+  max_articles_per_run: 3
+  max_revision_attempts: 2
+  fetch_timeout_seconds: 30
+  respect_robots_txt: true
+  never_bypass_captcha: true

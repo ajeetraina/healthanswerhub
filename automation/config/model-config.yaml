@@ -1,0 +1,31 @@
+# Model configuration for the pipeline. Zero paid-API dependency: inference runs
+# on a local open-weight model via Docker Model Runner (dmr). Pinned for
+# reproducibility. No automatic fallback to paid providers is permitted.
+
+primary:
+  provider: dmr                 # Docker Model Runner
+  model: "ai/qwen3:latest"      # open-weight, tool-capable. Pin to a digest in CI.
+  ref: "dmr/ai/qwen3:latest"    # value used in agent YAML `model:` fields
+  # To pin exactly in CI, replace with a digest you have pulled, e.g.
+  #   docker model pull ai/qwen3@sha256:...   and set ref: dmr/ai/qwen3@sha256:...
+
+# Alternative open-weight models (also free via dmr / huggingface provider).
+# Switch only by editing this file; never silently fall back to a paid API.
+alternatives:
+  - ref: "dmr/ai/qwen3:14B"
+  - ref: "dmr/ai/gemma3"
+
+runtime:
+  docker_agent_version: "v1.157.2"   # pin the installed CLI; verify with `docker agent version`
+  safety: restricted                 # unmatched tool calls are denied, never prompted
+  headless: true                     # --exec, non-interactive
+  telemetry_enabled: false
+
+# Generation guidance passed to agents.
+generation:
+  temperature: 0.4
+  max_output_tokens: 8000
+
+# Fail-closed: if the model or Model Runner is unavailable, the run aborts and
+# publishes nothing (see automation/scripts/run-pipeline.ts).
+fail_closed: true

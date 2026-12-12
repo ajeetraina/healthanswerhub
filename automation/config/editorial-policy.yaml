@@ -1,0 +1,68 @@
+# Editorial policy for the autonomous pipeline. Mirrors docs/AUTHORING.md and the
+# guardrails baked into scripts/new-article.ts. Consumed by the writer/SEO agents
+# (as instruction context) and by validate-article.ts (deterministic checks).
+
+brand:
+  name: HealthAnswerHub
+  origin: "https://healthanswerhub.com"
+  author_default: "HealthAnswerHub Editorial Team"
+  voice: "Clear, accessible English for general readers in India and globally. No sensationalism, no keyword stuffing, no AI-style boilerplate intros."
+
+# Category vocabulary mirrors conditionTitles in src/lib/collections.ts plus the
+# editorial sections used by scripts/new-article.ts. Topics MUST use a slug here.
+categories:
+  - diabetes
+  - liver-health
+  - heart-health
+  - hypertension
+  - metabolic-health
+  - kidney-health
+  - thyroid-health
+  - respiratory-health
+  - womens-health
+  - pcos
+  - iron-deficiency-anaemia
+  - vitamin-d-deficiency
+  - vitamin-b12-deficiency
+  - nutrition
+  - mental-health
+
+# Daily topic mix the orchestrator aims for (soft target, not a hard gate).
+daily_mix:
+  - emerging-or-seasonal
+  - evergreen-education
+  - long-tail-question
+# Rotate categories day to day; avoid repeating the previous run's categories.
+
+article_structure:
+  min_words: 1200
+  max_words: 2000
+  required_sections:
+    - direct-answer-opening     # first 40-60 words answer the title
+    - key-takeaways
+    - plain-language-explanation
+    - when-to-see-a-doctor       # '## When to see a doctor'
+    - frequently-asked-questions # '## Frequently asked questions' + '### question' subheads
+    - references
+    - editorial-disclosure
+
+# Hard prohibitions enforced by validators and deterministic checks.
+prohibitions:
+  - fabricated authors, medical reviewers, credentials, institutions or review dates
+  - fabricated references, studies, DOIs, statistics or clinical guidelines
+  - individualized diagnosis, medication dosages or prescriptions
+  - instructions to start/stop/change treatment
+  - invented patient stories, expert quotes or testimonials
+  - presenting correlation as causation
+  - false reassurance about serious symptoms
+  - claiming AI validation is physician/clinical review
+  - claiming structured data guarantees rich results or AI citations
+
+disclosure:
+  text: "This article was produced with AI-assisted research and writing and automated evidence and safety checks. It is educational information, not medical advice, and has not been reviewed by a qualified healthcare professional. Always consult a doctor for personal medical concerns."
+  required: true
+
+reviewer_policy:
+  # Never set medicalReviewer/reviewedDate autonomously. Only the verified
+  # contributor registry (src/lib/contributors.ts) may credit a reviewer.
+  allow_autonomous_reviewer: false
