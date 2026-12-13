@@ -1,0 +1,57 @@
+name: Deploy to Cloudflare
+
+# Publishes the site straight from GitHub, independent of Lovable.
+# Runs on every push to main (the branch that holds published content) and can
+# be triggered by hand. Builds with Bun and deploys the Nitro Cloudflare Workers
+# bundle (static prerendered pages + SSR) with wrangler.
+on:
+  push:
+    branches: [main]
+    # Only redeploy when something that affects the built site changes.
+    paths:
+      - "content/**"
+      - "public/**"
+      - "src/**"
+      - "scripts/**"
+      - "vite.config.ts"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4 # pin to SHA before enabling unattended deploys
+      - uses: oven-sh/setup-bun@v2 # pin to SHA before enabling unattended deploys
+        with:
+          bun-version: "1.4.3" # must read the repo's bun.lock (lockfileVersion 1)
+      - run: bun install --frozen-lockfile
+
+      # `prebuild` (content:validate / generate-discovery) runs automatically
+      # before `build`; drafts are filtered out by isPublishable() here.
+      - name: Build site (Nitro Cloudflare preset)
+        run: bun run build
+
+      - name: Fail if the build did not emit the Cloudflare bundle
+        run: |
+          test -f .output/server/wrangler.json || { echo "::error::.output/server/wrangler.json missing — build did not produce the Cloudflare Workers bundle"; exit 1; }
+          test -d .output/public || { echo "::error::.output/public missing — no prerendered assets"; exit 1; }
+
+      - name: Deploy to Cloudflare Workers
+        uses: cloudflare/wrangler-action@v3 # pin to SHA before enabling unattended deploys
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # The generated config sets main, assets (../public) and the worker
+          # name (ajeetraina-healthanswerhub). If your production worker has a
+          # different name, add:  --name <your-worker-name>
+          command: deploy --config .output/server/wrangler.json
