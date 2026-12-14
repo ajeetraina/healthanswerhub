@@ -38,18 +38,18 @@ providers:
 
 models:
   # Single switch point for the whole team. Primary is the OpenAI API
-  # (gpt-5.1-mini); needs the OPENAI_API_KEY secret. To run on the free NVIDIA
+  # (gpt-4o-mini); needs the OPENAI_API_KEY secret. To run on the free NVIDIA
   # cloud instead, point `primary` at provider `nvidia` with a build.nvidia.com
   # model id (e.g. nvidia/nemotron-3.5-lightning-30b-a3b); for fully local, use
   # the `local` dmr model below.
   primary:
     provider: openai
-    model: gpt-5.1-mini
+    model: gpt-4o-mini
     token_key: OPENAI_API_KEY
-    # Generous completion budget: gpt-5.1-mini is a reasoning model, so output
-    # tokens are shared between hidden reasoning and the ~1,500-word article +
-    # package JSON. No `temperature` — the gpt-5.1 family only accepts the default.
-    max_tokens: 16000
+    temperature: 0.4
+    # ~8k output tokens is ample for a 1,200-2,000 word article plus its package
+    # JSON (gpt-4o-mini caps output at 16,384).
+    max_tokens: 8000
     # Serialize tool calls and keep scope small (1 topic/run, 1 revision) so we
     # stay well under OpenAI's per-minute rate limits; a 429 is NOT retryable in
     # the fallback engine and would kill the run.

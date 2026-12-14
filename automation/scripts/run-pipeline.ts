@@ -37,7 +37,7 @@ const DOCKER_AGENT_VERSION = "v1.157.2";
 // and a local dmr model remain as alternates. Label only — the real model id
 // lives in editorial-team.yaml.
 const MODEL = process.env.OPENAI_API_KEY
-  ? "openai/gpt-5.1-mini (OpenAI API)"
+  ? "openai/gpt-4o-mini (OpenAI API)"
   : process.env.NVIDIA_API_KEY
     ? "nvidia (build.nvidia.com, free API)"
     : "dmr/ai/qwen3:latest (local fallback)";
