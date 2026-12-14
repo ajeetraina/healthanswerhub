@@ -1,0 +1,151 @@
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
+import { MessageCircle, X, Send, ArrowRight } from "lucide-react";
+import { answerQuestion, type ChatResult } from "@/lib/chat-search";
+
+type Message =
+  | { id: number; role: "user"; text: string }
+  | { id: number; role: "bot"; text: string }
+  | { id: number; role: "bot"; result: ChatResult };
+
+const GREETING: Message = {
+  id: 0,
+  role: "bot",
+  text:
+    "Hi! Ask me a health question and I'll find the answer from our published articles. " +
+    "Please don't share personal medical details.",
+};
+
+export function Chatbot() {
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState("");
+  const [messages, setMessages] = useState<Message[]>([GREETING]);
+  const nextId = useRef(1);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const logRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (open) inputRef.current?.focus();
+  }, [open]);
+
+  useEffect(() => {
+    logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
+  }, [messages, open]);
+
+  function submit(event: FormEvent) {
+    event.preventDefault();
+    const text = query.trim();
+    if (!text) return;
+    const result = answerQuestion(text);
+    setMessages((prev) => [
+      ...prev,
+      { id: nextId.current++, role: "user", text },
+      { id: nextId.current++, role: "bot", result },
+    ]);
+    setQuery("");
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        className="chatbot-launcher"
+        aria-label={open ? "Close health search chat" : "Open health search chat"}
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        {open ? <X size={24} /> : <MessageCircle size={24} />}
+      </button>
+
+      {open && (
+        <section className="chatbot-panel" role="dialog" aria-label="Health search chat">
+          <header className="chatbot-header">
+            <div>
+              <strong>Ask HealthAnswerHub</strong>
+              <span>Answers from our published articles</span>
+            </div>
+            <button type="button" aria-label="Close chat" onClick={() => setOpen(false)}>
+              <X size={18} />
+            </button>
+          </header>
+
+          <div className="chatbot-log" ref={logRef} aria-live="polite">
+            {messages.map((m) => (
+              <div key={m.id} className={`chatbot-msg chatbot-msg-${m.role}`}>
+                {"result" in m ? <BotResult result={m.result} /> : <p>{m.text}</p>}
+              </div>
+            ))}
+          </div>
+
+          <form className="chatbot-input" onSubmit={submit}>
+            <input
+              ref={inputRef}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Ask a health question…"
+              aria-label="Ask a health question"
+            />
+            <button type="submit" aria-label="Send">
+              <Send size={18} />
+            </button>
+          </form>
+        </section>
+      )}
+    </>
+  );
+}
+
+function BotResult({ result }: { result: ChatResult }) {
+  if (result.kind === "greeting") {
+    return (
+      <p>
+        Hello! I search HealthAnswerHub&rsquo;s published articles. Ask me about a symptom,
+        condition, test or treatment &mdash; for example, &ldquo;symptoms of fatty liver&rdquo; or
+        &ldquo;how much sugar per day&rdquo;.
+      </p>
+    );
+  }
+  if (result.kind === "empty") {
+    return (
+      <>
+        <p>
+          I couldn&rsquo;t find a published article matching that
+          {result.query ? ` for “${result.query}”` : ""}. Try rephrasing, or browse our topics.
+        </p>
+        <div className="chatbot-related">
+          <Link to="/conditions">
+            Explore health topics <ArrowRight size={14} />
+          </Link>
+          <Link to="/search" search={{ q: result.query, category: "all" }}>
+            Full search <ArrowRight size={14} />
+          </Link>
+        </div>
+      </>
+    );
+  }
+
+  return (
+    <>
+      <p>{result.answer}</p>
+      <Link className="chatbot-source" to="/blog/$slug" params={{ slug: result.source.slug }}>
+        {result.source.heading
+          ? `${result.source.title} — ${result.source.heading}`
+          : result.source.title}
+        <ArrowRight size={14} />
+      </Link>
+      {result.related.length > 0 && (
+        <div className="chatbot-related">
+          <span className="chatbot-related-label">Related:</span>
+          {result.related.map((r) => (
+            <Link key={r.slug} to="/blog/$slug" params={{ slug: r.slug }}>
+              {r.title}
+            </Link>
+          ))}
+        </div>
+      )}
+      <p className="chatbot-disclaimer">
+        General information, not medical advice. Always consult a qualified healthcare professional.
+      </p>
+    </>
+  );
+}
