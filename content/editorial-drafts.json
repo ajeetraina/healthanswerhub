@@ -1984,5 +1984,56 @@
     "canonicalUrl": "https://healthanswerhub.com/blog/vitamin-b12-deficiency-symptoms-causes-tests-and-treatment/",
     "subcategory": "",
     "body": ""
+  },
+  {
+    "title": "WHO Recommended Daily Sugar Intake: What the Guidelines Say",
+    "slug": "who-recommended-daily-sugar-intake-guidelines",
+    "description": "The WHO recommends keeping free sugars below 10% of daily calories, and ideally below 5%. Here's what that means in grams and teaspoons, what counts as free sugars, and how to cut down.",
+    "category": "nutrition",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-14",
+    "updatedDate": "2026-12-14",
+    "featuredImage": "/images/nutrition-editorial.webp",
+    "featuredImageAlt": "Illustration of sugar cubes and a teaspoon representing WHO daily sugar intake guidance",
+    "references": [
+      {
+        "title": "Healthy diet — WHO fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "date": "2020-04-29"
+      },
+      {
+        "title": "WHO calls on countries to reduce sugars intake among adults and children",
+        "url": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+        "date": "2015-03-04"
+      },
+      {
+        "title": "Added sugar in the diet — MedlinePlus Medical Encyclopedia",
+        "url": "https://medlineplus.gov/ency/patientinstructions/000355.htm",
+        "date": "2023-05-07"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 7,
+    "tags": [
+      "who guidelines",
+      "sugar intake",
+      "free sugars",
+      "added sugar",
+      "nutrition",
+      "healthy diet"
+    ],
+    "relatedArticles": [],
+    "seoTitle": "WHO Recommended Daily Sugar Intake: What the Guidelines Say",
+    "seoDescription": "WHO advises keeping free sugars under 10% of daily calories (about 50g), ideally below 5%. What that means in grams, teaspoons and everyday foods.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/who-recommended-daily-sugar-intake-guidelines/",
+    "subcategory": "",
+    "body": ""
   }
 ]
