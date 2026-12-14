@@ -218,3 +218,44 @@ generated SVGs. Estimated infra cost per run: **$0** within the free tier.
 5. Decide `publish_mode` (`pr` recommended until you trust output quality).
 6. Run `workflow_dispatch` with `dry_run=true`, review `automation/state/report-*.md`.
 7. Only then enable the schedule / `direct` mode.
+
+---
+
+## WHO announcement monitor (`/global-health/who`)
+
+A separate, smaller daily job keeps the WHO hub page fresh. It is independent
+of the editorial team above.
+
+| Piece | Path |
+| --- | --- |
+| Page | `src/routes/global-health.who.tsx` + `src/components/health/who-hub.tsx` |
+| Data (source of truth) | `content/who-updates.json` (written only by the monitor) |
+| Browser data | `src/generated/who-updates.json` (publishable records only, via `content:validate`) |
+| Monitor | `automation/scripts/who-monitor.ts` |
+| Gates | `automation/scripts/who-validate.ts` + `src/lib/who-updates.ts` |
+| Tests | `automation/tests/who-monitor.test.ts` |
+| Workflow | `.github/workflows/who-monitor.yml` (10:00 IST daily, publishes directly to `main`) |
+
+Per new item in WHO's news feed (`https://www.who.int/rss-feeds/news-english.xml`):
+
+1. Fetch the WHO page (must stay on `who.int`) and convert it to plain text.
+2. The model (`OPENAI_API_KEY`, else `NVIDIA_API_KEY`; override with
+   `WHO_MONITOR_MODEL`) drafts a 60 to 120 word summary and 3 to 4 key points,
+   each with a supporting sentence copied from the page.
+3. Deterministic gates: every supporting sentence must appear word for word on
+   the page, every number in a key point must be in its supporting sentence,
+   every number in the summary must be on the page, and there must be no dosing,
+   endorsement or overclaiming language. Items WHO publishes about internal
+   business are marked not relevant and skipped.
+4. A second, separate model call checks every sentence against the page. Any
+   unsupported or missing verdict fails the item.
+5. Only fully passing items are added. The workflow then runs
+   `content:validate`, the full test suite and the build before pushing.
+
+Run locally: `bun automation/scripts/who-monitor.ts --dry-run --limit 3`.
+Results for each run are in `automation/state/who-monitor-report.json` (and the
+workflow's job summary and artifact).
+
+To correct or withdraw a summary, edit its record in `content/who-updates.json`
+(fix the text, or set `"status": "withdrawn"` to hide it) and run
+`bun run content:validate`. The monitor never re-adds an id that already exists.

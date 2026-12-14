@@ -47,6 +47,7 @@ import { Route as AuthorsSlugRouteImport } from './routes/authors_.$slug'
 import { Route as BlogSlugRouteImport } from './routes/blog_.$slug'
 import { Route as ConditionsConditionRouteImport } from './routes/conditions_.$condition'
 import { Route as CountriesCountryRouteImport } from './routes/countries_.$country'
+import { Route as GlobalHealthWhoRouteImport } from './routes/global-health.who'
 import { Route as MedicalReviewersSlugRouteImport } from './routes/medical-reviewers_.$slug'
 import { Route as QuestionsQuestionRouteImport } from './routes/questions_.$question'
 import { Route as SymptomsSymptomRouteImport } from './routes/symptoms_.$symptom'
@@ -244,6 +245,11 @@ const CountriesCountryRoute = CountriesCountryRouteImport.update({
   path: '/countries/$country',
   getParentRoute: () => rootRouteImport,
 } as any)
+const GlobalHealthWhoRoute = GlobalHealthWhoRouteImport.update({
+  id: '/global-health/who',
+  path: '/global-health/who',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MedicalReviewersSlugRoute = MedicalReviewersSlugRouteImport.update({
   id: '/medical-reviewers_/$slug',
   path: '/medical-reviewers/$slug',
@@ -314,6 +320,7 @@ export interface FileRoutesByFullPath {
   '/blog/$slug': typeof BlogSlugRoute
   '/conditions/$condition': typeof ConditionsConditionRoute
   '/countries/$country': typeof CountriesCountryRoute
+  '/global-health/who': typeof GlobalHealthWhoRoute
   '/medical-reviewers/$slug': typeof MedicalReviewersSlugRoute
   '/questions/$question': typeof QuestionsQuestionRoute
   '/symptoms/$symptom': typeof SymptomsSymptomRoute
@@ -360,6 +367,7 @@ export interface FileRoutesByTo {
   '/blog/$slug': typeof BlogSlugRoute
   '/conditions/$condition': typeof ConditionsConditionRoute
   '/countries/$country': typeof CountriesCountryRoute
+  '/global-health/who': typeof GlobalHealthWhoRoute
   '/medical-reviewers/$slug': typeof MedicalReviewersSlugRoute
   '/questions/$question': typeof QuestionsQuestionRoute
   '/symptoms/$symptom': typeof SymptomsSymptomRoute
@@ -407,6 +415,7 @@ export interface FileRoutesById {
   '/blog_/$slug': typeof BlogSlugRoute
   '/conditions_/$condition': typeof ConditionsConditionRoute
   '/countries_/$country': typeof CountriesCountryRoute
+  '/global-health/who': typeof GlobalHealthWhoRoute
   '/medical-reviewers_/$slug': typeof MedicalReviewersSlugRoute
   '/questions_/$question': typeof QuestionsQuestionRoute
   '/symptoms_/$symptom': typeof SymptomsSymptomRoute
@@ -455,6 +464,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/conditions/$condition'
     | '/countries/$country'
+    | '/global-health/who'
     | '/medical-reviewers/$slug'
     | '/questions/$question'
     | '/symptoms/$symptom'
@@ -501,6 +511,7 @@ export interface FileRouteTypes {
     | '/blog/$slug'
     | '/conditions/$condition'
     | '/countries/$country'
+    | '/global-health/who'
     | '/medical-reviewers/$slug'
     | '/questions/$question'
     | '/symptoms/$symptom'
@@ -547,6 +558,7 @@ export interface FileRouteTypes {
     | '/blog_/$slug'
     | '/conditions_/$condition'
     | '/countries_/$country'
+    | '/global-health/who'
     | '/medical-reviewers_/$slug'
     | '/questions_/$question'
     | '/symptoms_/$symptom'
@@ -594,6 +606,7 @@ export interface RootRouteChildren {
   BlogSlugRoute: typeof BlogSlugRoute
   ConditionsConditionRoute: typeof ConditionsConditionRoute
   CountriesCountryRoute: typeof CountriesCountryRoute
+  GlobalHealthWhoRoute: typeof GlobalHealthWhoRoute
   MedicalReviewersSlugRoute: typeof MedicalReviewersSlugRoute
   QuestionsQuestionRoute: typeof QuestionsQuestionRoute
   SymptomsSymptomRoute: typeof SymptomsSymptomRoute
@@ -870,6 +883,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CountriesCountryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/global-health/who': {
+      id: '/global-health/who'
+      path: '/global-health/who'
+      fullPath: '/global-health/who'
+      preLoaderRoute: typeof GlobalHealthWhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/medical-reviewers_/$slug': {
       id: '/medical-reviewers_/$slug'
       path: '/medical-reviewers/$slug'
@@ -954,6 +974,7 @@ const rootRouteChildren: RootRouteChildren = {
   BlogSlugRoute: BlogSlugRoute,
   ConditionsConditionRoute: ConditionsConditionRoute,
   CountriesCountryRoute: CountriesCountryRoute,
+  GlobalHealthWhoRoute: GlobalHealthWhoRoute,
   MedicalReviewersSlugRoute: MedicalReviewersSlugRoute,
   QuestionsQuestionRoute: QuestionsQuestionRoute,
   SymptomsSymptomRoute: SymptomsSymptomRoute,

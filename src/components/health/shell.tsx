@@ -134,6 +134,7 @@ export function Footer() {
               </Link>
             ))}
             <Link to="/medicines">Medicines</Link>
+            <Link to="/global-health/who">WHO guidelines</Link>
           </div>
           <div>
             <h3>Our publication</h3>
