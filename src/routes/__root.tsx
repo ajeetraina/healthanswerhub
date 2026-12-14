@@ -11,6 +11,7 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import { Header, Footer } from "@/components/health/shell";
+import { Chatbot } from "@/components/health/chatbot";
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -133,6 +134,7 @@ function RootComponent() {
         <Outlet />
       </div>
       <Footer />
+      <Chatbot />
     </QueryClientProvider>
   );
 }
