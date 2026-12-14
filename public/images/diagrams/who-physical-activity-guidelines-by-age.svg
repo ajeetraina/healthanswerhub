@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="Moderate versus vigorous activity examples with the talk test and WHO weekly minutes for adults">
+<rect width="1200" height="660" fill="#e6f4f1"/>
+<rect x="30" y="30" width="1140" height="600" rx="18" fill="#ffffff" stroke="#9fd3cb" stroke-width="2"/>
+<text x="600" y="90" font-family="DejaVu Sans, system-ui, sans-serif" font-size="30" font-weight="700" fill="#16343a" text-anchor="middle">Adults: weekly WHO activity targets</text>
+<rect x="80" y="130" width="500" height="300" rx="16" fill="#1f7a6f"/>
+<text x="110" y="180" font-family="DejaVu Sans, system-ui, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="start">Moderate: 150 to 300 min</text>
+<text x="110" y="225" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Brisk walking</text>
+<text x="110" y="261" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Cycling on flat ground</text>
+<text x="110" y="297" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Dancing, gardening</text>
+<text x="110" y="333" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Mopping, carrying shopping</text>
+<rect x="100" y="360" width="460" height="54" rx="10" fill="#ffffff" opacity="0.92"/>
+<text x="330" y="395" font-family="DejaVu Sans, system-ui, sans-serif" font-size="19" font-weight="700" fill="#16343a" text-anchor="middle">Talk test: you can talk, not sing</text>
+<rect x="620" y="130" width="500" height="300" rx="16" fill="#c8553d"/>
+<text x="650" y="180" font-family="DejaVu Sans, system-ui, sans-serif" font-size="26" font-weight="700" fill="#ffffff" text-anchor="start">Vigorous: 75 to 150 min</text>
+<text x="650" y="225" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Running or jogging</text>
+<text x="650" y="261" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Fast cycling, swimming laps</text>
+<text x="650" y="297" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Football, badminton singles</text>
+<text x="650" y="333" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#ffffff" text-anchor="start">Climbing stairs quickly</text>
+<rect x="640" y="360" width="460" height="54" rx="10" fill="#ffffff" opacity="0.92"/>
+<text x="870" y="395" font-family="DejaVu Sans, system-ui, sans-serif" font-size="19" font-weight="700" fill="#16343a" text-anchor="middle">Talk test: only a few words at a time</text>
+<rect x="80" y="460" width="1040" height="110" rx="14" fill="#f6efe3"/>
+<text x="600" y="505" font-family="DejaVu Sans, system-ui, sans-serif" font-size="23" font-weight="700" fill="#16343a" text-anchor="middle">Plus: muscle strengthening on 2 or more days a week</text>
+<text x="600" y="545" font-family="DejaVu Sans, system-ui, sans-serif" font-size="20" font-weight="400" fill="#4f7a74" text-anchor="middle">1 minute of vigorous activity counts for about 2 minutes of moderate activity</text>
+<text x="600" y="615" font-family="DejaVu Sans, system-ui, sans-serif" font-size="18" font-weight="400" fill="#4f7a74" text-anchor="middle">Source: WHO guidelines on physical activity and sedentary behaviour (2020)</text>
+</svg>
