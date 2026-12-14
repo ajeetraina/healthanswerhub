@@ -1,6 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { site } from "../src/lib/site";
-import { published, publicPaths as paths } from "./public-content";
+import { published, publishedWhoUpdates, publicPaths as paths } from "./public-content";
 const escape = (s: string) =>
   s
     .replaceAll("&", "&amp;")
@@ -10,9 +10,15 @@ const escape = (s: string) =>
 mkdirSync("public", { recursive: true });
 mkdirSync("src/generated", { recursive: true });
 writeFileSync("src/generated/published-articles.json", JSON.stringify(published, null, 2) + "\n");
+writeFileSync(
+  "src/generated/who-updates.json",
+  JSON.stringify(publishedWhoUpdates, null, 2) + "\n",
+);
 const lastmodBySlug = new Map(
   published.map((a) => [`/blog/${a.slug}/`, a.updatedDate || a.publishedDate]),
 );
+if (publishedWhoUpdates[0])
+  lastmodBySlug.set("/global-health/who/", publishedWhoUpdates[0].checkedDate);
 writeFileSync(
   "public/sitemap.xml",
   `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${paths
@@ -28,7 +34,7 @@ writeFileSync(
 );
 writeFileSync(
   "public/llms.txt",
-  `# HealthAnswerHub\n\nIndependent educational health information. Not medical advice.\n\n## Publication standards\n- [Editorial standards](${site.origin}/editorial-policy/)\n- [Medical disclaimer](${site.origin}/medical-disclaimer/)\n\n## Approved articles\n${published.map((a) => `- [${a.title}](${a.canonicalUrl})`).join("\n")}\n\nThis experimental file does not guarantee AI citations or rankings.\n`,
+  `# HealthAnswerHub\n\nIndependent educational health information. Not medical advice.\n\n## Publication standards\n- [Editorial standards](${site.origin}/editorial-policy/)\n- [Medical disclaimer](${site.origin}/medical-disclaimer/)\n\n## Approved articles\n${published.map((a) => `- [${a.title}](${a.canonicalUrl})`).join("\n")}\n\n## WHO guidelines and updates\n- [WHO guidelines and updates, explained](${site.origin}/global-health/who/)\n\nThis experimental file does not guarantee AI citations or rankings.\n`,
 );
 writeFileSync(
   "public/site.webmanifest",
@@ -41,5 +47,5 @@ writeFileSync(
   }),
 );
 console.log(
-  `Generated discovery files: ${paths.length} indexable pages, ${published.length} approved articles. Drafts excluded.`,
+  `Generated discovery files: ${paths.length} indexable pages, ${published.length} approved articles, ${publishedWhoUpdates.length} WHO updates. Drafts excluded.`,
 );

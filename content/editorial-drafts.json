@@ -2035,5 +2035,170 @@
     "canonicalUrl": "https://healthanswerhub.com/blog/who-recommended-daily-sugar-intake-guidelines/",
     "subcategory": "",
     "body": ""
+  },
+  {
+    "title": "WHO BMI Classification and Waist Circumference Cut-offs Explained",
+    "slug": "who-bmi-classification-and-waist-circumference-cutoffs",
+    "description": "WHO classes adult BMI of 25 or more as overweight and 30 or more as obesity, with lower action points of 23 and 27.5 for Asian populations. See the full BMI table, waist size cut-offs and how to measure.",
+    "category": "metabolic-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-14",
+    "updatedDate": "2026-12-14",
+    "featuredImage": "/images/who-bmi-classification-and-waist-circumference-cutoffs.webp",
+    "featuredImageAlt": "Illustration of a measuring tape loop above a colour-coded BMI scale",
+    "references": [
+      {
+        "title": "Obesity and overweight (WHO fact sheet)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/obesity-and-overweight",
+        "date": "2025-12-08"
+      },
+      {
+        "title": "Appropriate body-mass index for Asian populations and its implications for policy and intervention strategies (WHO expert consultation, The Lancet)",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/14726171/",
+        "date": "2004-01-10"
+      },
+      {
+        "title": "Waist circumference and waist-hip ratio: report of a WHO expert consultation",
+        "url": "https://www.who.int/publications/i/item/9789241501491",
+        "date": "2011-05-16"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 6,
+    "tags": [
+      "who guidelines",
+      "bmi",
+      "body mass index",
+      "waist circumference",
+      "asian bmi",
+      "obesity",
+      "overweight"
+    ],
+    "relatedArticles": [
+      "bmi-vs-waist-circumference",
+      "belly-fat-and-metabolic-health-risks"
+    ],
+    "seoTitle": "WHO BMI Classification and Waist Circumference Cut-offs",
+    "seoDescription": "WHO BMI categories for adults, the Asian cut-offs of 23 and 27.5, waist size risk levels for men and women, and how to measure your waist correctly.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/who-bmi-classification-and-waist-circumference-cutoffs/",
+    "subcategory": "",
+    "body": ""
+  },
+  {
+    "title": "WHO Salt Intake Guidelines: How Much Salt Per Day and Why It Matters for Blood Pressure",
+    "slug": "who-salt-intake-guidelines-and-blood-pressure",
+    "description": "WHO recommends less than 5 g of salt (2,000 mg sodium) a day for adults, yet the average is about 11 g. Learn how salt raises blood pressure, where hidden salt comes from and simple ways to cut down.",
+    "category": "heart-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-14",
+    "updatedDate": "2026-12-14",
+    "featuredImage": "/images/who-salt-intake-guidelines-and-blood-pressure.webp",
+    "featuredImageAlt": "Illustration of a salt shaker above a pulse line, representing salt intake and blood pressure",
+    "references": [
+      {
+        "title": "Sodium reduction (WHO fact sheet)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/salt-reduction",
+        "date": "2026-05-11"
+      },
+      {
+        "title": "WHO launches revamped SHAKE package to help reduce salt intake",
+        "url": "https://www.who.int/news/item/12-05-2026-who-launches-revamped-shake-package-to-help-reduce-salt-intake",
+        "date": "2026-05-12"
+      },
+      {
+        "title": "5 recommendations to reduce salt intake to live longer and healthier lives (WHO Europe)",
+        "url": "https://www.who.int/europe/news/item/14-03-2022-5-recommendations-to-reduce-salt-intake-to-live-longer-and-healthier-lives",
+        "date": "2022-03-14"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 6,
+    "tags": [
+      "who guidelines",
+      "salt intake",
+      "sodium",
+      "blood pressure",
+      "hypertension",
+      "heart health",
+      "iodized salt"
+    ],
+    "relatedArticles": [
+      "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment",
+      "understanding-normal-blood-pressure-readings"
+    ],
+    "seoTitle": "WHO Salt Intake Guidelines: How Much Salt Per Day?",
+    "seoDescription": "WHO's salt limit is under 5 g a day (2,000 mg sodium). How excess salt raises blood pressure, hidden sources of salt, iodized salt and tips to eat less.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/who-salt-intake-guidelines-and-blood-pressure/",
+    "subcategory": "",
+    "body": ""
+  },
+  {
+    "title": "WHO Physical Activity Guidelines by Age: How Much Exercise Do You Need",
+    "slug": "who-physical-activity-guidelines-by-age",
+    "description": "WHO recommends 150 to 300 minutes of moderate activity a week for adults, 60 minutes a day for children and extra balance training for older adults. See the guidelines for every age group and simple ways to move more.",
+    "category": "heart-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-14",
+    "updatedDate": "2026-12-14",
+    "featuredImage": "/images/who-physical-activity-guidelines-by-age.webp",
+    "featuredImageAlt": "Illustration of a person running, representing WHO physical activity guidelines",
+    "references": [
+      {
+        "title": "WHO guidelines on physical activity and sedentary behaviour",
+        "url": "https://www.who.int/publications/i/item/9789240015128",
+        "date": "2020-11-25"
+      },
+      {
+        "title": "Physical activity (WHO fact sheet)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/physical-activity",
+        "date": "2026-11-04"
+      },
+      {
+        "title": "World Health Organization 2020 guidelines on physical activity and sedentary behaviour (British Journal of Sports Medicine)",
+        "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7719906/",
+        "date": "2020-11-23"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 7,
+    "tags": [
+      "who guidelines",
+      "physical activity",
+      "exercise",
+      "sedentary behaviour",
+      "heart health",
+      "older adults",
+      "children"
+    ],
+    "relatedArticles": [
+      "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment",
+      "obesity-and-insulin-resistance-understanding-metabolic-health"
+    ],
+    "seoTitle": "WHO Physical Activity Guidelines by Age: How Much Exercise?",
+    "seoDescription": "WHO exercise guidelines for children, adults, older adults and pregnancy: weekly minutes, moderate vs vigorous activity, strength training and sitting less.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/who-physical-activity-guidelines-by-age/",
+    "subcategory": "",
+    "body": ""
   }
 ]

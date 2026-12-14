@@ -10,6 +10,7 @@ import {
 import { conditionDiet } from "../src/lib/condition-diet";
 import { toolDefinitions } from "../src/lib/health-tools";
 import { contributors } from "../src/lib/contributors";
+import { isPublishableWhoUpdate, sortWhoUpdates, type WhoUpdate } from "../src/lib/who-updates";
 export const records = (
   JSON.parse(readFileSync("content/editorial-drafts.json", "utf8")) as Article[]
 ).map((a) => ({
@@ -22,6 +23,13 @@ for (const article of records)
   if (article.status === "published" && !isPublishable(article))
     throw new Error(`Publication validation failed: ${article.slug}`);
 export const published = records.filter(isPublishable);
+const whoRecords = existsSync("content/who-updates.json")
+  ? (JSON.parse(readFileSync("content/who-updates.json", "utf8")) as WhoUpdate[])
+  : [];
+for (const update of whoRecords)
+  if (update.status === "published" && !isPublishableWhoUpdate(update))
+    throw new Error(`WHO update validation failed: ${update.id}`);
+export const publishedWhoUpdates = sortWhoUpdates(whoRecords.filter(isPublishableWhoUpdate));
 const unfinished = new Set([
   "countries",
   "news",
@@ -45,6 +53,7 @@ export const publicPaths = [
     "/medicines/",
     "/tools/",
     ...toolDefinitions.map((t) => `/tools/${t.slug}/`),
+    "/global-health/who/",
     "/authors/",
     ...contributors.map((c) => `/authors/${c.slug}/`),
     // Condition pages with genuine content: published articles OR foods-to-eat diet guidance.

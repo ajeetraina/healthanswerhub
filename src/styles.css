@@ -3791,3 +3791,88 @@ html {
     transition: none;
   }
 }
+
+/* WHO hub (/global-health/who) */
+.who-hub .who-section {
+  margin-top: 46px;
+  max-width: 1100px;
+}
+.who-hub .who-section > h2 {
+  margin-bottom: 14px;
+}
+.who-hub .who-section > p {
+  max-width: 780px;
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.who-hub .who-independence {
+  max-width: 900px;
+  font-size: 14px;
+}
+.who-updates {
+  list-style: none;
+  display: grid;
+  gap: 18px;
+  padding: 0;
+  max-width: 900px;
+}
+.who-update {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 20px 22px;
+}
+.who-update-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--muted-foreground);
+  margin-bottom: 8px;
+}
+.who-update h3 {
+  font-size: 18px;
+  font-weight: 650;
+  line-height: 1.35;
+  margin-bottom: 8px;
+}
+.who-update p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.who-update ul {
+  margin: 12px 0 0 18px;
+  list-style: disc;
+  font-size: 14px;
+  line-height: 1.6;
+}
+.who-update-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.who-update-footer a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 600;
+}
+.who-checked {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--muted-foreground);
+}
+.who-method {
+  list-style: decimal;
+  margin: 0 0 16px 20px;
+  max-width: 780px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+.who-empty {
+  font-size: 15px;
+  color: var(--muted-foreground);
+}
