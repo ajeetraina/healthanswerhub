@@ -54,24 +54,45 @@ models:
     temperature: 0.4
     max_tokens: 8000
 
-# Global guardrails. `restricted` on the CLI denies anything not matched here.
+# Global guardrails. `restricted` on the CLI denies anything not matched here, so
+# this allow-list is the authoritative gate. Two things are easy to get wrong:
+#   1. The built-in `file` toolset's actions are read_file / write_file / edit_file
+#      — NOT file:read / file:write. A `file:write:...` rule matches no real action,
+#      so under `restricted` every write is silently denied (the model then narrates
+#      success while nothing lands on disk).
+#   2. A single `*` in a path glob does NOT cross `/`, so `automation/state/*` only
+#      covers direct children (candidate-topics.json, audit-decisions.json). Each
+#      nested run-artifact dir the agents write needs its own entry.
+# Paths resolve relative to the agent's working directory (the pipeline runs
+# `docker agent run` with cwd = repo root), so these are repo-relative.
 permissions:
   allow:
     - "think:*"
     - "plan:*"
     - "todo:*"
     - "fetch:*"
-    - "read_*"
-    - "filesystem:read*"
-    - "file:read*"
-    - "file:write:path=automation/state/*"   # agents may only write run artifacts
+    - "read_*"                                # read_file / read_multiple_files
+    # Agents may only ever write run artifacts under automation/state/**.
+    - "write_file:path=automation/state/*"
+    - "write_file:path=automation/state/packages/*"
+    - "write_file:path=automation/state/verdicts/*"
+    - "write_file:path=automation/state/evidence/*"
+    - "edit_file:path=automation/state/*"
+    - "edit_file:path=automation/state/packages/*"
+    - "edit_file:path=automation/state/verdicts/*"
+    - "edit_file:path=automation/state/evidence/*"
     - "transfer_task:*"
   deny:
+    # Defense-in-depth. Under `restricted` these subtrees are already denied by
+    # default (nothing above allows them); these explicit denies document intent
+    # and survive any later broadening of the allow-list.
     - "shell:*"
-    - "filesystem:write*"
-    - "file:write:path=content/*"             # never let the model touch content/
-    - "file:write:path=src/*"
-    - "file:write:path=public/*"
+    - "write_file:path=content/*"             # never let the model touch content/
+    - "edit_file:path=content/*"
+    - "write_file:path=src/*"
+    - "edit_file:path=src/*"
+    - "write_file:path=public/*"
+    - "edit_file:path=public/*"
     - "*:cmd=git*"
 
 # Reusable fetch allowlists (mirror automation/config/sources.yaml).
