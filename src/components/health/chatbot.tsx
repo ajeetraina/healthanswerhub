@@ -96,6 +96,15 @@ export function Chatbot() {
 }
 
 function BotResult({ result }: { result: ChatResult }) {
+  if (result.kind === "greeting") {
+    return (
+      <p>
+        Hello! I search HealthAnswerHub&rsquo;s published articles. Ask me about a symptom,
+        condition, test or treatment &mdash; for example, &ldquo;symptoms of fatty liver&rdquo; or
+        &ldquo;how much sugar per day&rdquo;.
+      </p>
+    );
+  }
   if (result.kind === "empty") {
     return (
       <>

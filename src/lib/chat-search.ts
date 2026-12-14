@@ -201,7 +201,54 @@ export type ChatResult =
       source: ChatSource;
       related: { title: string; slug: string }[];
     }
+  | { kind: "greeting" }
   | { kind: "empty"; query: string };
+
+// Greeting / small-talk words. A message made up only of these (plus stopwords)
+// gets a friendly nudge instead of a "no article found" message.
+const GREETINGS = new Set([
+  "hi",
+  "hello",
+  "hey",
+  "heya",
+  "hiya",
+  "howdy",
+  "yo",
+  "hola",
+  "namaste",
+  "greetings",
+  "sup",
+  "thanks",
+  "thank",
+  "thankyou",
+  "thx",
+  "ty",
+  "cheers",
+  "please",
+  "ok",
+  "okay",
+  "good",
+  "morning",
+  "afternoon",
+  "evening",
+  "night",
+  "bye",
+  "goodbye",
+  "doing",
+  "up",
+]);
+
+function isSmallTalk(query: string): boolean {
+  const words = query
+    .toLowerCase()
+    .replace(/[^a-z\s]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+  if (!words.length) return false;
+  return (
+    words.some((w) => GREETINGS.has(w)) && words.every((w) => GREETINGS.has(w) || STOPWORDS.has(w))
+  );
+}
 
 const MAX_ANSWER = 480;
 
@@ -213,6 +260,7 @@ function trimToSentence(text: string, max: number): string {
 }
 
 export function answerQuestion(query: string): ChatResult {
+  if (isSmallTalk(query)) return { kind: "greeting" };
   const queryTerms = tokenize(query);
   if (!queryTerms.length) return { kind: "empty", query: query.trim() };
 
