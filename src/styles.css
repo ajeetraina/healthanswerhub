@@ -3645,8 +3645,8 @@ html {
   right: 20px;
   bottom: 88px;
   z-index: 1000;
-  width: min(380px, calc(100vw - 32px));
-  height: min(560px, calc(100vh - 120px));
+  width: min(340px, calc(100vw - 32px));
+  height: min(480px, calc(100vh - 120px));
   display: flex;
   flex-direction: column;
   background: var(--background);
