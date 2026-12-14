@@ -199,6 +199,14 @@ export type Deps = {
   today: string;
 };
 
+/** Models sometimes wrap a copied sentence in an extra pair of quote marks. */
+export function stripWrappingQuotes(s: string) {
+  const t = s.trim();
+  const inner = t.slice(1, -1);
+  const wrapped = /^["“'].*["”']$/.test(t) && !/["“”]/.test(inner);
+  return wrapped ? inner.trim() : t;
+}
+
 export async function processItem(
   item: FeedItem,
   deps: Deps,
@@ -218,7 +226,7 @@ export async function processItem(
     summary: sanitizeProse(String(raw.summary ?? "")),
     keyPoints: (Array.isArray(raw.keyPoints) ? raw.keyPoints : []).map((k) => ({
       text: sanitizeProse(String(k?.text ?? "")),
-      evidence: String(k?.evidence ?? "").trim(),
+      evidence: stripWrappingQuotes(String(k?.evidence ?? "")),
     })),
   };
 

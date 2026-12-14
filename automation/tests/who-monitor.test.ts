@@ -11,6 +11,7 @@ import {
   parseNewsApi,
   parseRss,
   processItem,
+  stripWrappingQuotes,
   type Deps,
 } from "../scripts/who-monitor";
 import {
@@ -135,6 +136,13 @@ describe("WHO feed and page parsing", () => {
   });
   it("builds stable ids from WHO URLs", () => {
     expect(idFromUrl(URL)).toBe("12-05-2026-who-launches-revamped-shake-package");
+  });
+  it("removes an extra pair of quotes around copied evidence only", () => {
+    expect(stripWrappingQuotes('"This report shows that progress has slowed."')).toBe(
+      "This report shows that progress has slowed.",
+    );
+    expect(stripWrappingQuotes('"It works," she says.')).toBe('"It works," she says.');
+    expect(stripWrappingQuotes('"A," she said, "B."')).toBe('"A," she said, "B."');
   });
   it("reads JSON wrapped in extra model text", () => {
     expect(parseJsonObject<{ a: number }>('sure! {"a": 1} done')).toEqual({ a: 1 });
