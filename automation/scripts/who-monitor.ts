@@ -330,6 +330,9 @@ async function main() {
       console.log(
         `- ${outcome.decision.toUpperCase()}: ${item.title}${outcome.reason ? ` (${outcome.reason})` : ""}`,
       );
+      for (const g of outcome.gates?.filter((x) => !x.passed) ?? [])
+        console.log(`    failed ${g.id}: ${(g.detail ?? "").slice(0, 200)}`);
+      for (const u of outcome.unsupported ?? []) console.log(`    unsupported: ${u.slice(0, 200)}`);
     } catch (e) {
       outcomes.push({
         id: idFromUrl(item.url),
