@@ -18,6 +18,10 @@ on:
         description: "Maximum new WHO items to check this run"
         type: string
         default: "3"
+      days:
+        description: "Only check WHO items published in the last N days"
+        type: string
+        default: "10"
 
 permissions:
   contents: read
@@ -44,7 +48,7 @@ jobs:
 
       - name: Check WHO feed, summarise and validate
         run: |
-          ARGS="--limit ${{ inputs.limit || '3' }}"
+          ARGS="--limit ${{ inputs.limit || '3' }} --days ${{ inputs.days || '10' }}"
           if [ "${{ inputs.dry_run }}" = "true" ]; then ARGS="$ARGS --dry-run"; fi
           bun automation/scripts/who-monitor.ts $ARGS
 

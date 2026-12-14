@@ -269,8 +269,9 @@ async function main() {
     .filter((i) => i.date >= cutoff && !known.has(idFromUrl(i.url)))
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, limit);
+  const newest = feed.map((i) => i.date).sort().at(-1) ?? "none";
   console.log(
-    `WHO feed: ${feed.length} items, ${fresh.length} new to check (limit ${limit}, since ${cutoff}). Model: ${model.label}`,
+    `WHO feed: ${feed.length} items (newest ${newest}), ${fresh.length} new to check (limit ${limit}, since ${cutoff}). Model: ${model.label}`,
   );
 
   const outcomes: ItemOutcome[] = [];
