@@ -31,6 +31,9 @@ import {
   type Gate,
 } from "./who-validate";
 
+/** WHO newsroom data feed (current). The RSS feed lags behind, so it is only a fallback. */
+export const NEWS_API_URL =
+  "https://www.who.int/api/news/newsitems?sf_culture=en&$orderby=PublicationDateAndTime%20desc&$top=30";
 export const FEED_URL = "https://www.who.int/rss-feeds/news-english.xml";
 const UPDATES = "content/who-updates.json";
 const REPORT_DIR = "automation/state";
@@ -61,6 +64,42 @@ export function parseRss(xml: string): FeedItem[] {
     });
   }
   return items;
+}
+
+type NewsApiItem = {
+  Title?: string;
+  ItemDefaultUrl?: string;
+  UrlName?: string;
+  PublicationDateAndTime?: string;
+};
+
+/** Parse WHO's newsroom OData response ({ value: [...] }) into feed items. */
+export function parseNewsApi(json: string): FeedItem[] {
+  const data = JSON.parse(json) as { value?: NewsApiItem[] };
+  const items: FeedItem[] = [];
+  for (const n of data.value ?? []) {
+    const path = n.ItemDefaultUrl || (n.UrlName ? `/${n.UrlName}` : "");
+    const d = new Date(n.PublicationDateAndTime ?? "");
+    if (!n.Title || !path || Number.isNaN(d.getTime())) continue;
+    items.push({
+      title: decodeEntities(n.Title).trim(),
+      url: `https://www.who.int/news/item${path.startsWith("/") ? "" : "/"}${path}`,
+      date: d.toISOString().slice(0, 10),
+      description: "",
+    });
+  }
+  return items;
+}
+
+/** Newsroom API first; RSS only if the API fails or returns nothing. */
+export async function loadFeed(fetcher: (url: string) => Promise<string>) {
+  try {
+    const items = parseNewsApi(await fetcher(NEWS_API_URL));
+    if (items.length) return { source: "WHO newsroom API", items };
+  } catch (e) {
+    console.log(`WHO newsroom API unavailable (${(e as Error).message}); using RSS.`);
+  }
+  return { source: "WHO RSS", items: parseRss(await fetcher(FEED_URL)) };
 }
 
 export function idFromUrl(url: string) {
@@ -239,7 +278,10 @@ function flag(name: string, fallback: number) {
 
 async function fetchText(url: string) {
   const res = await fetch(url, {
-    headers: { "user-agent": "HealthAnswerHub-WHO-monitor/1.0 (+https://healthanswerhub.com)" },
+    headers: {
+      "user-agent": "HealthAnswerHub-WHO-monitor/1.0 (+https://healthanswerhub.com)",
+      accept: "application/json, text/html, application/xml;q=0.9, */*;q=0.8",
+    },
     redirect: "follow",
   });
   if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
@@ -264,14 +306,18 @@ async function main() {
   const known = new Set(existing.map((u) => u.id));
   const cutoff = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
 
-  const feed = parseRss(await fetchText(FEED_URL));
+  const { source: feedSource, items: feed } = await loadFeed(fetchText);
   const fresh = feed
     .filter((i) => i.date >= cutoff && !known.has(idFromUrl(i.url)))
     .sort((a, b) => b.date.localeCompare(a.date))
     .slice(0, limit);
-  const newest = feed.map((i) => i.date).sort().at(-1) ?? "none";
+  const newest =
+    feed
+      .map((i) => i.date)
+      .sort()
+      .at(-1) ?? "none";
   console.log(
-    `WHO feed: ${feed.length} items (newest ${newest}), ${fresh.length} new to check (limit ${limit}, since ${cutoff}). Model: ${model.label}`,
+    `${feedSource}: ${feed.length} items (newest ${newest}), ${fresh.length} new to check (limit ${limit}, since ${cutoff}). Model: ${model.label}`,
   );
 
   const outcomes: ItemOutcome[] = [];

@@ -5,7 +5,10 @@
 import { describe, expect, it } from "vitest";
 import {
   idFromUrl,
+  loadFeed,
+  NEWS_API_URL,
   parseJsonObject,
+  parseNewsApi,
   parseRss,
   processItem,
   type Deps,
@@ -96,6 +99,34 @@ describe("WHO feed and page parsing", () => {
       date: "2026-05-12",
       description: "Short",
     });
+  });
+  it("parses the WHO newsroom API and falls back to RSS", async () => {
+    const api = JSON.stringify({
+      value: [
+        {
+          Title: "Malaria gains under pressure",
+          ItemDefaultUrl: "/09-12-2026-malaria-gains",
+          PublicationDateAndTime: "2026-12-09T08:46:59Z",
+        },
+        { Title: "No date", ItemDefaultUrl: "/x" },
+      ],
+    });
+    expect(parseNewsApi(api)).toEqual([
+      {
+        title: "Malaria gains under pressure",
+        url: "https://www.who.int/news/item/09-12-2026-malaria-gains",
+        date: "2026-12-09",
+        description: "",
+      },
+    ]);
+    const viaApi = await loadFeed(async () => api);
+    expect(viaApi.source).toBe("WHO newsroom API");
+    const rss = `<rss><item><title>T</title><link>${URL}</link><pubDate>Tue, 12 May 2026 09:00:00 GMT</pubDate></item></rss>`;
+    const viaRss = await loadFeed(async (u) => {
+      if (u === NEWS_API_URL) throw new Error("HTTP 500");
+      return rss;
+    });
+    expect(viaRss).toMatchObject({ source: "WHO RSS", items: [{ title: "T" }] });
   });
   it("extracts article text and drops scripts and navigation", () => {
     expect(source).toContain("SHAKE the salt habit");
