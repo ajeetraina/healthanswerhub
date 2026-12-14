@@ -37,15 +37,23 @@ providers:
     max_tokens: 8000
 
 models:
-  # Single switch point for the whole team. Pick any tool-capable model from
-  # https://build.nvidia.com (verify the id — the catalog changes). Good options:
-  # nvidia/nemotron-3.5-lightning-30b-a3b (fast), meta/llama-3.3-70b-instruct,
-  # qwen/qwen2.5-72b-instruct, deepseek-ai/deepseek-v4.1-flash.
+  # Single switch point for the whole team. Primary is the OpenAI API
+  # (gpt-5.1-mini); needs the OPENAI_API_KEY secret. To run on the free NVIDIA
+  # cloud instead, point `primary` at provider `nvidia` with a build.nvidia.com
+  # model id (e.g. nvidia/nemotron-3.5-lightning-30b-a3b); for fully local, use
+  # the `local` dmr model below.
   primary:
-    provider: nvidia
-    model: nvidia/nemotron-3.5-lightning-30b-a3b
-    temperature: 0.4
-    max_tokens: 8000
+    provider: openai
+    model: gpt-5.1-mini
+    token_key: OPENAI_API_KEY
+    # Generous completion budget: gpt-5.1-mini is a reasoning model, so output
+    # tokens are shared between hidden reasoning and the ~1,500-word article +
+    # package JSON. No `temperature` — the gpt-5.1 family only accepts the default.
+    max_tokens: 16000
+    # Serialize tool calls and keep scope small (1 topic/run, 1 revision) so we
+    # stay well under OpenAI's per-minute rate limits; a 429 is NOT retryable in
+    # the fallback engine and would kill the run.
+    parallel_tool_calls: false
   # Optional fully-local fallback via Docker Model Runner (needs a self-hosted
   # runner + `docker model pull ai/qwen3`). To use it, point agents at `local`.
   local:
@@ -153,11 +161,12 @@ agents:
          cite real trend-evidence URLs. Never fabricate search volumes.
       2. Delegate to content_auditor to remove candidates that duplicate existing
          published articles (it reads automation/state/content-inventory.json).
-      3. Select UP TO 3 non-duplicate, LOW-risk topics covering, where possible,
-         one emerging/seasonal, one evergreen, and one long-tail question topic.
-      4. For each selected topic, in sequence: medical_research -> content_writer
+      3. Select EXACTLY 1 non-duplicate, LOW-risk topic (prefer an evergreen one).
+         Processing a single topic per run keeps model calls under the free-tier
+         rate limit; publishing one solid article a day is the goal, not volume.
+      4. For the selected topic, in sequence: medical_research -> content_writer
          -> seo_geo -> (independently) medical_validator, safety_validator,
-         quality_validator. Allow at most 2 revision cycles via content_writer.
+         quality_validator. Allow at most 1 revision cycle via content_writer.
       5. For every topic that passes ALL validators at LOW risk, ensure the
          finished package JSON is written to automation/state/packages/<slug>.json
          and the three validator verdicts to automation/state/verdicts/<slug>.json.
@@ -257,7 +266,7 @@ agents:
       diagnoses, medication doses or instructions to start/stop treatment. Map every
       substantive medical claim to a dossier source. Emit a package matching
       automation/schemas/article.schema.json to automation/state/packages/<slug>.json.
-      On a revision request, edit that same file; max 2 revisions.
+      On a revision request, edit that same file; max 1 revision.
     toolsets:
       - type: think
       - type: file
@@ -319,7 +328,7 @@ agents:
       Check grammar/readability, completeness, duplicate or over-similar content,
       unsupported claims, misleading headlines, broken references, invalid internal
       links, keyword stuffing, missing metadata and repetitive AI patterns. Return
-      specific revision instructions when it fails; allow at most 2 revisions before
+      specific revision instructions when it fails; allow at most 1 revision before
       recommending quarantine. Emit a verdict (validator: "originality-quality") to
       the verdicts array.
     toolsets:

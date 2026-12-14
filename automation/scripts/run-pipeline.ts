@@ -33,11 +33,14 @@ const AGENT_FILE = join(AUTOMATION_DIR, "agents", "editorial-team.yaml");
 const PACKAGES_DIR = join(PATHS.state, "packages");
 const VERDICTS_DIR = join(PATHS.state, "verdicts");
 const DOCKER_AGENT_VERSION = "v1.157.2";
-// Default provider is NVIDIA's free cloud API; falls back to local dmr only when
-// no NVIDIA_API_KEY is set. Label only — the real model id lives in editorial-team.yaml.
-const MODEL = process.env.NVIDIA_API_KEY
-  ? "nvidia (build.nvidia.com, free API)"
-  : "dmr/ai/qwen3:latest (local fallback)";
+// Primary provider is the OpenAI API (gpt-5.1-mini); the free NVIDIA cloud API
+// and a local dmr model remain as alternates. Label only — the real model id
+// lives in editorial-team.yaml.
+const MODEL = process.env.OPENAI_API_KEY
+  ? "openai/gpt-5.1-mini (OpenAI API)"
+  : process.env.NVIDIA_API_KEY
+    ? "nvidia (build.nvidia.com, free API)"
+    : "dmr/ai/qwen3:latest (local fallback)";
 
 function dockerAgentVersion(): string {
   const r = spawnSync("docker", ["agent", "version"], { encoding: "utf8" });
@@ -45,14 +48,17 @@ function dockerAgentVersion(): string {
 }
 
 /**
- * Fail-closed precondition. Default provider is NVIDIA's free cloud API: require
- * the `docker agent` CLI and a non-empty NVIDIA_API_KEY. Only when NVIDIA_API_KEY
- * is absent do we fall back to checking a local Docker Model Runner (dmr).
+ * Fail-closed precondition. Primary provider is the OpenAI API: require the
+ * `docker agent` CLI and a non-empty OPENAI_API_KEY. If that is absent we accept
+ * a NVIDIA cloud key, then finally a reachable local Docker Model Runner (dmr).
  */
 function preflight(): { ok: boolean; detail: string } {
   const cli = spawnSync("docker", ["agent", "version"], { encoding: "utf8" });
   if (cli.status !== 0) return { ok: false, detail: "`docker agent` CLI not available" };
 
+  if (process.env.OPENAI_API_KEY) {
+    return { ok: true, detail: "OpenAI API key present" };
+  }
   if (process.env.NVIDIA_API_KEY) {
     return { ok: true, detail: "NVIDIA cloud API key present" };
   }
@@ -64,8 +70,8 @@ function preflight(): { ok: boolean; detail: string } {
     return {
       ok: false,
       detail:
-        "No NVIDIA_API_KEY set and local Docker Model Runner not reachable. " +
-        "Set NVIDIA_API_KEY (free key from https://build.nvidia.com) or start Model Runner.",
+        "No OPENAI_API_KEY or NVIDIA_API_KEY set and local Docker Model Runner not " +
+        "reachable. Set OPENAI_API_KEY, or a free NVIDIA_API_KEY, or start Model Runner.",
     };
   return { ok: true, detail: out.split("\n").find((l) => /reachable/i.test(l)) ?? "ok" };
 }

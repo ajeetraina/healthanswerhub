@@ -67,6 +67,8 @@ jobs:
       contents: write
       pull-requests: write
     env:
+      # Primary provider. NVIDIA_API_KEY is kept as an optional free alternate.
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
     steps:
       - uses: actions/checkout@v4 # pin to SHA
@@ -75,10 +77,10 @@ jobs:
           bun-version: "1.4.3" # must read the repo's bun.lock (lockfileVersion 1 / configVersion 1)
       - run: bun install --frozen-lockfile
 
-      - name: Require NVIDIA_API_KEY (fail-closed)
+      - name: Require a model API key (fail-closed)
         run: |
-          if [ -z "${NVIDIA_API_KEY}" ]; then
-            echo "::error::NVIDIA_API_KEY secret is not set. Add a free key from https://build.nvidia.com."
+          if [ -z "${OPENAI_API_KEY}" ] && [ -z "${NVIDIA_API_KEY}" ]; then
+            echo "::error::No model key set. Add the OPENAI_API_KEY secret (primary) or a free NVIDIA_API_KEY from https://build.nvidia.com."
             exit 1
           fi
 
