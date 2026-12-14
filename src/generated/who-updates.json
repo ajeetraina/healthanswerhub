@@ -7,10 +7,10 @@
     "checkedDate": "2026-12-14",
     "type": "news",
     "topic": "Health financing",
-    "summary": "A new WHO report shows a large gap in health spending between high-income and low-income countries. In 2024, high-income countries spent an average of US$ 2814 per person on health, while low-income countries spent only US$ 9. This disparity threatens progress towards universal health coverage. Many families in low-income countries face financial hardship, paying nearly half of their health costs out of pocket. WHO urges governments to prioritize health in budgets and increase public investment to close these gaps.",
+    "summary": "A new WHO report shows a large gap in health spending between high-income and low-income countries. In 2024, governments in high-income countries spent an average of US$ 2814 per person on health, compared with just US$ 9 in low-income countries. This disparity threatens progress towards universal health coverage. Many families in low-income countries face financial hardship, paying nearly half of their health costs out of pocket. WHO urges governments to prioritize health in budgets and increase public investment to close these gaps.",
     "keyPoints": [
       {
-        "text": "High-income countries spend much more on health.",
+        "text": "Governments in high-income countries spend far more on health per person than those in low-income countries.",
         "evidence": "Governments in high-income countries spent an average of US$ 2814 per person on health in 2024, compared with just US$ 9 in low-income countries."
       },
       {
@@ -18,7 +18,7 @@
         "evidence": "In low-income countries, families pay nearly half of all health-care costs out of their own pockets, compared with about one-fifth in wealthier countries."
       },
       {
-        "text": "Public health spending is stagnating in low-income countries.",
+        "text": "Between 2010 and 2024, government revenues did not keep pace with economic growth, while debt payments rose.",
         "evidence": "Despite substantial economic growth between 2010 and 2024, government revenues did not keep pace, while debt payments increased."
       },
       {

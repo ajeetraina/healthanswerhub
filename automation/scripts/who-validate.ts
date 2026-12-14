@@ -41,7 +41,11 @@ export function htmlToText(html: string) {
     h.match(/<article\b[\s\S]*<\/article>/i)?.[0] ?? h.match(/<main\b[\s\S]*<\/main>/i)?.[0];
   if (region && region.length > 500) h = region;
   return decodeEntities(
-    h.replace(/<(br|\/p|\/li|\/h\d|\/div|\/tr)\b[^>]*>/gi, "\n").replace(/<[^>]+>/g, " "),
+    h
+      .replace(/<(br|\/p|\/li|\/h\d|\/div|\/tr)\b[^>]*>/gi, "\n")
+      // Inline tags (links, emphasis) sit inside sentences: drop them without adding spaces.
+      .replace(/<\/?(a|span|strong|em|b|i|u|sup|sub|abbr|small|mark|time)\b[^>]*>/gi, "")
+      .replace(/<[^>]+>/g, " "),
   )
     .replace(/[ \t\u00a0]+/g, " ")
     .replace(/\s*\n\s*/g, "\n")
@@ -58,12 +62,20 @@ export function normalize(s: string) {
     .replace(/[‐-―−]/g, "-")
     .replace(/\u00a0/g, " ")
     .replace(/\s+/g, " ")
+    .replace(/\s+([,.;:!?)\]%])/g, "$1")
+    .replace(/([([])\s+/g, "$1")
     .trim();
 }
 
-/** Numbers as written (commas removed), e.g. "1,700" -> "1700", "5%" -> "5". */
+/**
+ * Numbers as written, e.g. "1,700" -> "1700", "5%" -> "5". WHO often writes
+ * thousands with spaces ("634 000"), so those groups are joined first.
+ */
 export function numbersIn(s: string) {
-  return (s.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) => n.replace(/,/g, "").replace(/\.$/, ""));
+  const joined = s.normalize("NFKC").replace(/(\d)[ \u00a0\u2009\u202f](?=\d{3}\b)/g, "$1");
+  return (joined.match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map((n) =>
+    n.replace(/,/g, "").replace(/\.$/, ""),
+  );
 }
 
 /** House style: no em or en dashes in prose. */

@@ -169,6 +169,9 @@ Rules:
 - Do not give personal medical advice, diagnoses, medicine names with doses, or treatment instructions.
 - Do not mention HealthAnswerHub and do not suggest WHO endorses anyone.
 - Keep any numbers exactly as written in the SOURCE.
+- Keep who did what exactly as the SOURCE says (for example "governments in high-income countries spent", not "high-income countries spent").
+- Each key point must say only what its own evidence sentence says.
+- Evidence must be ONE complete sentence copied character for character from the SOURCE. Do not shorten, merge or fix it.
 - Mark relevant=false if the item is mainly internal WHO business (staff appointments, procurement, meeting logistics, vacancies) or has no health information useful to the public.
 Return ONLY a JSON object:
 {"relevant": boolean,
@@ -177,7 +180,7 @@ Return ONLY a JSON object:
  "keyPoints": [{"text": "one plain-English point, max 30 words", "evidence": "one full sentence copied EXACTLY, word for word, from the SOURCE that supports this point"}]}
 Give 3 or 4 key points.`;
 
-const VERIFY_SYSTEM = `You are a strict fact checker. For each numbered STATEMENT, decide if the SOURCE text directly states it. Use no outside knowledge. A statement is supported only if every fact, number, name and claim in it is stated in the SOURCE. Paraphrase is fine; added detail, stronger wording or a changed meaning is NOT supported.
+const VERIFY_SYSTEM = `You are a strict fact checker. For each numbered STATEMENT, decide if the SOURCE text directly states it. Use no outside knowledge. A statement is supported only if every fact, number, name and claim in it is stated in the SOURCE. Paraphrase is fine; added detail, stronger wording, a changed meaning, or a changed subject (who did, said or spent something) is NOT supported.
 Return ONLY a JSON object: {"results": [{"index": 0, "supported": true, "reason": "short reason"}]} with one entry per statement.`;
 
 export type ItemOutcome = {

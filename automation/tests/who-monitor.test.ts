@@ -186,6 +186,27 @@ describe("deterministic WHO summary gates", () => {
       false,
     );
   });
+  it("matches WHO pages with inline links and space-separated thousands", () => {
+    const html = `<main><article><p>${"Context sentence for length. ".repeat(40)}</p><p>In 2025, an estimated 287 million malaria cases and 634\u00a0000 deaths occurred globally.</p><p>Improvements in water, sanitation and hygiene (<a href="/wash">WASH</a>) are estimated to have saved 3.8 million lives globally since 2000.</p></article></main>`;
+    const text = htmlToText(html);
+    const d = clone(GOOD);
+    d.summary =
+      "WHO reports that malaria remains a major global problem. In 2025 there were an estimated 287 million malaria cases and 634,000 deaths worldwide. Better water, sanitation and hygiene have saved an estimated 3.8 million lives since 2000, but progress is uneven and the most vulnerable people still carry the greatest burden.";
+    d.keyPoints = [
+      {
+        text: "There were 634,000 malaria deaths in 2025.",
+        evidence:
+          "In 2025, an estimated 287 million malaria cases and 634 000 deaths occurred globally.",
+      },
+      {
+        text: "Better water, sanitation and hygiene saved 3.8 million lives since 2000.",
+        evidence:
+          "Improvements in water, sanitation and hygiene (WASH) are estimated to have saved 3.8 million lives globally since 2000.",
+      },
+    ];
+    const failed = checkSummary(d, text, URL).filter((g) => !g.passed);
+    expect(failed, JSON.stringify(failed)).toHaveLength(0);
+  });
   it("normalises quotes and dashes, and removes em dashes from prose", () => {
     expect(normalize("WHO’s  limit – 5")).toBe("who's limit - 5");
     expect(sanitizeProse("Salt — too much")).toBe("Salt, too much");
