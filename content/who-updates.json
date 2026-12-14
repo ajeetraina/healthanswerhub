@@ -1,1 +1,31 @@
-[]
+[
+  {
+    "id": "11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-i",
+    "title": "High-income countries spend over 300 times more on health per person than low-income countries – new WHO report",
+    "url": "https://www.who.int/news/item/11-12-2026-high-income-countries-spend-over-300-times-more-on-health-per-person-than-low-income-countries-new-who-report",
+    "sourcePublishedDate": "2026-12-11",
+    "checkedDate": "2026-12-14",
+    "type": "news",
+    "topic": "Health financing",
+    "summary": "A new WHO report shows a large gap in health spending between high-income and low-income countries. In 2024, high-income countries spent an average of US$ 2814 per person on health, while low-income countries spent only US$ 9. This disparity threatens progress towards universal health coverage. Many families in low-income countries face financial hardship, paying nearly half of their health costs out of pocket. WHO urges governments to prioritize health in budgets and increase public investment to close these gaps.",
+    "keyPoints": [
+      {
+        "text": "High-income countries spend much more on health.",
+        "evidence": "Governments in high-income countries spent an average of US$ 2814 per person on health in 2024, compared with just US$ 9 in low-income countries."
+      },
+      {
+        "text": "Families in low-income countries face high out-of-pocket costs.",
+        "evidence": "In low-income countries, families pay nearly half of all health-care costs out of their own pockets, compared with about one-fifth in wealthier countries."
+      },
+      {
+        "text": "Public health spending is stagnating in low-income countries.",
+        "evidence": "Despite substantial economic growth between 2010 and 2024, government revenues did not keep pace, while debt payments increased."
+      },
+      {
+        "text": "WHO calls for stronger health financing commitments.",
+        "evidence": "WHO urges governments and international partners to close widening health financing gaps."
+      }
+    ],
+    "status": "published"
+  }
+]
