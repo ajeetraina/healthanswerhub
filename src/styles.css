@@ -3838,6 +3838,21 @@ html {
   color: var(--primary-foreground);
   cursor: pointer;
 }
+@media (max-width: 480px) {
+  /* On phones, keep the panel a bounded floating card, not a full-screen takeover.
+     `dvh` tracks the *visible* viewport, so mobile browser toolbars can't make it
+     overflow the screen the way `vh` does. */
+  .chatbot-panel {
+    right: 12px;
+    left: auto;
+    bottom: 80px;
+    width: min(320px, calc(100vw - 24px));
+    height: min(420px, calc(100dvh - 120px));
+  }
+  .chatbot-input input {
+    font-size: 16px; /* stops iOS from auto-zooming the page on focus */
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .chatbot-launcher {
     transition: none;
