@@ -36,7 +36,14 @@ export type SourcePost = {
   url: string;
   /** LinkedIn share id, e.g. "7538274185148731393" (from urn:li:share:<id>). */
   shareId: string;
+  /** Embed height in px so the whole post, including its image, shows without inner scrolling. */
+  height?: number;
 };
+
+export function sourcePostHeight(post: SourcePost): number {
+  const h = post.height ?? 640;
+  return Math.min(2400, Math.max(300, Math.round(h)));
+}
 
 /** Only numeric LinkedIn share ids are embedded, so the iframe src can't be pointed elsewhere. */
 export function linkedinEmbedUrl(post: SourcePost): string | null {

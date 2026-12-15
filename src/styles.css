@@ -3112,7 +3112,6 @@ html {
   display: block;
   width: 100%;
   max-width: 560px;
-  height: 640px;
   margin-inline: auto;
   border: 1px solid var(--border);
   border-radius: 10px;

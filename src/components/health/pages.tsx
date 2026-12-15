@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { TopicGrid, SearchBox, ConditionDirectory } from "./discovery";
 import { countries, pageTitles, policies, site, slugify } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
-import { linkedinEmbedUrl } from "@/lib/publication";
+import { linkedinEmbedUrl, sourcePostHeight } from "@/lib/publication";
 import {
   collectionArticles,
   collectionAvailable,
@@ -1303,7 +1303,8 @@ export function ArticlePage({ slug }: { slug: string }) {
                         src={src}
                         title={`LinkedIn post by ${post.author}`}
                         loading="lazy"
-                        height={640}
+                        height={sourcePostHeight(post)}
+                        style={{ height: sourcePostHeight(post) }}
                         allowFullScreen
                       />
                     )}
