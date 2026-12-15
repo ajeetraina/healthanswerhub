@@ -2200,5 +2200,159 @@
     "canonicalUrl": "https://healthanswerhub.com/blog/who-physical-activity-guidelines-by-age/",
     "subcategory": "",
     "body": ""
+  },
+  {
+    "title": "Hidden Sugar: How to Count Teaspoons on Food Labels",
+    "slug": "hidden-sugar-how-to-count-teaspoons-on-food-labels",
+    "description": "WHO suggests about 6 teaspoons (25 g) of free sugars a day, but one can of soda can hold 10. Learn where sugar hides and how to turn label grams into teaspoons by dividing by 4.",
+    "category": "nutrition",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
+    "featuredImage": "/images/hidden-sugar-how-to-count-teaspoons-on-food-labels.webp",
+    "featuredImageAlt": "Illustration of a soda can and teaspoons of sugar, showing hidden sugar in drinks",
+    "references": [
+      {
+        "title": "WHO Guideline: Sugars intake for adults and children",
+        "url": "https://www.who.int/publications/i/item/9789241549028",
+        "date": "2015-03-04"
+      },
+      {
+        "title": "WHO calls on countries to reduce sugars intake among adults and children (WHO news release)",
+        "url": "https://www.who.int/news/item/04-03-2015-who-calls-on-countries-to-reduce-sugars-intake-among-adults-and-children",
+        "date": "2015-03-04"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 5,
+    "tags": [
+      "hidden sugar",
+      "free sugars",
+      "food labels",
+      "who guidelines",
+      "nutrition",
+      "sugary drinks"
+    ],
+    "relatedArticles": [
+      "who-recommended-daily-sugar-intake-guidelines",
+      "diabetes-and-carbohydrates-understanding-food-choices"
+    ],
+    "seoTitle": "Hidden Sugar: Turn Label Grams into Teaspoons (Divide by 4)",
+    "seoDescription": "Where sugar hides in drinks, sauces and snacks, the WHO 6-teaspoon target, and a simple divide-by-4 trick to read sugar on food labels.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/hidden-sugar-how-to-count-teaspoons-on-food-labels/",
+    "subcategory": "",
+    "body": ""
+  },
+  {
+    "title": "ADA 2027 Standards of Care: What's New in Diabetes Care",
+    "slug": "ada-2027-standards-of-care-whats-new-in-diabetes-care",
+    "description": "The ADA Standards of Care in Diabetes 2027 widen CGM and automated insulin delivery use, recognise malnutrition-related diabetes, and update heart, kidney, liver and weight guidance. A plain-language summary.",
+    "category": "diabetes",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
+    "featuredImage": "/images/ada-2027-standards-of-care-whats-new-in-diabetes-care.webp",
+    "featuredImageAlt": "Illustration of a continuous glucose monitor reader representing the ADA 2027 Standards of Care",
+    "references": [
+      {
+        "title": "The American Diabetes Association Releases the Standards of Care in Diabetes—2027 (ADA press release)",
+        "url": "https://diabetes.org/newsroom/press-releases/american-diabetes-association-releases-standards-care-diabetes-2027",
+        "date": "2026-12-14"
+      },
+      {
+        "title": "Diagnosis and Classification of Diabetes: Standards of Care in Diabetes—2027 (Diabetes Care)",
+        "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S27/173031/2-Diagnosis-and-Classification-of-Diabetes",
+        "date": "2026-12-14"
+      },
+      {
+        "title": "Diabetes Technology: Standards of Care in Diabetes—2027 (Diabetes Care)",
+        "url": "https://diabetesjournals.org/care/article/50/Supplement_1/S172/173027/7-Diabetes-Technology-Standards-of-Care-in",
+        "date": "2026-12-14"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 5,
+    "tags": [
+      "ada standards of care",
+      "diabetes guidelines",
+      "cgm",
+      "automated insulin delivery",
+      "type 2 diabetes",
+      "type 1 diabetes"
+    ],
+    "relatedArticles": [
+      "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
+      "fatty-liver-and-diabetes-understanding-the-connection"
+    ],
+    "seoTitle": "ADA Standards of Care 2027: Key Diabetes Changes Explained",
+    "seoDescription": "What changed in the ADA 2027 diabetes guidelines: CGM from diagnosis, GMI, AID, malnutrition-related diabetes, weight goals, once-weekly insulin.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/ada-2027-standards-of-care-whats-new-in-diabetes-care/",
+    "subcategory": "",
+    "body": ""
+  },
+  {
+    "title": "Night Shift Work and Cancer Risk: What the Latest Research Says",
+    "slug": "night-shift-work-and-cancer-risk-what-the-latest-research-says",
+    "description": "IARC classes night shift work as probably carcinogenic, yet a 2026 Dutch study of 55,250 nurses found no link with breast cancer. What the evidence means and how to protect your body clock.",
+    "category": "womens-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
+    "featuredImage": "/images/night-shift-work-and-cancer-risk-what-the-latest-research-says.webp",
+    "featuredImageAlt": "Illustration of a crescent moon representing night shift work and the body clock",
+    "references": [
+      {
+        "title": "IARC Monographs Volume 124: Night Shift Work",
+        "url": "https://www.iarc.who.int/news-events/iarc-monographs-volume-124-night-shift-work/",
+        "date": "2020-06-02"
+      },
+      {
+        "title": "Night shifts not associated with breast cancer risk in Dutch nurses (Netherlands Cancer Institute, EurekAlert!)",
+        "url": "https://www.eurekalert.org/news-releases/1153532",
+        "date": "2026-11-27"
+      },
+      {
+        "title": "No Link Found Between Night-Shift Work and Breast Cancer Risk (The ASCO Post)",
+        "url": "https://ascopost.com/articles/2026/12-december/no-link-found-between-night-shift-work-and-breast-cancer-risk/",
+        "date": "2026-12-03"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 5,
+    "tags": [
+      "night shift work",
+      "shift work",
+      "breast cancer",
+      "circadian rhythm",
+      "sleep",
+      "nurses"
+    ],
+    "relatedArticles": [],
+    "seoTitle": "Night Shift Work and Cancer Risk: Latest Evidence Explained",
+    "seoDescription": "Is night shift work linked to cancer? IARC's Group 2A rating, the 2026 Nightingale study of 55,250 nurses, and tips to protect your body clock.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/night-shift-work-and-cancer-risk-what-the-latest-research-says/",
+    "subcategory": "",
+    "body": ""
   }
 ]
