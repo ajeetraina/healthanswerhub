@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 import drafts from "../../content/editorial-drafts.json";
-import { isPublishable, searchPublished, type Article } from "@/lib/publication";
+import { isPublishable, linkedinEmbedUrl, searchPublished, type Article } from "@/lib/publication";
 const sample: Article = {
   title: "High blood pressure",
   slug: "high-blood-pressure",
@@ -79,5 +79,28 @@ describe("Editorial publication safeguards", () => {
   it("requires an image and alt text", () => {
     expect(isPublishable({ ...sample, featuredImage: "" })).toBe(false);
     expect(isPublishable({ ...sample, featuredImageAlt: "" })).toBe(false);
+  });
+});
+
+describe("linkedinEmbedUrl", () => {
+  it("builds the official embed URL from a numeric share id", () => {
+    expect(
+      linkedinEmbedUrl({
+        platform: "linkedin",
+        author: "A",
+        url: "https://www.linkedin.com/posts/x",
+        shareId: "7538274185148731393",
+      }),
+    ).toBe("https://www.linkedin.com/embed/feed/update/urn:li:share:7538274185148731393");
+  });
+  it("refuses anything that is not a numeric share id", () => {
+    expect(
+      linkedinEmbedUrl({
+        platform: "linkedin",
+        author: "A",
+        url: "https://www.linkedin.com/posts/x",
+        shareId: "123/../../evil",
+      }),
+    ).toBeNull();
   });
 });

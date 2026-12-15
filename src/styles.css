@@ -3105,6 +3105,25 @@ html {
 .article-figure {
   margin: 28px 0;
 }
+.article-source-posts .source-post {
+  margin: 20px 0 28px;
+}
+.article-source-posts iframe {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: 640px;
+  margin-inline: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+}
+.article-source-posts figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--muted-foreground);
+  text-align: center;
+}
 .article-figure img {
   width: 100%;
   height: auto;
@@ -3634,7 +3653,9 @@ html {
   justify-content: center;
   cursor: pointer;
   box-shadow: 0 6px 20px oklch(0 0 0 / 0.18);
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
 }
 .chatbot-launcher:hover {
   transform: translateY(-2px);

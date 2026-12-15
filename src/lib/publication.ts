@@ -25,7 +25,24 @@ export type Article = {
   canonicalUrl: string;
   subcategory: string;
   body: string;
+  /** Social posts that inspired the article, shown with the platform's official embed. */
+  sourcePosts?: SourcePost[];
 };
+
+export type SourcePost = {
+  platform: "linkedin";
+  author: string;
+  /** Public post URL with tracking parameters removed. */
+  url: string;
+  /** LinkedIn share id, e.g. "7538274185148731393" (from urn:li:share:<id>). */
+  shareId: string;
+};
+
+/** Only numeric LinkedIn share ids are embedded, so the iframe src can't be pointed elsewhere. */
+export function linkedinEmbedUrl(post: SourcePost): string | null {
+  if (post.platform !== "linkedin" || !/^\d{10,25}$/.test(post.shareId)) return null;
+  return `https://www.linkedin.com/embed/feed/update/urn:li:share:${post.shareId}`;
+}
 export function isPublishable(article: Article) {
   return (
     article.status === "published" &&

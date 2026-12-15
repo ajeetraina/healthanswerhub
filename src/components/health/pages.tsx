@@ -25,6 +25,7 @@ import { Button } from "@/components/ui/button";
 import { TopicGrid, SearchBox, ConditionDirectory } from "./discovery";
 import { countries, pageTitles, policies, site, slugify } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
+import { linkedinEmbedUrl } from "@/lib/publication";
 import {
   collectionArticles,
   collectionAvailable,
@@ -723,8 +724,8 @@ export function WriteForUsPage() {
             </div>
           </div>
           <p className="page-lead">
-            Build your pitch in three quick steps. We put it together as an email and open it in your
-            own email app — nothing is sent or stored by this website.
+            Build your pitch in three quick steps. We put it together as an email and open it in
+            your own email app — nothing is sent or stored by this website.
           </p>
           <PitchBuilder />
         </section>
@@ -1177,7 +1178,11 @@ export function ArticlePage({ slug }: { slug: string }) {
       </nav>
       <div className="article-layout">
         <aside className="article-toc">
-          <ArticleNavigation outline={outline} related={related.length > 0} />
+          <ArticleNavigation
+            outline={outline}
+            related={related.length > 0}
+            originalPost={Boolean(article.sourcePosts?.length)}
+          />
         </aside>
         <article className="article-main">
           {article.sponsored && (
@@ -1221,7 +1226,11 @@ export function ArticlePage({ slug }: { slug: string }) {
           </div>
           <details className="mobile-article-toc">
             <summary>In this article</summary>
-            <ArticleNavigation outline={outline} related={related.length > 0} />
+            <ArticleNavigation
+              outline={outline}
+              related={related.length > 0}
+              originalPost={Boolean(article.sourcePosts?.length)}
+            />
           </details>
           <img
             className="article-cover"
@@ -1278,6 +1287,37 @@ export function ArticlePage({ slug }: { slug: string }) {
               {article.body}
             </ReactMarkdown>
           </div>
+          {article.sourcePosts && article.sourcePosts.length > 0 && (
+            <section id="original-post" className="article-source-posts">
+              <h2>{article.sourcePosts.length > 1 ? "Original posts" : "Original post"}</h2>
+              <p>
+                This article was inspired by the post below. It is embedded from LinkedIn and
+                reflects the author’s own views.
+              </p>
+              {article.sourcePosts.map((post) => {
+                const src = linkedinEmbedUrl(post);
+                return (
+                  <figure key={post.url} className="source-post">
+                    {src && (
+                      <iframe
+                        src={src}
+                        title={`LinkedIn post by ${post.author}`}
+                        loading="lazy"
+                        height={640}
+                        allowFullScreen
+                      />
+                    )}
+                    <figcaption>
+                      Source: post by {post.author} on{" "}
+                      <a href={post.url} rel="noopener noreferrer" target="_blank">
+                        LinkedIn
+                      </a>
+                    </figcaption>
+                  </figure>
+                );
+              })}
+            </section>
+          )}
           {related.length > 0 && (
             <section id="related">
               <h2>Continue reading</h2>

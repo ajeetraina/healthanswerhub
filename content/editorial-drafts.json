@@ -2346,7 +2346,15 @@
     "seoDescription": "Where sugar hides in drinks, sauces and snacks, the WHO 6-teaspoon target, and a simple divide-by-4 trick to read sugar on food labels.",
     "canonicalUrl": "https://healthanswerhub.com/blog/hidden-sugar-how-to-count-teaspoons-on-food-labels/",
     "subcategory": "",
-    "body": ""
+    "body": "",
+    "sourcePosts": [
+      {
+        "platform": "linkedin",
+        "author": "Nutrizo Advancis Healthcare (Sugar Fighter)",
+        "url": "https://www.linkedin.com/posts/sugarfighter-hiddensugar-healthyliving-share-7537395425474052096-UjCR",
+        "shareId": "7537395425474052096"
+      }
+    ]
   },
   {
     "title": "ADA 2027 Standards of Care: What's New in Diabetes Care",
@@ -2400,7 +2408,15 @@
     "seoDescription": "What changed in the ADA 2027 diabetes guidelines: CGM from diagnosis, GMI, AID, malnutrition-related diabetes, weight goals, once-weekly insulin.",
     "canonicalUrl": "https://healthanswerhub.com/blog/ada-2027-standards-of-care-whats-new-in-diabetes-care/",
     "subcategory": "",
-    "body": ""
+    "body": "",
+    "sourcePosts": [
+      {
+        "platform": "linkedin",
+        "author": "Dr Rayan Saad Aldeen",
+        "url": "https://www.linkedin.com/posts/rayan-saad-aldeen-b720782b2_ada2027-endocrinology-diabetes-share-7538288373061349377-k6X2",
+        "shareId": "7538288373061349377"
+      }
+    ]
   },
   {
     "title": "Night Shift Work and Cancer Risk: What the Latest Research Says",
@@ -2451,6 +2467,14 @@
     "seoDescription": "Is night shift work linked to cancer? IARC's Group 2A rating, the 2026 Nightingale study of 55,250 nurses, and tips to protect your body clock.",
     "canonicalUrl": "https://healthanswerhub.com/blog/night-shift-work-and-cancer-risk-what-the-latest-research-says/",
     "subcategory": "",
-    "body": ""
+    "body": "",
+    "sourcePosts": [
+      {
+        "platform": "linkedin",
+        "author": "Col (Dr) Surendra Ramamurthy",
+        "url": "https://www.linkedin.com/posts/col-dr-surendra-ramamurthy-45bb3517_night-shifts-are-often-considered-an-unavoidable-share-7538274185148731393-D0wM",
+        "shareId": "7538274185148731393"
+      }
+    ]
   }
 ]
