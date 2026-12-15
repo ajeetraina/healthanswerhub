@@ -1642,85 +1642,183 @@
   {
     "title": "High Cholesterol: Understanding LDL, HDL and Triglycerides",
     "slug": "high-cholesterol-understanding-ldl-hdl-and-triglycerides",
-    "description": "",
+    "description": "What high cholesterol means, the difference between LDL, HDL and triglycerides, what the numbers show, why it raises heart risk, and how it is diagnosed and managed.",
     "category": "heart-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "high cholesterol",
+      "ldl cholesterol",
+      "hdl cholesterol",
+      "triglycerides",
+      "lipid profile",
+      "heart health",
+      "cardiovascular risk"
+    ],
+    "featuredImage": "/images/blood-pressure-editorial.webp",
+    "featuredImageAlt": "A lipid profile blood test report with a stethoscope and an anatomical heart model",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 6,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "High cholesterol — NHS",
+        "url": "https://www.nhs.uk/conditions/high-cholesterol/",
+        "date": "2025"
+      },
+      {
+        "title": "About Cholesterol — Centers for Disease Control and Prevention",
+        "url": "https://www.cdc.gov/cholesterol/about/index.html",
+        "date": "2025"
+      },
+      {
+        "title": "LDL and HDL Cholesterol and Triglycerides — American Heart Association",
+        "url": "https://www.heart.org/en/health-topics/cholesterol/hdl-good-ldl-bad-cholesterol-and-triglycerides",
+        "date": "2024"
+      },
+      {
+        "title": "Cholesterol levels: what you need to know — MedlinePlus",
+        "url": "https://medlineplus.gov/cholesterollevelswhatyouneedtoknow.html",
+        "date": "2024"
+      }
+    ],
+    "relatedArticles": [
+      "statins-benefits-risks-and-common-questions",
+      "heart-healthy-diet-foods-and-eating-patterns",
+      "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment"
+    ],
     "seoTitle": "High Cholesterol: Understanding LDL, HDL and Triglycerides",
-    "seoDescription": "",
+    "seoDescription": "Understand high cholesterol: LDL vs HDL vs triglycerides, what the numbers mean, why it raises heart and stroke risk, and how it is diagnosed and managed.",
     "canonicalUrl": "https://healthanswerhub.com/blog/high-cholesterol-understanding-ldl-hdl-and-triglycerides/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
     "title": "Statins: Benefits, Risks and Common Questions",
     "slug": "statins-benefits-risks-and-common-questions",
-    "description": "",
+    "description": "What statins do, who tends to benefit, the benefits and side effects people ask about most, and answers to common questions about taking them long term.",
     "category": "heart-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "statins",
+      "cholesterol medication",
+      "ldl cholesterol",
+      "heart health",
+      "cardiovascular risk",
+      "side effects"
+    ],
+    "featuredImage": "/images/blood-pressure-editorial.webp",
+    "featuredImageAlt": "Prescription statin tablets beside a blood pressure monitor and an anatomical heart model",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 6,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "Statins — NHS",
+        "url": "https://www.nhs.uk/conditions/statins/",
+        "date": "2025"
+      },
+      {
+        "title": "Statins: Are these cholesterol-lowering drugs right for you? — Mayo Clinic",
+        "url": "https://www.mayoclinic.org/diseases-conditions/high-blood-cholesterol/in-depth/statins/art-20045772",
+        "date": "2024"
+      },
+      {
+        "title": "Cholesterol Medications — American Heart Association",
+        "url": "https://www.heart.org/en/health-topics/cholesterol/prevention-and-treatment-of-high-cholesterol-hyperlipidemia/cholesterol-medications",
+        "date": "2024"
+      },
+      {
+        "title": "Statins — MedlinePlus",
+        "url": "https://medlineplus.gov/statins.html",
+        "date": "2024"
+      }
+    ],
+    "relatedArticles": [
+      "high-cholesterol-understanding-ldl-hdl-and-triglycerides",
+      "heart-healthy-diet-foods-and-eating-patterns",
+      "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment"
+    ],
     "seoTitle": "Statins: Benefits, Risks and Common Questions",
-    "seoDescription": "",
+    "seoDescription": "How statins lower cholesterol, who benefits, the side effects people ask about most, and answers to common questions about taking statins long term.",
     "canonicalUrl": "https://healthanswerhub.com/blog/statins-benefits-risks-and-common-questions/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
     "title": "A Heart-Healthy Diet: Foods and Eating Patterns",
     "slug": "heart-healthy-diet-foods-and-eating-patterns",
-    "description": "",
+    "description": "A practical guide to heart-healthy eating: the Mediterranean and DASH patterns, foods to eat more of, foods to limit, and simple swaps to help lower cholesterol.",
     "category": "heart-health",
     "subcategory": "",
-    "tags": [],
-    "featuredImage": "",
-    "featuredImageAlt": "",
-    "author": "",
+    "tags": [
+      "heart healthy diet",
+      "cholesterol diet",
+      "mediterranean diet",
+      "dash diet",
+      "nutrition",
+      "saturated fat",
+      "heart health"
+    ],
+    "featuredImage": "/images/nutrition-editorial.webp",
+    "featuredImageAlt": "A heart-healthy spread of vegetables, oily fish, nuts, wholegrains and olive oil",
+    "author": "HealthAnswerHub Editorial Team",
     "medicalReviewer": "",
-    "publishedDate": "",
-    "updatedDate": "",
+    "publishedDate": "2026-12-15",
+    "updatedDate": "2026-12-15",
     "reviewedDate": "",
-    "readingTime": 0,
+    "readingTime": 6,
     "language": "en",
     "country": "global",
-    "references": [],
-    "relatedArticles": [],
+    "references": [
+      {
+        "title": "The Eatwell Guide — NHS",
+        "url": "https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/the-eatwell-guide/",
+        "date": "2025"
+      },
+      {
+        "title": "The American Heart Association Diet and Lifestyle Recommendations",
+        "url": "https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/nutrition-basics/aha-diet-and-lifestyle-recommendations",
+        "date": "2024"
+      },
+      {
+        "title": "Healthy diet — World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "date": "2020"
+      },
+      {
+        "title": "DASH Eating Plan — National Heart, Lung, and Blood Institute",
+        "url": "https://www.nhlbi.nih.gov/education/dash-eating-plan",
+        "date": "2024"
+      }
+    ],
+    "relatedArticles": [
+      "high-cholesterol-understanding-ldl-hdl-and-triglycerides",
+      "statins-benefits-risks-and-common-questions",
+      "who-salt-intake-guidelines-and-blood-pressure"
+    ],
     "seoTitle": "A Heart-Healthy Diet: Foods and Eating Patterns",
-    "seoDescription": "",
+    "seoDescription": "A practical heart-healthy diet guide: Mediterranean and DASH eating patterns, foods to eat and limit, and simple swaps to help lower cholesterol.",
     "canonicalUrl": "https://healthanswerhub.com/blog/heart-healthy-diet-foods-and-eating-patterns/",
     "sponsored": false,
     "sponsorName": "",
     "disclosure": "",
-    "status": "draft",
+    "status": "published",
     "body": ""
   },
   {
