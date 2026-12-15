@@ -8,6 +8,8 @@ import { normalizeSearch, type Article } from "./publication";
 
 const STOPWORDS = new Set([
   "a",
+  "about",
+  "am",
   "an",
   "and",
   "are",
@@ -17,10 +19,13 @@ const STOPWORDS = new Set([
   "but",
   "by",
   "can",
+  "could",
   "do",
   "does",
   "for",
   "from",
+  "get",
+  "got",
   "had",
   "has",
   "have",
@@ -30,12 +35,20 @@ const STOPWORDS = new Set([
   "is",
   "it",
   "its",
+  "like",
+  "me",
   "my",
+  "need",
   "of",
   "on",
   "or",
+  "per",
+  "please",
   "s",
+  "shall",
+  "should",
   "so",
+  "tell",
   "that",
   "the",
   "their",
@@ -46,7 +59,10 @@ const STOPWORDS = new Set([
   "they",
   "this",
   "to",
+  "us",
+  "want",
   "was",
+  "we",
   "were",
   "what",
   "when",
@@ -56,6 +72,7 @@ const STOPWORDS = new Set([
   "why",
   "will",
   "with",
+  "would",
   "you",
   "your",
 ]);
@@ -110,6 +127,9 @@ function extractPassages(body: string): Passage[] {
 type IndexedArticle = {
   article: Article;
   titleTokens: Set<string>;
+  // Title + every section-heading token: the words the article is structurally
+  // *about*, used to tell a genuine topic match from an incidental mention.
+  topicTokens: Set<string>;
   docTokens: string[];
   tf: Map<string, number>;
   length: number;
@@ -125,13 +145,18 @@ const index: IndexedArticle[] = publishedArticles.map((article) => {
   const docTokens = tokenize(`${article.description} ${article.tags.join(" ")} ${article.body}`);
   const tf = new Map<string, number>();
   for (const t of docTokens) tf.set(t, (tf.get(t) ?? 0) + 1);
+  const titleTokens = new Set(tokenize(article.title));
+  const passages = extractPassages(article.body);
+  const topicTokens = new Set(titleTokens);
+  for (const p of passages) for (const t of tokenize(p.heading)) topicTokens.add(t);
   return {
     article,
-    titleTokens: new Set(tokenize(article.title)),
+    titleTokens,
+    topicTokens,
     docTokens,
     tf,
     length: docTokens.length || 1,
-    passages: extractPassages(article.body),
+    passages,
   };
 });
 
@@ -159,6 +184,29 @@ function scoreArticle(doc: IndexedArticle, queryTerms: string[]): number {
     if (doc.titleTokens.has(term)) score += TITLE_BOOST * idf(term);
   }
   return score;
+}
+
+// An on-topic answer must mention the query's reasonably distinctive terms. Below
+// this idf (≈ present in >15 of the corpus's articles) a term is too generic to
+// pin down a topic — `diabetes`/`sugar` are common here; `cholesterol`/`thyroid`
+// are not.
+const RELEVANCE_IDF_FLOOR = 0.9;
+
+// The terms the answer article is required to actually contain. We ignore
+// out-of-vocabulary words (df 0 — e.g. "shall", "bad"), which carry a huge idf
+// but can never match anything, then keep the distinctive terms. If none clear
+// the floor, fall back to the single most distinctive in-vocab term so we still
+// demand the article is about *something* in the question.
+function requiredTerms(queryTerms: string[]): string[] {
+  const vocab = queryTerms.filter((t) => (df.get(t) ?? 0) > 0);
+  if (!vocab.length) return [];
+  const distinctive = vocab.filter((t) => idf(t) >= RELEVANCE_IDF_FLOOR);
+  if (distinctive.length) return distinctive;
+  return [vocab.reduce((a, b) => (idf(b) > idf(a) ? b : a))];
+}
+
+function docCovers(doc: IndexedArticle, term: string): boolean {
+  return (doc.tf.get(term) ?? 0) > 0 || doc.titleTokens.has(term);
 }
 
 function bestPassage(doc: IndexedArticle, queryTerms: string[]): Passage | null {
@@ -271,7 +319,20 @@ export function answerQuestion(query: string): ChatResult {
 
   if (!ranked.length) return { kind: "empty", query: query.trim() };
 
-  const top = ranked[0]!;
+  // Relevance guard: a quote-only bot must not answer off-topic questions with an
+  // unrelated article just because they share filler words ("food", "eat", "high").
+  // Take the best-ranked article that both (a) covers the query's distinctive terms
+  // and (b) *names* at least one of them in its title or a section heading — i.e. is
+  // actually about the topic, not merely mentioning it. If none qualifies, we have
+  // no article on the topic and say so rather than quoting an unrelated one.
+  const required = requiredTerms(queryTerms);
+  const top = ranked.find(
+    (r) =>
+      required.every((t) => docCovers(r.doc, t)) &&
+      required.some((t) => r.doc.topicTokens.has(t)),
+  );
+  if (!top) return { kind: "empty", query: query.trim() };
+
   const passage = bestPassage(top.doc, queryTerms);
   const article = top.doc.article;
 
@@ -292,7 +353,8 @@ export function answerQuestion(query: string): ChatResult {
       heading: passage && !passage.isQuestion ? passage.heading : "",
     },
     related: ranked
-      .slice(1, 4)
+      .filter((r) => r.doc !== top.doc)
+      .slice(0, 3)
       .map((r) => ({ title: r.doc.article.title, slug: r.doc.article.slug })),
   };
 }

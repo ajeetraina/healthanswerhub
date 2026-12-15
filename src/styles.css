@@ -3712,6 +3712,37 @@ html {
   border: 1px solid var(--border);
   color: var(--foreground);
 }
+.chatbot-typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.chatbot-typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted-foreground);
+  opacity: 0.5;
+  animation: chatbot-typing-bounce 1.2s infinite ease-in-out;
+}
+.chatbot-typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.chatbot-typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+@keyframes chatbot-typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 0.9;
+  }
+}
 .chatbot-source {
   display: inline-flex;
   align-items: center;
@@ -3790,6 +3821,9 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .chatbot-launcher {
     transition: none;
+  }
+  .chatbot-typing span {
+    animation: none;
   }
 }
 

@@ -12,7 +12,7 @@ const GREETING: Message = {
   id: 0,
   role: "bot",
   text:
-    "Hi! Ask me a health question and I'll find the answer from our published articles. " +
+    "Hi, I'm Miki! Ask me a health question and I'll find the answer from our published articles. " +
     "Please don't share personal medical details.",
 };
 
@@ -20,9 +20,11 @@ export function Chatbot() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [messages, setMessages] = useState<Message[]>([GREETING]);
+  const [thinking, setThinking] = useState(false);
   const nextId = useRef(1);
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -30,19 +32,28 @@ export function Chatbot() {
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight });
-  }, [messages, open]);
+  }, [messages, open, thinking]);
+
+  // Clear any pending reply timer if the component unmounts.
+  useEffect(() => () => clearTimeout(timer.current), []);
 
   function submit(event: FormEvent) {
     event.preventDefault();
     const text = query.trim();
-    if (!text) return;
+    if (!text || thinking) return;
     const result = answerQuestion(text);
-    setMessages((prev) => [
-      ...prev,
-      { id: nextId.current++, role: "user", text },
-      { id: nextId.current++, role: "bot", result },
-    ]);
+    setMessages((prev) => [...prev, { id: nextId.current++, role: "user", text }]);
     setQuery("");
+    // Hold the reply briefly so Miki feels like it's considering the question
+    // rather than answering instantly. Scales gently with question length.
+    setThinking(true);
+    timer.current = setTimeout(
+      () => {
+        setMessages((prev) => [...prev, { id: nextId.current++, role: "bot", result }]);
+        setThinking(false);
+      },
+      600 + Math.min(text.length * 18, 900),
+    );
   }
 
   return (
@@ -50,7 +61,7 @@ export function Chatbot() {
       <button
         type="button"
         className="chatbot-launcher"
-        aria-label={open ? "Close health search chat" : "Open health search chat"}
+        aria-label={open ? "Close chat with Miki" : "Open chat with Miki"}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
@@ -58,10 +69,10 @@ export function Chatbot() {
       </button>
 
       {open && (
-        <section className="chatbot-panel" role="dialog" aria-label="Health search chat">
+        <section className="chatbot-panel" role="dialog" aria-label="Chat with Miki">
           <header className="chatbot-header">
             <div>
-              <strong>Ask HealthAnswerHub</strong>
+              <strong>Ask Miki</strong>
               <span>Answers from our published articles</span>
             </div>
             <button type="button" aria-label="Close chat" onClick={() => setOpen(false)}>
@@ -75,6 +86,16 @@ export function Chatbot() {
                 {"result" in m ? <BotResult result={m.result} /> : <p>{m.text}</p>}
               </div>
             ))}
+            {thinking && (
+              <div
+                className="chatbot-msg chatbot-msg-bot chatbot-typing"
+                aria-label="Miki is typing"
+              >
+                <span />
+                <span />
+                <span />
+              </div>
+            )}
           </div>
 
           <form className="chatbot-input" onSubmit={submit}>
