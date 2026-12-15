@@ -3699,6 +3699,7 @@ html {
 }
 .chatbot-msg p {
   margin: 0;
+  color: inherit;
 }
 .chatbot-msg-user {
   align-self: flex-end;
