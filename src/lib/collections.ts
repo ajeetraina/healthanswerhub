@@ -51,6 +51,7 @@ export function collectionArticles(records: Article[], section: string, detail?:
   if (section === "symptoms") return records.filter((a) => a.slug.includes("symptoms"));
   if (section === "medicines" || section === "treatments")
     return records.filter((a) => /treatment|healthcare-options/.test(a.slug));
+  if (section === "tests") return records.filter((a) => /test|scan/.test(a.slug));
   return records.filter((a) => a.category === key);
 }
 export const reports = [

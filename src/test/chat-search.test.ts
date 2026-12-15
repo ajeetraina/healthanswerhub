@@ -1,5 +1,25 @@
 import { describe, expect, it } from "vitest";
 import { answerQuestion } from "@/lib/chat-search";
+import { searchContent } from "@/lib/content";
+
+describe("search category filter", () => {
+  // Regression: the dropdown lists sections (conditions/symptoms/tests/…), but the
+  // filter used to compare against an article's `category` field (diabetes/…), so
+  // every specific category returned 0 results. Each section must now resolve to
+  // its real content.
+  it.each(["conditions", "symptoms", "tests", "treatments", "questions", "blog"])(
+    "returns published content when browsing the %s category",
+    (category) => {
+      expect(searchContent("", category).length).toBeGreaterThanOrEqual(2);
+    },
+  );
+
+  it("still scopes a query within the selected section", () => {
+    const treatments = searchContent("blood pressure", "treatments");
+    expect(treatments.length).toBeGreaterThan(0);
+    expect(treatments.every((a) => /treatment|healthcare-options/.test(a.slug))).toBe(true);
+  });
+});
 
 describe("chatbot conversational search", () => {
   it("greets small talk instead of searching", () => {
