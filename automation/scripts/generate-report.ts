@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { PATHS } from "./policy";
+import type { AnalyticsSnapshot } from "../analytics/types";
 
 export type RunState = {
   date: string;
@@ -18,6 +19,8 @@ export type RunState = {
   finishedAt: string;
   dockerAgentVersion: string;
   model: string;
+  /** Worst-case estimated USD model spend for this run (0 for NVIDIA free / local / offline). */
+  estimatedCostUsd?: number;
   dryRun: boolean;
   candidateTopics: { title: string; category: string; opportunityScore?: number }[];
   selectedTopics: string[];
@@ -33,7 +36,34 @@ export type RunState = {
   quarantined: string[];
   errors: string[];
   warnings: string[];
+  /** Optional read-only analytics snapshot captured at the start of the run. */
+  analytics?: AnalyticsSnapshot | null;
 };
+
+/** Compact daily analytics lines (full snapshot lives in analytics-<date>.json). */
+function analyticsLines(a: AnalyticsSnapshot): string[] {
+  const lines = ["## Analytics (read-only)"];
+  if (a.cloudflare.available) {
+    const c = a.cloudflare.data;
+    lines.push(
+      `- **Cloudflare (${a.windowDays}d):** ${c.pageViews.toLocaleString("en-US")} page views, ` +
+        `${c.requests.toLocaleString("en-US")} requests, ${c.uniques.toLocaleString("en-US")} uniques`,
+    );
+  } else lines.push(`- **Cloudflare:** unavailable — ${a.cloudflare.reason}`);
+  if (a.searchConsoleQueries.available) {
+    const t = a.searchConsoleQueries.data.totals;
+    lines.push(
+      `- **Search Console (${a.windowDays}d):** ${t.clicks.toLocaleString("en-US")} clicks, ` +
+        `${t.impressions.toLocaleString("en-US")} impressions, pos ${t.position.toFixed(1)}`,
+    );
+  } else lines.push(`- **Search Console:** unavailable — ${a.searchConsoleQueries.reason}`);
+  if (a.missingCredentials.length)
+    lines.push(
+      `- **Missing credentials:** ${a.missingCredentials.map((c) => `\`${c}\``).join(", ")}`,
+    );
+  lines.push("");
+  return lines;
+}
 
 export function toMarkdown(s: RunState): string {
   const published = s.articles.filter((a) => a.published);
@@ -69,11 +99,17 @@ export function toMarkdown(s: RunState): string {
     for (const t of s.rejectedTopics) lines.push(`- ${t.title} — ${t.reason}`);
     lines.push("");
   }
+  if (s.analytics) lines.push(...analyticsLines(s.analytics));
   if (s.errors.length) lines.push(`## Errors\n${s.errors.map((e) => `- ${e}`).join("\n")}\n`);
   if (s.warnings.length) lines.push(`## Warnings\n${s.warnings.map((w) => `- ${w}`).join("\n")}\n`);
   lines.push("---");
+  const cost = s.estimatedCostUsd ?? 0;
+  const costNote =
+    cost > 0
+      ? `Estimated model spend: ≤ $${cost.toFixed(2)} worst-case (${s.model})`
+      : `Infrastructure cost: $0 (free model via ${s.model}; free RSS/API sources)`;
   lines.push(
-    `_Infrastructure cost: $0 (free model via ${s.model}; free RSS/API sources). AI-assisted content with automated evidence and safety checks — not physician-reviewed._`,
+    `_${costNote}. AI-assisted content with automated evidence and safety checks — not physician-reviewed._`,
   );
   return lines.join("\n");
 }

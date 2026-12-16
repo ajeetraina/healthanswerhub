@@ -1,6 +1,10 @@
 name: Daily Health Content Publishing
 
-# Runs at 09:00 IST (03:30 UTC) daily. Also runnable on demand (dry run by default).
+# Runs at 09:00 IST (03:30 UTC) daily. Scheduled runs are DRY RUN ONLY — they
+# research, validate and upload a private report artifact but write no content
+# and open no PR. Live publication is opt-in via a manual run with dry_run=false
+# (publish_mode: pr opens a PR for human review; no auto-merge). This matches the
+# issue's "default to dry run until owner approves publication policy".
 on:
   schedule:
     - cron: "30 3 * * *"
@@ -37,6 +41,7 @@ jobs:
   # ---------------------------------------------------------------------------
   deterministic-checks:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     steps:
@@ -63,6 +68,7 @@ jobs:
   generate-and-publish:
     needs: deterministic-checks
     runs-on: ubuntu-latest
+    timeout-minutes: 40
     permissions:
       contents: write
       pull-requests: write
@@ -70,6 +76,18 @@ jobs:
       # Primary provider. NVIDIA_API_KEY is kept as an optional free alternate.
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
       NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
+      # Optional config (repo variables). OPENAI_MODEL overrides the default
+      # gpt-4o-mini; OPENAI_MAX_USD is the hard per-run estimated-spend ceiling
+      # (the driver fails closed before invoking the model if exceeded).
+      OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+      OPENAI_MAX_USD: ${{ vars.OPENAI_MAX_USD }}
+      AGENT_TIMEOUT_MS: ${{ vars.AGENT_TIMEOUT_MS }}
+      # Read-only analytics (optional). Missing ones are reported as gaps, never faked.
+      CF_ANALYTICS_API_TOKEN: ${{ secrets.CF_ANALYTICS_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+      GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+      GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
     steps:
       - uses: actions/checkout@v4 # pin to SHA
       - uses: oven-sh/setup-bun@v2 # pin to SHA
@@ -101,10 +119,12 @@ jobs:
       - name: Build content inventory (read-only)
         run: bun automation/scripts/audit-content.ts
 
-      - name: Run editorial team + gates (dry run unless publishing directly)
+      - name: Run editorial team + gates (dry run unless explicitly publishing)
         id: pipeline
         env:
-          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
+          # Scheduled runs are ALWAYS dry run. Live publish is opt-in via a
+          # manual run with dry_run=false.
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'true' || inputs.dry_run }}
         run: |
           if [ "${DRY_RUN}" = "false" ]; then
             bun automation/scripts/run-pipeline.ts --live
@@ -113,7 +133,9 @@ jobs:
           fi
 
       - name: Publish results
-        if: ${{ (github.event_name == 'schedule') || inputs.dry_run == false }}
+        # Publish ONLY on an explicit manual run that opts into live. Scheduled
+        # runs never publish — they upload a report artifact for owner review.
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISH_MODE: ${{ inputs.publish_mode || 'pr' }}
@@ -150,4 +172,5 @@ jobs:
             automation/state/report-*.md
             automation/state/content-inventory.json
             automation/state/trend-signals.json
+            automation/state/analytics-*.json
           if-no-files-found: ignore
