@@ -1,5 +1,34 @@
 [
   {
+    "id": "09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows",
+    "title": "Malaria gains under pressure as disease changes and progress slows",
+    "url": "https://www.who.int/news/item/09-12-2026-malaria-gains-under-pressure-as-disease-changes-and-progress-slows",
+    "sourcePublishedDate": "2026-12-09",
+    "checkedDate": "2026-12-16",
+    "type": "news",
+    "topic": "Malaria",
+    "summary": "The World Health Organization's World malaria report 2026 highlights challenges in malaria control. Despite past successes, conflicts, climate change, and funding gaps threaten progress. The report emphasizes the need for strong national leadership and tailored responses to combat malaria effectively.",
+    "keyPoints": [
+      {
+        "text": "Malaria cases and deaths remain high.",
+        "evidence": "In 2025, an estimated 287 million malaria cases and 634 000 deaths occurred globally, with children under 5 years of age continuing to bear the heaviest toll, accounting for an estimated 464 000 deaths, or 73% of all malaria deaths."
+      },
+      {
+        "text": "Funding for malaria control is insufficient.",
+        "evidence": "In 2025, US$ 3.55 billion was available, meeting only 38% of the funding needs."
+      },
+      {
+        "text": "New malaria tools are being introduced.",
+        "evidence": "Malaria vaccines are now being rolled out in 25 countries, newer mosquito nets and preventive medicines are reaching more people, and WHO-prequalified rapid diagnostic tests can detect parasites that may be missed by commonly used tests because of gene deletions."
+      },
+      {
+        "text": "Resistance to treatments is increasing.",
+        "evidence": "Partial resistance to artemisinin-based therapy, the main WHO-recommended treatment for malaria, is now confirmed or suspected in 10 countries in Africa, up from 8 in the previous report."
+      }
+    ],
+    "status": "published"
+  },
+  {
     "id": "11-12-2026-world-rehabilitation-alliance-launches-global-champions-programme-on-universal-",
     "title": "World Rehabilitation Alliance launches Global Champions Programme on Universal Health Coverage Day",
     "url": "https://www.who.int/news/item/11-12-2026-world-rehabilitation-alliance-launches-global-champions-programme-on-universal-health-coverage-day",
