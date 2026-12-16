@@ -1,0 +1,49 @@
+name: Weekly Growth Report
+
+# Read-only. Compares trailing 7-day vs 28-day Search Console + Cloudflare data
+# and uploads a private report artifact. Never writes content, never publishes.
+# Mondays 04:00 UTC (09:30 IST); also runnable on demand.
+on:
+  schedule:
+    - cron: "0 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-growth-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      # All read-only analytics credentials. Missing ones are reported as gaps.
+      CF_ANALYTICS_API_TOKEN: ${{ secrets.CF_ANALYTICS_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ZONE_ID: ${{ secrets.CLOUDFLARE_ZONE_ID }}
+      GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+      GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+    steps:
+      - uses: actions/checkout@v4 # pin to SHA for full reproducibility
+      - uses: oven-sh/setup-bun@v2 # pin to SHA for full reproducibility
+        with:
+          bun-version: "1.4.3"
+      - run: bun install --frozen-lockfile
+      - name: Regenerate discovery files (sitemap, etc.)
+        run: bun run content:validate
+      - name: Build weekly growth report
+        run: bun automation/scripts/weekly-report.ts
+      - name: Upload report artifact
+        if: always()
+        uses: actions/upload-artifact@v4 # pin to SHA
+        with:
+          name: weekly-growth-report-${{ github.run_id }}
+          path: |
+            automation/state/weekly-report-*.json
+            automation/state/weekly-report-*.md
+          if-no-files-found: ignore
