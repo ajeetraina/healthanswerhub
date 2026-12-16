@@ -510,6 +510,32 @@ export function Home() {
             ))}
           </div>
         </section>
+        <section className="content-section home-video-section">
+          <div className="section-heading">
+            <div>
+              <span className="eyebrow">WATCH</span>
+              <h2>See how HealthAnswerHub helps</h2>
+            </div>
+            <a
+              className="text-link"
+              href="https://www.youtube.com/@healthanswerhubInc"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              More videos <ArrowRight size={16} />
+            </a>
+          </div>
+          <div className="home-video">
+            <iframe
+              src="https://www.youtube-nocookie.com/embed/XvElMxGmtbE"
+              title="HealthAnswerHub: Free Evidence-Based Answers to Your Health Questions"
+              loading="lazy"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+            />
+          </div>
+        </section>
         {nutritionBanners.length > 0 && (
           <section className="content-section nutrition-banners">
             <div className="section-heading">
