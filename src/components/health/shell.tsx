@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Activity, ArrowUpRight, ChevronDown, Menu, PenLine, Search, X } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Menu, PenLine, Search, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { nav } from "@/lib/site";
 import { conditionTitles, collectionAvailable } from "@/lib/collections";
@@ -9,7 +9,7 @@ export function Logo() {
   return (
     <Link to="/" className="brand" aria-label="HealthAnswerHub home">
       <span className="brand-mark">
-        <Activity size={25} />
+        <img src="/hah-logo.png" alt="" width={40} height={40} loading="eager" />
       </span>
       <span>
         Health<span className="text-primary">Answer</span>Hub
