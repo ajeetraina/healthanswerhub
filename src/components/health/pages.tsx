@@ -25,7 +25,7 @@ import { Button } from "@/components/ui/button";
 import { TopicGrid, SearchBox, ConditionDirectory } from "./discovery";
 import { countries, pageTitles, policies, site, slugify } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
-import { linkedinEmbedUrl, sourcePostHeight } from "@/lib/publication";
+import { linkedinEmbedUrl, sourcePostHeight, youtubeEmbedUrl } from "@/lib/publication";
 import {
   collectionArticles,
   collectionAvailable,
@@ -1287,6 +1287,24 @@ export function ArticlePage({ slug }: { slug: string }) {
               {article.body}
             </ReactMarkdown>
           </div>
+          {article.video && youtubeEmbedUrl(article.video) && (
+            <section id="watch" className="article-video">
+              <h2>Watch</h2>
+              <figure>
+                <div className="article-video-frame">
+                  <iframe
+                    src={youtubeEmbedUrl(article.video)!}
+                    title={article.video.title}
+                    loading="lazy"
+                    referrerPolicy="strict-origin-when-cross-origin"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                  />
+                </div>
+                <figcaption>{article.video.title}</figcaption>
+              </figure>
+            </section>
+          )}
           {article.sourcePosts && article.sourcePosts.length > 0 && (
             <section id="original-post" className="article-source-posts">
               <h2>{article.sourcePosts.length > 1 ? "Original posts" : "Original post"}</h2>

@@ -1637,7 +1637,12 @@
     "sponsorName": "",
     "disclosure": "",
     "status": "published",
-    "body": ""
+    "body": "",
+    "video": {
+      "platform": "youtube",
+      "videoId": "o7tlkGjMvnk",
+      "title": "Diabetes Diet: Best Foods to Eat, Foods to Avoid and Common Questions Answered"
+    }
   },
   {
     "title": "High Cholesterol: Understanding LDL, HDL and Triglycerides",
