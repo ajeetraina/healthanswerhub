@@ -21,26 +21,45 @@
  * aborts and publishes nothing.
  */
 import { spawnSync } from "node:child_process";
-import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync } from "node:fs";
+import {
+  appendFileSync,
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  readdirSync,
+  rmSync,
+  statSync,
+} from "node:fs";
 import { join } from "node:path";
 import { buildInventory } from "./audit-content";
+import { collectAnalytics, writeSnapshot } from "../analytics/collect";
 import { publishArticle } from "./publish-article";
 import { validateArticle, type ArticlePackage, type Verdict } from "./validate-article";
 import { writeReport, type RunState } from "./generate-report";
-import { AUTOMATION_DIR, LIMITS, PATHS, REPO_ROOT, today } from "./policy";
+import {
+  agentMaxAttempts,
+  agentTimeoutMs,
+  AUTOMATION_DIR,
+  estimateRunCostUsd,
+  LIMITS,
+  maxRunUsd,
+  PATHS,
+  REPO_ROOT,
+  resolveModel,
+  today,
+} from "./policy";
 
 const AGENT_FILE = join(AUTOMATION_DIR, "agents", "editorial-team.yaml");
 const PACKAGES_DIR = join(PATHS.state, "packages");
 const VERDICTS_DIR = join(PATHS.state, "verdicts");
 const DOCKER_AGENT_VERSION = "v1.157.2";
-// Primary provider is the OpenAI API (gpt-5.1-mini); the free NVIDIA cloud API
-// and a local dmr model remain as alternates. Label only — the real model id
-// lives in editorial-team.yaml.
-const MODEL = process.env.OPENAI_API_KEY
-  ? "openai/gpt-4o-mini (OpenAI API)"
-  : process.env.NVIDIA_API_KEY
-    ? "nvidia (build.nvidia.com, free API)"
-    : "dmr/ai/qwen3:latest (local fallback)";
+// The active model/provider is resolved from the environment. The real model id
+// the agent team uses is pinned in editorial-team.yaml; resolveModel() mirrors
+// it so the report label can never drift from what actually ran. Override the
+// OpenAI model id with OPENAI_MODEL. Primary = OpenAI API (gpt-4o-mini by
+// default); free NVIDIA cloud API and a local dmr model are alternates.
+const ACTIVE_MODEL = resolveModel();
+const MODEL = ACTIVE_MODEL.label;
 
 function dockerAgentVersion(): string {
   const r = spawnSync("docker", ["agent", "version"], { encoding: "utf8" });
@@ -56,11 +75,25 @@ function preflight(): { ok: boolean; detail: string } {
   const cli = spawnSync("docker", ["agent", "version"], { encoding: "utf8" });
   if (cli.status !== 0) return { ok: false, detail: "`docker agent` CLI not available" };
 
+  // Budget guard: refuse to invoke a billed model if the worst-case estimated
+  // spend for this run exceeds the configured ceiling (OPENAI_MAX_USD). This
+  // caps a mis-set OPENAI_MODEL or a raised article cap before any token burns.
+  const est = estimateRunCostUsd(ACTIVE_MODEL.provider, ACTIVE_MODEL.modelId);
+  const cap = maxRunUsd();
+  if (est > cap) {
+    return {
+      ok: false,
+      detail:
+        `estimated worst-case run cost $${est.toFixed(2)} exceeds OPENAI_MAX_USD ceiling ` +
+        `$${cap.toFixed(2)} (model ${ACTIVE_MODEL.modelId}). Raise OPENAI_MAX_USD or use a cheaper model.`,
+    };
+  }
+
   if (process.env.OPENAI_API_KEY) {
-    return { ok: true, detail: "OpenAI API key present" };
+    return { ok: true, detail: `OpenAI API key present (est. ≤ $${est.toFixed(2)}/run)` };
   }
   if (process.env.NVIDIA_API_KEY) {
-    return { ok: true, detail: "NVIDIA cloud API key present" };
+    return { ok: true, detail: "NVIDIA cloud API key present (free tier)" };
   }
 
   // No cloud key → expect the optional local Model Runner fallback.
@@ -76,8 +109,21 @@ function preflight(): { ok: boolean; detail: string } {
   return { ok: true, detail: out.split("\n").find((l) => /reachable/i.test(l)) ?? "ok" };
 }
 
+/** Remove any package/verdict artifacts left over from a previous run so a live
+ * run can only ever act on content this run's agents actually produced. */
+function purgeStaleArtifacts(): void {
+  for (const dir of [PACKAGES_DIR, VERDICTS_DIR]) {
+    if (!existsSync(dir)) continue;
+    for (const f of readdirSync(dir).filter((f) => f.endsWith(".json"))) {
+      rmSync(join(dir, f), { force: true });
+    }
+  }
+}
+
 /** Invoke the Docker Agent editorial team headless. Agents write packages+verdicts to disk. */
 function runEditorialTeam(): { ok: boolean; detail: string } {
+  // Fresh per-run state: clear last run's artifacts before the agent writes.
+  purgeStaleArtifacts();
   mkdirSync(PACKAGES_DIR, { recursive: true });
   mkdirSync(VERDICTS_DIR, { recursive: true });
   const prompt =
@@ -90,21 +136,41 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   // No --json: we read results from files on disk (packages/verdicts), not from
   // stdout, and the JSON transcript is huge. maxBuffer is raised well above the
   // 1 MB default so a long transcript can't trigger ENOBUFS and kill the agent.
-  const res = spawnSync(
-    "docker",
-    ["agent", "run", "--exec", "--safety", "restricted", AGENT_FILE, prompt],
-    {
-      cwd: REPO_ROOT,
-      encoding: "utf8",
-      timeout: 55 * 60 * 1000,
-      maxBuffer: 256 * 1024 * 1024,
-      env: { ...process.env, TELEMETRY_ENABLED: "false" },
-    },
-  );
+  // The timeout is bounded (AGENT_TIMEOUT_MS, default 25 min) so a hung agent
+  // cannot burn a whole runner, and we retry only on transient spawn/timeout
+  // errors (ETIMEDOUT/ECONNRESET/no-output) — never on a clean non-zero exit,
+  // which reflects a real decision the agent made.
+  const maxAttempts = agentMaxAttempts();
+  let res: ReturnType<typeof spawnSync> = { status: null } as never;
+  let attempt = 0;
+  while (attempt < maxAttempts) {
+    attempt++;
+    res = spawnSync(
+      "docker",
+      ["agent", "run", "--exec", "--safety", "restricted", AGENT_FILE, prompt],
+      {
+        cwd: REPO_ROOT,
+        encoding: "utf8",
+        timeout: agentTimeoutMs(),
+        maxBuffer: 256 * 1024 * 1024,
+        env: { ...process.env, TELEMETRY_ENABLED: "false" },
+      },
+    );
+    const transient =
+      !!res.error &&
+      /ETIMEDOUT|ECONNRESET|ECONNREFUSED|EPIPE/i.test(`${res.error.message}${res.signal ?? ""}`);
+    if (res.status === 0 || !transient || attempt >= maxAttempts) break;
+    // Clear partial artifacts before the retry so the next attempt starts clean.
+    purgeStaleArtifacts();
+    console.error(
+      `[editorial-team] transient failure on attempt ${attempt}/${maxAttempts} ` +
+        `(${res.error?.message}); retrying.`,
+    );
+  }
   // Surface the Docker Agent transcript so CI logs show what the model actually
   // did (and any NVIDIA/model error). Previously this was swallowed.
-  const stdout = res.stdout ?? "";
-  const stderr = res.stderr ?? "";
+  const stdout = (res.stdout as string) ?? "";
+  const stderr = (res.stderr as string) ?? "";
   if (stdout.trim()) console.error(`[editorial-team stdout]\n${stdout.slice(-4000)}`);
   if (stderr.trim()) console.error(`[editorial-team stderr]\n${stderr.slice(-4000)}`);
   const tail = (stderr.trim() || stdout.trim() || "no output").slice(-800);
@@ -112,15 +178,28 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
     ok: res.status === 0,
     detail:
       res.status === 0
-        ? "editorial team completed"
+        ? `editorial team completed (attempt ${attempt}/${maxAttempts})`
         : `docker agent exited ${res.status ?? "null"}${res.error ? ` (${res.error.message})` : ""}: ${tail}`,
   };
 }
 
-function loadPackages(dir: string): { slug: string; pkg: ArticlePackage; verdicts: Verdict[] }[] {
+function loadPackages(
+  dir: string,
+  opts: { minMtimeMs?: number; rejected?: string[] } = {},
+): { slug: string; pkg: ArticlePackage; verdicts: Verdict[] }[] {
   if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => f.endsWith(".json"))
+    .filter((f) => {
+      // Stale-artifact guard: in live mode reject any package older than this
+      // run's start, so a leftover package from a previous run can never be
+      // published. Skew tolerance of 5s absorbs clock jitter.
+      if (opts.minMtimeMs === undefined) return true;
+      const mtime = statSync(join(dir, f)).mtimeMs;
+      if (mtime >= opts.minMtimeMs - 5_000) return true;
+      opts.rejected?.push(`${f} (stale: written before this run started)`);
+      return false;
+    })
     .map((f) => {
       const pkg = JSON.parse(readFileSync(join(dir, f), "utf8")) as ArticlePackage;
       const slug = pkg.slug ?? f.replace(/\.json$/, "");
@@ -142,12 +221,28 @@ async function main() {
   const srcIdx = process.argv.indexOf("--source");
   const startedAt = new Date().toISOString();
 
+  // Fail-closed: fixtures must never reach a live publish. --offline uses the
+  // sample packages and skips the model; combining it with --live would publish
+  // non-agent-generated fixture content, so refuse the combination outright.
+  if (offline && live) {
+    console.error(
+      "FAIL-CLOSED: --offline and --live are mutually exclusive. --offline uses " +
+        "fixtures and must never publish. Publishing nothing.",
+    );
+    process.exit(1);
+  }
+
+  const estimatedCostUsd = offline
+    ? 0
+    : estimateRunCostUsd(ACTIVE_MODEL.provider, ACTIVE_MODEL.modelId);
+
   const state: RunState = {
     date: today(),
     startedAt,
     finishedAt: startedAt,
     dockerAgentVersion: dockerAgentVersion(),
     model: offline ? "offline-fixture" : MODEL,
+    estimatedCostUsd,
     dryRun: !live,
     candidateTopics: [],
     selectedTopics: [],
@@ -161,6 +256,22 @@ async function main() {
   // Content inventory is always built (read-only) so dedup has a baseline.
   const inv = buildInventory();
   state.warnings.push(`content inventory: ${inv.publishedCount} published articles`);
+
+  // Read-only analytics snapshot (skipped offline to keep that job hermetic).
+  // Never fatal: missing credentials degrade to an explicit gap in the report.
+  if (!offline) {
+    try {
+      const snapshot = await collectAnalytics({ windowDays: 7 });
+      state.analytics = snapshot;
+      writeSnapshot(snapshot);
+      if (snapshot.missingCredentials.length)
+        state.warnings.push(
+          `analytics missing credentials: ${snapshot.missingCredentials.join(", ")}`,
+        );
+    } catch (e) {
+      state.warnings.push(`analytics capture failed (non-fatal): ${(e as Error).message}`);
+    }
+  }
 
   let packagesDir = srcIdx !== -1 ? process.argv[srcIdx + 1] : PACKAGES_DIR;
 
@@ -180,7 +291,13 @@ async function main() {
     if (!team.ok) state.errors.push(`editorial team: ${team.detail}`);
   }
 
-  const packages = loadPackages(packagesDir).slice(0, LIMITS.maxArticlesPerRun);
+  // In live mode, reject any package written before this run began (stale guard).
+  const staleRejected: string[] = [];
+  const packages = loadPackages(packagesDir, {
+    minMtimeMs: live && !offline ? Date.parse(startedAt) : undefined,
+    rejected: staleRejected,
+  }).slice(0, LIMITS.maxArticlesPerRun);
+  for (const r of staleRejected) state.warnings.push(`rejected stale package: ${r}`);
   if (!packages.length) {
     state.warnings.push(
       "no candidate packages produced — publishing nothing (quality over volume)",
