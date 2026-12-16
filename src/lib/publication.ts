@@ -27,7 +27,24 @@ export type Article = {
   body: string;
   /** Social posts that inspired the article, shown with the platform's official embed. */
   sourcePosts?: SourcePost[];
+  /** Optional companion video, shown with the platform's privacy-friendly embed. */
+  video?: ArticleVideo;
 };
+
+export type ArticleVideo = {
+  platform: "youtube";
+  /** 11-char YouTube video id (from watch?v=<id>). */
+  videoId: string;
+  /** Human title shown as the embed's accessible name and caption. */
+  title: string;
+};
+
+/** Only a well-formed YouTube id is embedded (via youtube-nocookie), so the
+ * iframe src can't be pointed elsewhere. Returns null for anything else. */
+export function youtubeEmbedUrl(video: ArticleVideo): string | null {
+  if (video.platform !== "youtube" || !/^[A-Za-z0-9_-]{11}$/.test(video.videoId)) return null;
+  return `https://www.youtube-nocookie.com/embed/${video.videoId}`;
+}
 
 export type SourcePost = {
   platform: "linkedin";
