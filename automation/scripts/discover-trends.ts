@@ -18,12 +18,17 @@ import { join } from "node:path";
 import { LIMITS, PATHS } from "./policy";
 
 // Mirrors sources.yaml `trends:` (kept inline so the script has no YAML dep).
+// These are TREND SIGNALS ONLY — not medical evidence. Citations are drawn
+// separately from sources.yaml `authoritative_hosts` via verify-sources.ts.
+// The previous WHO/CDC/NHS/MedlinePlus "news" feeds were all dead or frozen
+// (WHO served items from 2020, NHS → HTTP 410, MedlinePlus → 404, CDC → empty),
+// which starved the pipeline and kept it publishing nothing. Replaced with
+// live, standard-RSS health feeds verified fresh.
 const FEEDS: { id: string; url: string }[] = [
   { id: "google-trends-india", url: "https://trends.google.com/trending/rss?geo=IN" },
-  { id: "who-news", url: "https://www.who.int/rss-feeds/news-english.xml" },
-  { id: "cdc-newsroom", url: "https://tools.cdc.gov/api/v2/resources/media/404952.rss" },
-  { id: "nhs-news", url: "https://www.nhs.uk/news/feed/" },
-  { id: "medlineplus-updates", url: "https://medlineplus.gov/feeds/whatsnew_en.xml" },
+  { id: "bbc-health", url: "https://feeds.bbci.co.uk/news/health/rss.xml" },
+  { id: "sciencedaily-health", url: "https://www.sciencedaily.com/rss/health_medicine.xml" },
+  { id: "nyt-health", url: "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml" },
 ];
 
 export type TrendSignal = { feed: string; title: string; link: string; date: string };
@@ -50,7 +55,7 @@ function parseItems(feedId: string, xml: string): TrendSignal[] {
 export async function discoverTrends(
   limit = 40,
 ): Promise<{ signals: TrendSignal[]; errors: string[] }> {
-  const signals: TrendSignal[] = [];
+  const perFeed = new Map<string, TrendSignal[]>();
   const errors: string[] = [];
   await Promise.all(
     FEEDS.map(async (feed) => {
@@ -64,7 +69,7 @@ export async function discoverTrends(
           },
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        signals.push(...parseItems(feed.id, await res.text()));
+        perFeed.set(feed.id, parseItems(feed.id, await res.text()));
       } catch (e) {
         errors.push(`${feed.id}: ${(e as Error).message}`);
       } finally {
@@ -72,7 +77,23 @@ export async function discoverTrends(
       }
     }),
   );
-  return { signals: signals.slice(0, limit), errors };
+  // Interleave round-robin across feeds (in declared order) so no single large
+  // or fast-resolving feed crowds the others out of the `limit` cap — every
+  // feed stays represented, which keeps topic discovery diverse.
+  const signals: TrendSignal[] = [];
+  for (let i = 0; signals.length < limit; i++) {
+    let advanced = false;
+    for (const feed of FEEDS) {
+      const items = perFeed.get(feed.id);
+      if (items && i < items.length) {
+        signals.push(items[i]);
+        advanced = true;
+        if (signals.length >= limit) break;
+      }
+    }
+    if (!advanced) break;
+  }
+  return { signals, errors };
 }
 
 if (import.meta.main) {
