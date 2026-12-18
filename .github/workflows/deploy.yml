@@ -4,6 +4,12 @@ name: Deploy to Cloudflare
 # Runs on every push to main (the branch that holds published content) and can
 # be triggered by hand. Builds with Bun and deploys the Nitro Cloudflare Workers
 # bundle (static prerendered pages + SSR) with wrangler.
+#
+# Also runs after "Daily Health Content Publishing" finishes. The daily pipeline
+# auto-merges published posts to main with GITHUB_TOKEN, and a GITHUB_TOKEN push
+# does NOT fire this workflow's `push` event — so we listen for that workflow's
+# completion (workflow_run) and rebuild main. The job guards on a successful
+# conclusion so failed/dry-run pipelines don't redeploy.
 on:
   push:
     branches: [main]
@@ -17,6 +23,9 @@ on:
       - "package.json"
       - "bun.lock"
       - ".github/workflows/deploy.yml"
+  workflow_run:
+    workflows: ["Daily Health Content Publishing"]
+    types: [completed]
   workflow_dispatch: {}
 
 permissions:
@@ -29,8 +38,15 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # On a workflow_run trigger, only deploy when the pipeline actually
+    # succeeded. push / workflow_dispatch runs are unconditional.
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
     steps:
+      # Always build the latest main. For workflow_run the default checkout ref
+      # is the parent run's head SHA (main *before* the auto-merge), so pin main.
       - uses: actions/checkout@v4 # pin to SHA before enabling unattended deploys
+        with:
+          ref: main
       - uses: oven-sh/setup-bun@v2 # pin to SHA before enabling unattended deploys
         with:
           bun-version: "1.4.3" # must read the repo's bun.lock (lockfileVersion 1)
