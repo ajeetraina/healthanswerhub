@@ -29,12 +29,18 @@ import {
   readdirSync,
   rmSync,
   statSync,
+  writeFileSync,
 } from "node:fs";
 import { join } from "node:path";
 import { buildInventory } from "./audit-content";
 import { collectAnalytics, writeSnapshot } from "../analytics/collect";
 import { publishArticle } from "./publish-article";
-import { validateArticle, type ArticlePackage, type Verdict } from "./validate-article";
+import {
+  articlePackageSchema,
+  validateArticle,
+  type ArticlePackage,
+  type Verdict,
+} from "./validate-article";
 import { writeReport, type RunState } from "./generate-report";
 import {
   agentTimeoutMs,
@@ -149,10 +155,28 @@ function riskRank(r?: string): number {
   return v === "low" ? 0 : v === "high" ? 2 : 1;
 }
 
-/** A package is usable only if it parses, carries the expected slug and has real body text. */
-function packageOk(path: string, slug: string): boolean {
-  const pkg = readJsonFile<ArticlePackage>(path);
-  return !!pkg && pkg.slug === slug && typeof pkg.body === "string" && pkg.body.length >= 1200;
+/**
+ * Read the package the writer produced and force its slug to the canonical one.
+ * The driver owns the slug (the article.schema.json pattern forbids spaces, which
+ * the model has gotten wrong), so we never trust the model's slug field. Returns
+ * the normalized object, or null if there is no parseable file to normalize.
+ */
+function normalizePackage(path: string, slug: string): Record<string, unknown> | null {
+  const pkg = readJsonFile<Record<string, unknown>>(path);
+  if (!pkg || typeof pkg !== "object") return null;
+  pkg.slug = slug;
+  try {
+    writeFileSync(path, JSON.stringify(pkg, null, 2));
+  } catch {
+    return null;
+  }
+  return pkg;
+}
+
+/** Zod issues for a package as a short "path: message; ..." string, or "" if valid. */
+function schemaIssues(pkg: unknown): string {
+  const parsed = articlePackageSchema.safeParse(pkg);
+  return parsed.success ? "" : parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
 }
 
 /**
@@ -253,30 +277,44 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   if (!readJsonFile(join(EVIDENCE_DIR, `${slug}.json`)))
     return { ok: false, detail: `medical_research wrote no evidence/${slug}.json` };
 
-  // 4) Write -> packages/<slug>.json (one retry; judged by file + slug + body length).
+  // 4) Write -> packages/<slug>.json. The driver owns the slug and validates the
+  //    package against the schema itself, feeding the precise Zod errors back for
+  //    one targeted retry so the writer can self-correct.
   const pkgPath = join(PACKAGES_DIR, `${slug}.json`);
-  for (let attempt = 1; attempt <= 2 && !packageOk(pkgPath, slug) && !overBudget(); attempt++) {
+  let issues = "unwritten";
+  for (let attempt = 1; attempt <= 2 && issues && !overBudget(); attempt++) {
+    const fixup = attempt === 1 ? "" : ` Your previous attempt FAILED validation — fix every one: ${issues}.`;
     runAgent(
       "content_writer",
       `${topic} Read the evidence at automation/state/evidence/${slug}.json and WRITE the COMPLETE article ` +
-        `package to automation/state/packages/${slug}.json (schema automation/schemas/article.schema.json). Its ` +
-        `"slug" field MUST equal ${slug}; include every required field and a Markdown body of at least 1200 ` +
-        `characters. Never use a title-based filename.`,
+        `package to automation/state/packages/${slug}.json. Requirements (article.schema.json): slug exactly ` +
+        `"${slug}"; description 40-300 chars; at least 3 tags; a Markdown body of at least 1200 characters; at ` +
+        `least ${LIMITS.minReferences} references; a claimToSource array mapping each key claim to an https:// ` +
+        `source URL; seoTitle 10-70 chars; seoDescription 40-160 chars; a featuredImageAlt.${fixup} ` +
+        `Never use a title-based filename.`,
       stepMs,
     );
+    const norm = normalizePackage(pkgPath, slug);
+    issues = norm ? schemaIssues(norm) : "no package file was written";
+    if (issues) console.error(`[driver] packages/${slug}.json invalid (attempt ${attempt}): ${issues}`);
   }
-  if (!packageOk(pkgPath, slug))
-    return { ok: false, detail: `content_writer wrote no valid packages/${slug}.json` };
+  if (issues) return { ok: false, detail: `content_writer package invalid: ${issues}` };
 
-  // 5) SEO polish in place — non-fatal. If it corrupts the package we keep the
-  //    writer's valid version (re-checked below) and let the gates proceed.
+  // 5) SEO polish in place — non-fatal. Snapshot the valid package first and
+  //    revert if SEO corrupts the schema, so a valid package always survives.
   if (!overBudget()) {
+    const good = readFileSync(pkgPath, "utf8");
     runAgent(
       "seo_geo",
       `${topic} Edit automation/state/packages/${slug}.json IN PLACE to improve seoTitle, seoDescription, tags ` +
         `and headings. Keep it valid JSON and keep "slug" equal to ${slug}.`,
       stepMs,
     );
+    const after = normalizePackage(pkgPath, slug);
+    if (!after || schemaIssues(after)) {
+      writeFileSync(pkgPath, good);
+      console.error(`[driver] seo_geo produced an invalid package; reverted to the pre-SEO version`);
+    }
   }
 
   // 6) Independent validators -> verdicts/<slug>.json (each appends). Non-fatal:
