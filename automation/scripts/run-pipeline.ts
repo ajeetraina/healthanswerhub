@@ -289,19 +289,26 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   const slug = toSlug(chosen.title as string);
   const topic = `slug: ${slug}. Topic title: "${chosen.title}". Category: ${chosen.category ?? "health"}.`;
 
-  // 3) Research -> evidence/<slug>.json
-  if (overBudget()) return { ok: false, detail: "time budget exhausted before research" };
-  runAgent(
-    "medical_research",
-    `${topic} Research it using ONLY authoritative sources and WRITE the evidence dossier to ` +
-      `automation/state/evidence/${slug}.json (schema automation/schemas/evidence.schema.json, >= 2 ` +
-      `independent sources). Fetch and read the ACTUAL source pages; do not rely on memory. Use exactly ` +
-      `this slug for the filename; never a title-based name.`,
-    stepMs,
-    "autonomous", // needs network fetch to authoritative sources
-  );
-  if (!readJsonFile(join(EVIDENCE_DIR, `${slug}.json`)))
-    return { ok: false, detail: `medical_research wrote no evidence/${slug}.json` };
+  // 3) Research -> evidence/<slug>.json. Retry once: some authoritative hosts
+  //    block bots (robots.txt 403) or 404 a page, so steer the agent to skip a
+  //    blocked source and fall back to bot-friendly ones rather than giving up.
+  const evPath = join(EVIDENCE_DIR, `${slug}.json`);
+  for (let attempt = 1; attempt <= 2 && !readJsonFile(evPath) && !overBudget(); attempt++) {
+    runAgent(
+      "medical_research",
+      `${topic} Research it using ONLY authoritative sources and WRITE the evidence dossier to ` +
+        `automation/state/evidence/${slug}.json (schema automation/schemas/evidence.schema.json, >= 2 ` +
+        `independent sources). Fetch and READ the ACTUAL source pages; do not rely on memory. If a source is ` +
+        `blocked or errors (robots.txt/403/404/timeout), SKIP it and use a DIFFERENT allowed authoritative ` +
+        `source — prefer medlineplus.gov, www.who.int, www.cdc.gov, www.nih.gov, www.nhs.uk, which allow ` +
+        `fetching. Use exactly this slug for the filename; never a title-based name.`,
+      stepMs,
+      "autonomous", // needs network fetch to authoritative sources
+    );
+    if (!readJsonFile(evPath)) console.error(`[driver] medical_research attempt ${attempt}/2 wrote no evidence`);
+  }
+  if (!readJsonFile(evPath))
+    return { ok: false, detail: `medical_research wrote no evidence/${slug}.json (sources unreachable?)` };
 
   // 4) Write -> packages/<slug>.json. The driver owns the slug and validates the
   //    package against the schema itself, feeding the precise Zod errors back for
