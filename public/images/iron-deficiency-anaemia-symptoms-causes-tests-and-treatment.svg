@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Iron-Deficiency Anaemia: Symptoms, Causes, Tests, and Tr">
+  <rect width="1200" height="675" fill="#e6f4f1"/>
+  <rect x="40" y="40" width="1120" height="595" rx="18" fill="#ffffff" stroke="#9fd3cb" stroke-width="2"/>
+  <circle cx="600" cy="262" r="92" fill="none" stroke="#1f7a6f" stroke-width="10"/>
+  <path d="M560 262 l28 28 l54 -66" fill="none" stroke="#1f7a6f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="34" font-weight="700" fill="#16343a">Iron-Deficiency Anaemia: Symptoms, Causes, Tests, and Tr</text>
+  <text x="600" y="474" text-anchor="middle" font-family="system-ui, sans-serif" font-size="22" fill="#4f7a74">iron deficiency anaemia — HealthAnswerHub</text>
+</svg>

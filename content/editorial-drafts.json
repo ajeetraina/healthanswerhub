@@ -2484,5 +2484,66 @@
         "height": 1200
       }
     ]
+  },
+  {
+    "title": "Iron-Deficiency Anaemia: Symptoms, Causes, Tests, and Treatment",
+    "slug": "iron-deficiency-anaemia-symptoms-causes-tests-and-treatment",
+    "description": "Iron-deficiency anaemia develops when low iron limits healthy red blood cells. Learn its symptoms, causes, how it is diagnosed, and how it is treated.",
+    "category": "iron-deficiency-anaemia",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-18",
+    "updatedDate": "2026-12-18",
+    "featuredImage": "/images/iron-deficiency-anaemia-symptoms-causes-tests-and-treatment.svg",
+    "featuredImageAlt": "Illustration of iron-rich foods and red blood cells representing iron-deficiency anaemia",
+    "references": [
+      {
+        "title": "Iron deficiency anaemia",
+        "url": "https://www.nhs.uk/conditions/iron-deficiency-anaemia/",
+        "date": "2024-01-18"
+      },
+      {
+        "title": "Anemia",
+        "url": "https://medlineplus.gov/anemia.html",
+        "date": "2024-03-01"
+      },
+      {
+        "title": "Iron deficiency anemia",
+        "url": "https://medlineplus.gov/ency/article/000584.htm",
+        "date": "2023-11-15"
+      },
+      {
+        "title": "Anaemia (fact sheet)",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/anaemia",
+        "date": "2023-05-01"
+      },
+      {
+        "title": "Iron Deficiency Anemia (StatPearls)",
+        "url": "https://www.ncbi.nlm.nih.gov/books/NBK448065/",
+        "date": "2023-08-07"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 6,
+    "tags": [
+      "iron deficiency",
+      "anaemia",
+      "ferritin",
+      "fatigue",
+      "iron supplements",
+      "iron-rich foods"
+    ],
+    "relatedArticles": [],
+    "seoTitle": "Iron-Deficiency Anaemia: Symptoms, Causes, Tests & Treatment",
+    "seoDescription": "Symptoms, causes, blood tests and treatment of iron-deficiency anaemia, plus iron-rich foods and tips to raise low iron levels safely.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/iron-deficiency-anaemia-symptoms-causes-tests-and-treatment/",
+    "subcategory": "",
+    "body": ""
   }
 ]
