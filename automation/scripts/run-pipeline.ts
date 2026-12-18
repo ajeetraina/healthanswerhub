@@ -333,7 +333,11 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   const pkgPath = join(PACKAGES_DIR, `${slug}.json`);
   let issues = "unwritten";
   for (let attempt = 1; attempt <= 3 && issues && !overBudget(); attempt++) {
-    const fixup = attempt === 1 ? "" : ` Your previous attempt FAILED schema validation — fix EVERY one: ${issues}.`;
+    const fixup =
+      attempt === 1
+        ? ""
+        : ` Your previous attempt FAILED these checks — fix EVERY one, and if the body was too short SUBSTANTIALLY ` +
+          `EXPAND each section with more full paragraphs until it clears the word minimum: ${issues}.`;
     runAgent(
       "content_writer",
       `${topic} Read the evidence at automation/state/evidence/${slug}.json and WRITE the COMPLETE article JSON ` +
@@ -341,13 +345,13 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
         `- "slug": exactly "${slug}"\n` +
         `- "category": EXACTLY one of ${CATEGORIES.join(", ")} (pick the best fit)\n` +
         `- "title": 10-120 chars; "description": 40-300 chars; "tags": array of 3-10 short strings\n` +
-        `- "body": CLEAN Markdown prose of 1400-1800 WORDS (hard minimum ${LIMITS.minWords} WORDS, not ` +
-        `characters) — no HTML, no <!DOCTYPE>, no angle-bracket tags. Do NOT stop until the body clearly exceeds ` +
-        `${LIMITS.minWords} words. It MUST contain, in order: (1) an opening direct-answer paragraph of at least ` +
-        `80 characters that is plain text (NOT a heading); (2) at least four substantive "## ..." sections (each ` +
-        `2-3 full paragraphs) covering what it is, causes/risk factors, prevention/self-care and management; ` +
-        `(3) a "## When to see a doctor" section; (4) a "## Frequently asked questions" section with at least 3 ` +
-        `questions, each written as a "### <question>" heading followed by a one-paragraph answer.\n` +
+        `- "body": CLEAN Markdown prose (no HTML, no <!DOCTYPE>, no angle-bracket tags) totalling AT LEAST ` +
+        `${LIMITS.minWords} words — aim for 1500-1800. Hit EVERY one of these per-section word minimums so the ` +
+        `total clears ${LIMITS.minWords} (write full multi-sentence paragraphs, not bullet fragments): opening ` +
+        `direct-answer paragraph, plain text and NOT a heading (>=100 words); "## What it is and why it matters" ` +
+        `(>=250 words); "## Causes and risk factors" (>=250 words); "## Prevention and self-care" (>=250 words); ` +
+        `"## Management and treatment" (>=250 words); "## When to see a doctor" (>=120 words); and ` +
+        `"## Frequently asked questions" with at least 3 "### <question>" subheadings, each answered in >=80 words.\n` +
         `- "references": array of at least ${LIMITS.minReferences} objects, each EXACTLY ` +
         `{"title": "...", "url": "https://...", "date": "YYYY-MM-DD"}\n` +
         `- "claimToSource": array of at least 1 object, each EXACTLY {"claim": "...", "sourceUrl": "https://..."}; ` +
