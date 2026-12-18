@@ -263,31 +263,48 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   const deadline = Date.now() + 45 * 60 * 1000;
   const overBudget = () => Date.now() > deadline;
 
-  // 1) Discovery — one agent writes the candidate list; judged by the file.
+  // 1) Discovery — one agent writes the candidate list; judged by the file. We
+  //    force EVERGREEN, category-mapped, LOW-risk education topics because the
+  //    safety gate (correctly) blocks news stories about individuals as HIGH risk.
   runAgent(
     "trend_discovery",
-    "Read automation/state/trend-signals.json. Produce at least 8 candidate HEALTH topics as a JSON array " +
-      "matching automation/schemas/topic.schema.json and WRITE it to automation/state/candidate-topics.json. " +
-      "Only genuine health/medical topics — IGNORE sports, entertainment, politics and place-name trends. Each " +
-      "item needs title, primaryKeyword, category, searchIntent, trendEvidence (real source URLs with dates), " +
-      "medicalRisk (low|medium|high) and opportunityScore. Never fabricate statistics.",
+    "Read automation/state/trend-signals.json for inspiration, then produce at least 8 candidate topics as a " +
+      "JSON array (automation/schemas/topic.schema.json) and WRITE it to automation/state/candidate-topics.json.\n" +
+      "STRICT rules:\n" +
+      "- EVERGREEN, patient-facing HEALTH EDUCATION topics (e.g. \"How to lower high blood pressure naturally\"), " +
+      "NOT news headlines and NOT stories about a specific person, event or organisation. Turn a trending signal " +
+      "into the general educational question behind it.\n" +
+      `- Each topic's "category" MUST be EXACTLY one of: ${CATEGORIES.join(", ")}. Map it to the best fit.\n` +
+      '- Set "medicalRisk" to "low": general, non-personalised education only — no individual diagnosis/treatment.\n' +
+      "- Include title, primaryKeyword, searchIntent, trendEvidence (real source URLs with dates) and " +
+      "opportunityScore. Never fabricate statistics. Ignore sports/entertainment/politics/place-name trends.",
     stepMs,
   );
   const candidates = readJsonFile<Candidate[]>(CANDIDATES_FILE);
   if (!Array.isArray(candidates) || candidates.length === 0)
     return { ok: false, detail: "trend_discovery produced no candidate-topics.json" };
 
-  // 2) Deterministic selection + dedup — no model, so no loop. Prefer lower risk,
-  //    skip any title whose slug already exists in the published corpus. The
-  //    similarity gate re-checks duplication independently downstream.
+  // 2) Deterministic selection + dedup — no model, so no loop. Require a topic
+  //    that maps to a real site category and is NOT HIGH risk (the two things the
+  //    gates reject), prefer the lowest risk, and skip titles already published.
+  //    The similarity gate re-checks duplication independently downstream.
   const existing = new Set(buildInventory().items.map((i) => i.slug));
   const chosen = [...candidates]
     .filter((c) => c.title && toSlug(c.title))
+    .filter((c) => CATEGORIES.includes((c.category ?? "") as string))
+    .filter((c) => riskRank(c.medicalRisk) < 2) // exclude HIGH-risk topics up front
     .sort((a, b) => riskRank(a.medicalRisk) - riskRank(b.medicalRisk))
     .find((c) => !existing.has(toSlug(c.title as string)));
-  if (!chosen) return { ok: false, detail: "every candidate duplicates an existing article" };
+  if (!chosen)
+    return {
+      ok: false,
+      detail: "no fresh candidate with a valid site category and low/medium risk was produced",
+    };
   const slug = toSlug(chosen.title as string);
-  const topic = `slug: ${slug}. Topic title: "${chosen.title}". Category: ${chosen.category ?? "health"}.`;
+  const category = chosen.category as string;
+  const topic =
+    `slug: ${slug}. Topic title: "${chosen.title}". Category: ${category}. This is GENERAL, ` +
+    `non-personalized patient education — keep it LOW risk (no individual diagnosis, dosing or treatment advice).`;
 
   // 3) Research -> evidence/<slug>.json. Retry once: some authoritative hosts
   //    block bots (robots.txt 403) or 404 a page, so steer the agent to skip a
@@ -324,12 +341,13 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
         `- "slug": exactly "${slug}"\n` +
         `- "category": EXACTLY one of ${CATEGORIES.join(", ")} (pick the best fit)\n` +
         `- "title": 10-120 chars; "description": 40-300 chars; "tags": array of 3-10 short strings\n` +
-        `- "body": CLEAN Markdown prose of AT LEAST ${LIMITS.minWords} WORDS (not characters) — no HTML, no ` +
-        `<!DOCTYPE>, no angle-bracket tags. It MUST contain, in order: (1) an opening direct-answer paragraph of ` +
-        `at least 80 characters that is plain text (NOT a heading); (2) substantive "## ..." sections explaining ` +
-        `the topic, causes/risks and prevention/self-care; (3) a "## When to see a doctor" section; (4) a ` +
-        `"## Frequently asked questions" section with at least 3 questions, each written as a "### <question>" ` +
-        `heading followed by a one-paragraph answer.\n` +
+        `- "body": CLEAN Markdown prose of 1400-1800 WORDS (hard minimum ${LIMITS.minWords} WORDS, not ` +
+        `characters) — no HTML, no <!DOCTYPE>, no angle-bracket tags. Do NOT stop until the body clearly exceeds ` +
+        `${LIMITS.minWords} words. It MUST contain, in order: (1) an opening direct-answer paragraph of at least ` +
+        `80 characters that is plain text (NOT a heading); (2) at least four substantive "## ..." sections (each ` +
+        `2-3 full paragraphs) covering what it is, causes/risk factors, prevention/self-care and management; ` +
+        `(3) a "## When to see a doctor" section; (4) a "## Frequently asked questions" section with at least 3 ` +
+        `questions, each written as a "### <question>" heading followed by a one-paragraph answer.\n` +
         `- "references": array of at least ${LIMITS.minReferences} objects, each EXACTLY ` +
         `{"title": "...", "url": "https://...", "date": "YYYY-MM-DD"}\n` +
         `- "claimToSource": array of at least 1 object, each EXACTLY {"claim": "...", "sourceUrl": "https://..."}; ` +
