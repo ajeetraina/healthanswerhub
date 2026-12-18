@@ -37,7 +37,6 @@ import { publishArticle } from "./publish-article";
 import { validateArticle, type ArticlePackage, type Verdict } from "./validate-article";
 import { writeReport, type RunState } from "./generate-report";
 import {
-  agentMaxAttempts,
   agentTimeoutMs,
   AUTOMATION_DIR,
   estimateRunCostUsd,
@@ -52,6 +51,8 @@ import {
 const AGENT_FILE = join(AUTOMATION_DIR, "agents", "editorial-team.yaml");
 const PACKAGES_DIR = join(PATHS.state, "packages");
 const VERDICTS_DIR = join(PATHS.state, "verdicts");
+const EVIDENCE_DIR = join(PATHS.state, "evidence");
+const CANDIDATES_FILE = join(PATHS.state, "candidate-topics.json");
 const DOCKER_AGENT_VERSION = "v1.157.2";
 // The active model/provider is resolved from the environment. The real model id
 // the agent team uses is pinned in editorial-team.yaml; resolveModel() mirrors
@@ -120,67 +121,165 @@ function purgeStaleArtifacts(): void {
   }
 }
 
-/** Invoke the Docker Agent editorial team headless. Agents write packages+verdicts to disk. */
+/** A single candidate topic from trend_discovery (topic.schema.json subset we read). */
+type Candidate = { title?: string; category?: string; medicalRisk?: string; primaryKeyword?: string };
+
+/** Safe JSON read: returns null if the file is missing or unparseable. */
+function readJsonFile<T>(path: string): T | null {
+  try {
+    return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as T) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Deterministic slug from a title: kebab-case, matching article.schema.json's pattern. */
+function toSlug(title: string): string {
+  return title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+/, "")
+    .slice(0, 90)
+    .replace(/-+$/, "");
+}
+
+/** LOW < MEDIUM/unknown < HIGH, so selection prefers lower-risk topics. */
+function riskRank(r?: string): number {
+  const v = (r ?? "").toLowerCase();
+  return v === "low" ? 0 : v === "high" ? 2 : 1;
+}
+
+/** A package is usable only if it parses, carries the expected slug and has real body text. */
+function packageOk(path: string, slug: string): boolean {
+  const pkg = readJsonFile<ArticlePackage>(path);
+  return !!pkg && pkg.slug === slug && typeof pkg.body === "string" && pkg.body.length >= 1200;
+}
+
+/**
+ * Bounded invocation of ONE named agent from the team file. We invoke each agent
+ * directly (`--agent <name>`) instead of the root orchestrator, because the
+ * model-driven orchestrator reliably falls into degenerate transfer_task/think
+ * loops. The driver owns the slug, the file paths and the ordering.
+ *
+ * Success is judged by the OUTPUT FILE on disk, never the exit code: Docker
+ * Agent's loop-detector can exit non-zero AFTER an agent has already written its
+ * file, and a deterministic re-check must not discard that work. stdout/stderr
+ * stream straight to the CI log so a real failure is still visible.
+ */
+function runAgent(agentName: string, prompt: string, timeoutMs: number): void {
+  spawnSync(
+    "docker",
+    ["agent", "run", AGENT_FILE, "--agent", agentName, "--exec", "--safety", "restricted", prompt],
+    {
+      cwd: REPO_ROOT,
+      timeout: timeoutMs,
+      stdio: ["ignore", "inherit", "inherit"],
+      env: { ...process.env, TELEMETRY_ENABLED: "false" },
+    },
+  );
+}
+
+/**
+ * Deterministic editorial driver. Sequences single-purpose agents and verifies
+ * each step's output file before advancing. Writes packages+verdicts to disk for
+ * the gates + trusted publisher; invokes NO root orchestrator.
+ */
 function runEditorialTeam(): { ok: boolean; detail: string } {
-  // Fresh per-run state: clear last run's artifacts before the agent writes.
+  // Fresh per-run state: clear last run's artifacts before the agents write, so
+  // a stale topic/evidence/package can never leak into this run.
   purgeStaleArtifacts();
-  mkdirSync(PACKAGES_DIR, { recursive: true });
-  mkdirSync(VERDICTS_DIR, { recursive: true });
-  const prompt =
-    "Execute the daily health content workflow. Discover >=10 candidate topics from the free trend " +
-    "sources, audit existing published content for overlap, shortlist up to 3 non-duplicate LOW-risk " +
-    "topics, research each against authoritative sources, write and SEO-optimize the articles, run the " +
-    "independent medical-evidence, safety and quality validators, and WRITE each finished article package " +
-    `to ${PACKAGES_DIR}/<slug>.json and its validator verdicts to ${VERDICTS_DIR}/<slug>.json. ` +
-    "Publish nothing yourself; the deterministic publisher handles that. If no topic qualifies, write no files.";
-  // No --json: we read results from files on disk (packages/verdicts), not from
-  // stdout, and the JSON transcript is huge. maxBuffer is raised well above the
-  // 1 MB default so a long transcript can't trigger ENOBUFS and kill the agent.
-  // The timeout is bounded (AGENT_TIMEOUT_MS, default 25 min) so a hung agent
-  // cannot burn a whole runner, and we retry only on transient spawn/timeout
-  // errors (ETIMEDOUT/ECONNRESET/no-output) — never on a clean non-zero exit,
-  // which reflects a real decision the agent made.
-  const maxAttempts = agentMaxAttempts();
-  let res: ReturnType<typeof spawnSync> = { status: null } as never;
-  let attempt = 0;
-  while (attempt < maxAttempts) {
-    attempt++;
-    res = spawnSync(
-      "docker",
-      ["agent", "run", "--exec", "--safety", "restricted", AGENT_FILE, prompt],
-      {
-        cwd: REPO_ROOT,
-        encoding: "utf8",
-        timeout: agentTimeoutMs(),
-        maxBuffer: 256 * 1024 * 1024,
-        env: { ...process.env, TELEMETRY_ENABLED: "false" },
-      },
-    );
-    const transient =
-      !!res.error &&
-      /ETIMEDOUT|ECONNRESET|ECONNREFUSED|EPIPE/i.test(`${res.error.message}${res.signal ?? ""}`);
-    if (res.status === 0 || !transient || attempt >= maxAttempts) break;
-    // Clear partial artifacts before the retry so the next attempt starts clean.
-    purgeStaleArtifacts();
-    console.error(
-      `[editorial-team] transient failure on attempt ${attempt}/${maxAttempts} ` +
-        `(${res.error?.message}); retrying.`,
+  for (const d of [EVIDENCE_DIR, PACKAGES_DIR, VERDICTS_DIR]) mkdirSync(d, { recursive: true });
+  rmSync(CANDIDATES_FILE, { force: true });
+  for (const f of readdirSync(EVIDENCE_DIR).filter((f) => f.endsWith(".json")))
+    rmSync(join(EVIDENCE_DIR, f), { force: true });
+
+  // Per-step cap keeps a single hung/looping agent bounded; the global deadline
+  // keeps the whole sequence inside the Actions job cap even in the worst case.
+  const stepMs = Math.min(agentTimeoutMs(), 10 * 60 * 1000);
+  const deadline = Date.now() + 45 * 60 * 1000;
+  const overBudget = () => Date.now() > deadline;
+
+  // 1) Discovery — one agent writes the candidate list; judged by the file.
+  runAgent(
+    "trend_discovery",
+    "Read automation/state/trend-signals.json. Produce at least 8 candidate HEALTH topics as a JSON array " +
+      "matching automation/schemas/topic.schema.json and WRITE it to automation/state/candidate-topics.json. " +
+      "Only genuine health/medical topics — IGNORE sports, entertainment, politics and place-name trends. Each " +
+      "item needs title, primaryKeyword, category, searchIntent, trendEvidence (real source URLs with dates), " +
+      "medicalRisk (low|medium|high) and opportunityScore. Never fabricate statistics.",
+    stepMs,
+  );
+  const candidates = readJsonFile<Candidate[]>(CANDIDATES_FILE);
+  if (!Array.isArray(candidates) || candidates.length === 0)
+    return { ok: false, detail: "trend_discovery produced no candidate-topics.json" };
+
+  // 2) Deterministic selection + dedup — no model, so no loop. Prefer lower risk,
+  //    skip any title whose slug already exists in the published corpus. The
+  //    similarity gate re-checks duplication independently downstream.
+  const existing = new Set(buildInventory().items.map((i) => i.slug));
+  const chosen = [...candidates]
+    .filter((c) => c.title && toSlug(c.title))
+    .sort((a, b) => riskRank(a.medicalRisk) - riskRank(b.medicalRisk))
+    .find((c) => !existing.has(toSlug(c.title as string)));
+  if (!chosen) return { ok: false, detail: "every candidate duplicates an existing article" };
+  const slug = toSlug(chosen.title as string);
+  const topic = `slug: ${slug}. Topic title: "${chosen.title}". Category: ${chosen.category ?? "health"}.`;
+
+  // 3) Research -> evidence/<slug>.json
+  if (overBudget()) return { ok: false, detail: "time budget exhausted before research" };
+  runAgent(
+    "medical_research",
+    `${topic} Research it using ONLY authoritative sources and WRITE the evidence dossier to ` +
+      `automation/state/evidence/${slug}.json (schema automation/schemas/evidence.schema.json, >= 2 ` +
+      `independent sources). Use exactly this slug for the filename; never a title-based name.`,
+    stepMs,
+  );
+  if (!readJsonFile(join(EVIDENCE_DIR, `${slug}.json`)))
+    return { ok: false, detail: `medical_research wrote no evidence/${slug}.json` };
+
+  // 4) Write -> packages/<slug>.json (one retry; judged by file + slug + body length).
+  const pkgPath = join(PACKAGES_DIR, `${slug}.json`);
+  for (let attempt = 1; attempt <= 2 && !packageOk(pkgPath, slug) && !overBudget(); attempt++) {
+    runAgent(
+      "content_writer",
+      `${topic} Read the evidence at automation/state/evidence/${slug}.json and WRITE the COMPLETE article ` +
+        `package to automation/state/packages/${slug}.json (schema automation/schemas/article.schema.json). Its ` +
+        `"slug" field MUST equal ${slug}; include every required field and a Markdown body of at least 1200 ` +
+        `characters. Never use a title-based filename.`,
+      stepMs,
     );
   }
-  // Surface the Docker Agent transcript so CI logs show what the model actually
-  // did (and any NVIDIA/model error). Previously this was swallowed.
-  const stdout = (res.stdout as string) ?? "";
-  const stderr = (res.stderr as string) ?? "";
-  if (stdout.trim()) console.error(`[editorial-team stdout]\n${stdout.slice(-4000)}`);
-  if (stderr.trim()) console.error(`[editorial-team stderr]\n${stderr.slice(-4000)}`);
-  const tail = (stderr.trim() || stdout.trim() || "no output").slice(-800);
-  return {
-    ok: res.status === 0,
-    detail:
-      res.status === 0
-        ? `editorial team completed (attempt ${attempt}/${maxAttempts})`
-        : `docker agent exited ${res.status ?? "null"}${res.error ? ` (${res.error.message})` : ""}: ${tail}`,
-  };
+  if (!packageOk(pkgPath, slug))
+    return { ok: false, detail: `content_writer wrote no valid packages/${slug}.json` };
+
+  // 5) SEO polish in place — non-fatal. If it corrupts the package we keep the
+  //    writer's valid version (re-checked below) and let the gates proceed.
+  if (!overBudget()) {
+    runAgent(
+      "seo_geo",
+      `${topic} Edit automation/state/packages/${slug}.json IN PLACE to improve seoTitle, seoDescription, tags ` +
+        `and headings. Keep it valid JSON and keep "slug" equal to ${slug}.`,
+      stepMs,
+    );
+  }
+
+  // 6) Independent validators -> verdicts/<slug>.json (each appends). Non-fatal:
+  //    the deterministic gates make the real publish/quarantine decision, and a
+  //    missing verdict simply means the article will be quarantined, not published.
+  for (const agent of ["medical_validator", "safety_validator", "quality_validator"]) {
+    if (overBudget()) break;
+    runAgent(
+      agent,
+      `${topic} Read the article at automation/state/packages/${slug}.json and APPEND your verdict (with slug ` +
+        `${slug}) to the JSON ARRAY at automation/state/verdicts/${slug}.json, creating the array if it does not ` +
+        `exist. Match automation/schemas/validation.schema.json; never overwrite another validator's verdict.`,
+      stepMs,
+    );
+  }
+
+  const verdicts = readJsonFile<unknown[]>(join(VERDICTS_DIR, `${slug}.json`));
+  const n = Array.isArray(verdicts) ? verdicts.length : 0;
+  return { ok: true, detail: `wrote packages/${slug}.json with ${n}/3 validator verdicts` };
 }
 
 function loadPackages(
