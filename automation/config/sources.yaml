@@ -6,26 +6,27 @@
 
 # --- Trend / demand signals (NOT medical evidence) --------------------------
 trends:
+  # Keep discover-trends.ts FEEDS in sync with this list. These are demand
+  # signals only — citations come from `authoritative_hosts` below. The former
+  # WHO/CDC/NHS/MedlinePlus news feeds were dropped: all were dead or frozen
+  # (WHO stuck in 2020, NHS → 410, MedlinePlus → 404, CDC → empty), which
+  # starved the pipeline. Replaced with live, standard-RSS health feeds.
   - id: google-trends-india
     type: rss
     url: "https://trends.google.com/trending/rss?geo=IN"
     note: "Daily trending searches, India. Trend signal only."
-  - id: google-trends-global
+  - id: bbc-health
     type: rss
-    url: "https://trends.google.com/trending/rss?geo=US"
-    note: "Fallback global trending searches."
-  - id: who-news
+    url: "https://feeds.bbci.co.uk/news/health/rss.xml"
+    note: "BBC Health news. Trend signal only."
+  - id: sciencedaily-health
     type: rss
-    url: "https://www.who.int/rss-feeds/news-english.xml"
-  - id: cdc-newsroom
+    url: "https://www.sciencedaily.com/rss/health_medicine.xml"
+    note: "ScienceDaily Health & Medicine. Trend signal only."
+  - id: nyt-health
     type: rss
-    url: "https://tools.cdc.gov/api/v2/resources/media/404952.rss"
-  - id: nhs-news
-    type: rss
-    url: "https://www.nhs.uk/news/feed/"
-  - id: medlineplus-updates
-    type: rss
-    url: "https://medlineplus.gov/feeds/whatsnew_en.xml"
+    url: "https://rss.nytimes.com/services/xml/rss/nyt/Health.xml"
+    note: "NYT Health. Trend signal only."
 
 # --- Authoritative medical evidence sources ---------------------------------
 # verify-sources.ts only accepts reference URLs whose host matches this list.
