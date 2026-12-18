@@ -165,11 +165,25 @@ function packageOk(path: string, slug: string): boolean {
  * Agent's loop-detector can exit non-zero AFTER an agent has already written its
  * file, and a deterministic re-check must not discard that work. stdout/stderr
  * stream straight to the CI log so a real failure is still visible.
+ *
+ * Safety mode: `restricted` auto-approves "safe" calls (read/write files) and
+ * DENIES the rest — which includes `fetch`, since the headless classifier can't
+ * ask a human. Agents that must reach the network (research/validation against
+ * live authoritative sources) therefore run `autonomous`. That is safe here
+ * because capability is gated by the agent's toolsets + the permissions list,
+ * not the safety mode: no agent has a shell toolset, `fetch` is restricted to
+ * the authoritative allow-listed domains by the toolset, writes are confined to
+ * automation/state/**, and the deny-list blocks content/src/public/shell/git.
  */
-function runAgent(agentName: string, prompt: string, timeoutMs: number): void {
+function runAgent(
+  agentName: string,
+  prompt: string,
+  timeoutMs: number,
+  safety: "restricted" | "autonomous" = "restricted",
+): void {
   spawnSync(
     "docker",
-    ["agent", "run", AGENT_FILE, "--agent", agentName, "--exec", "--safety", "restricted", prompt],
+    ["agent", "run", AGENT_FILE, "--agent", agentName, "--exec", "--safety", safety, prompt],
     {
       cwd: REPO_ROOT,
       timeout: timeoutMs,
@@ -231,8 +245,10 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
     "medical_research",
     `${topic} Research it using ONLY authoritative sources and WRITE the evidence dossier to ` +
       `automation/state/evidence/${slug}.json (schema automation/schemas/evidence.schema.json, >= 2 ` +
-      `independent sources). Use exactly this slug for the filename; never a title-based name.`,
+      `independent sources). Fetch and read the ACTUAL source pages; do not rely on memory. Use exactly ` +
+      `this slug for the filename; never a title-based name.`,
     stepMs,
+    "autonomous", // needs network fetch to authoritative sources
   );
   if (!readJsonFile(join(EVIDENCE_DIR, `${slug}.json`)))
     return { ok: false, detail: `medical_research wrote no evidence/${slug}.json` };
@@ -266,14 +282,20 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   // 6) Independent validators -> verdicts/<slug>.json (each appends). Non-fatal:
   //    the deterministic gates make the real publish/quarantine decision, and a
   //    missing verdict simply means the article will be quarantined, not published.
-  for (const agent of ["medical_validator", "safety_validator", "quality_validator"]) {
+  const validators: Array<{ name: string; safety: "restricted" | "autonomous" }> = [
+    { name: "medical_validator", safety: "autonomous" }, // re-checks claims against live sources
+    { name: "safety_validator", safety: "restricted" },
+    { name: "quality_validator", safety: "restricted" },
+  ];
+  for (const v of validators) {
     if (overBudget()) break;
     runAgent(
-      agent,
+      v.name,
       `${topic} Read the article at automation/state/packages/${slug}.json and APPEND your verdict (with slug ` +
         `${slug}) to the JSON ARRAY at automation/state/verdicts/${slug}.json, creating the array if it does not ` +
         `exist. Match automation/schemas/validation.schema.json; never overwrite another validator's verdict.`,
       stepMs,
+      v.safety,
     );
   }
 
