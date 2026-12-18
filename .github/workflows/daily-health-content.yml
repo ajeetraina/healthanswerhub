@@ -1,10 +1,16 @@
 name: Daily Health Content Publishing
 
-# Runs at 09:00 IST (03:30 UTC) daily. Scheduled runs are DRY RUN ONLY — they
-# research, validate and upload a private report artifact but write no content
-# and open no PR. Live publication is opt-in via a manual run with dry_run=false
-# (publish_mode: pr opens a PR for human review; no auto-merge). This matches the
-# issue's "default to dry run until owner approves publication policy".
+# Runs at 09:00 IST (03:30 UTC) daily. Scheduled runs now PUBLISH LIVE: they
+# research, validate, and (for LOW-risk articles that pass every gate) open a PR
+# and auto-merge it to main so the post goes live with no manual step. The PR is
+# kept as an audit trail; HIGH/MEDIUM-risk drafts are still quarantined, never
+# published. A manual run can still be forced to dry-run via dry_run=true.
+# Owner approved live auto-publish on 2026-12-18 (supersedes the earlier
+# "default to dry run until owner approves" policy).
+#
+# Deploy: a GITHUB_TOKEN push/merge does NOT trigger deploy.yml's push event, so
+# deploy.yml also listens for this workflow's completion (workflow_run) and
+# rebuilds main. See .github/workflows/deploy.yml.
 on:
   schedule:
     - cron: "30 3 * * *"
@@ -13,7 +19,7 @@ on:
       dry_run:
         description: "Dry run (no writes, no publish)"
         type: boolean
-        default: true
+        default: false
       publish_mode:
         description: "How approved LOW-risk articles are published"
         type: choice
@@ -122,9 +128,9 @@ jobs:
       - name: Run editorial team + gates (dry run unless explicitly publishing)
         id: pipeline
         env:
-          # Scheduled runs are ALWAYS dry run. Live publish is opt-in via a
-          # manual run with dry_run=false.
-          DRY_RUN: ${{ github.event_name == 'schedule' && 'true' || inputs.dry_run }}
+          # Scheduled runs publish live. A manual run honours its dry_run input
+          # (default false), so dry_run=true still gives a safe no-write preview.
+          DRY_RUN: ${{ github.event_name == 'schedule' && 'false' || inputs.dry_run }}
         run: |
           if [ "${DRY_RUN}" = "false" ]; then
             bun automation/scripts/run-pipeline.ts --live
@@ -133,9 +139,9 @@ jobs:
           fi
 
       - name: Publish results
-        # Publish ONLY on an explicit manual run that opts into live. Scheduled
-        # runs never publish — they upload a report artifact for owner review.
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run == false }}
+        # Publish on scheduled runs, and on manual runs that opt into live
+        # (dry_run=false). Dry runs only upload the report artifact for review.
+        if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) }}
         env:
           GH_TOKEN: ${{ github.token }}
           PUBLISH_MODE: ${{ inputs.publish_mode || 'pr' }}
@@ -147,7 +153,8 @@ jobs:
           git config user.name "healthanswerhub-bot"
           git config user.email "bot@healthanswerhub.com"
           # NOTE: pushes made with GITHUB_TOKEN do not trigger other workflows.
-          # The Lovable/Cloudflare deploy runs on push to the connected branch.
+          # deploy.yml listens for this workflow's completion (workflow_run) and
+          # rebuilds main, so the merge below still ships to Cloudflare.
           if [ "${PUBLISH_MODE}" = "direct" ]; then
             git add content public src/generated
             git commit -m "Auto-publish daily health content (${DATE})"
@@ -158,8 +165,14 @@ jobs:
             git add content public src/generated
             git commit -m "Auto-publish daily health content (${DATE})"
             git push origin "${BRANCH}"
-            gh pr create --title "Daily health content (${DATE})" \
-              --body-file automation/state/report-${DATE}.md --base main --head "${BRANCH}" || true
+            PR_URL=$(gh pr create --title "Daily health content (${DATE})" \
+              --body-file automation/state/report-${DATE}.md --base main --head "${BRANCH}")
+            echo "Opened ${PR_URL}"
+            # Every gate (deterministic-checks job + pipeline gates) has already
+            # passed to reach this step, so auto-merge now. The PR remains as an
+            # audit trail. Native auto-merge is disabled on the repo, so merge
+            # directly; deploy is handled by deploy.yml's workflow_run trigger.
+            gh pr merge --squash --delete-branch "${PR_URL}"
           fi
 
       - name: Upload audit artifacts
