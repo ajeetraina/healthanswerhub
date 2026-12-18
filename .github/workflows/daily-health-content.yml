@@ -74,7 +74,11 @@ jobs:
   generate-and-publish:
     needs: deterministic-checks
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # The editorial agent researches + writes up to 3 full articles serially, so
+    # the single attempt (AGENT_MAX_ATTEMPTS=1, AGENT_TIMEOUT_MS=45m) must fit
+    # inside the job with headroom for install/build/publish. 55m > 45m so even a
+    # timed-out attempt returns and prints its transcript before the cap.
+    timeout-minutes: 55
     permissions:
       contents: write
       pull-requests: write
@@ -87,7 +91,12 @@ jobs:
       # (the driver fails closed before invoking the model if exceeded).
       OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
       OPENAI_MAX_USD: ${{ vars.OPENAI_MAX_USD }}
-      AGENT_TIMEOUT_MS: ${{ vars.AGENT_TIMEOUT_MS }}
+      # Agent run budget. Up to 3 researched+written articles on a serialized
+      # model needs more than the 25m default, so default to 45m here. One
+      # attempt only: a retry would double the wall-clock past the job cap, and
+      # a true transient spawn error is rare enough to just fail the run.
+      AGENT_TIMEOUT_MS: ${{ vars.AGENT_TIMEOUT_MS || '2700000' }}
+      AGENT_MAX_ATTEMPTS: ${{ vars.AGENT_MAX_ATTEMPTS || '1' }}
       # Read-only analytics (optional). Missing ones are reported as gaps, never faked.
       CF_ANALYTICS_API_TOKEN: ${{ secrets.CF_ANALYTICS_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
