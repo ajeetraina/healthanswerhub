@@ -282,21 +282,27 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   //    one targeted retry so the writer can self-correct.
   const pkgPath = join(PACKAGES_DIR, `${slug}.json`);
   let issues = "unwritten";
-  for (let attempt = 1; attempt <= 2 && issues && !overBudget(); attempt++) {
-    const fixup = attempt === 1 ? "" : ` Your previous attempt FAILED validation — fix every one: ${issues}.`;
+  for (let attempt = 1; attempt <= 3 && issues && !overBudget(); attempt++) {
+    const fixup = attempt === 1 ? "" : ` Your previous attempt FAILED schema validation — fix EVERY one: ${issues}.`;
     runAgent(
       "content_writer",
-      `${topic} Read the evidence at automation/state/evidence/${slug}.json and WRITE the COMPLETE article ` +
-        `package to automation/state/packages/${slug}.json. Requirements (article.schema.json): slug exactly ` +
-        `"${slug}"; description 40-300 chars; at least 3 tags; a Markdown body of at least 1200 characters; at ` +
-        `least ${LIMITS.minReferences} references; a claimToSource array mapping each key claim to an https:// ` +
-        `source URL; seoTitle 10-70 chars; seoDescription 40-160 chars; a featuredImageAlt.${fixup} ` +
-        `Never use a title-based filename.`,
+      `${topic} Read the evidence at automation/state/evidence/${slug}.json and WRITE the COMPLETE article JSON ` +
+        `package to automation/state/packages/${slug}.json. It MUST parse against article.schema.json with these ` +
+        `EXACT field names:\n` +
+        `- "slug": exactly "${slug}"\n` +
+        `- "title": 10-120 chars; "description": 40-300 chars; "category": a short lowercase category slug\n` +
+        `- "tags": array of 3-10 short strings\n` +
+        `- "body": CLEAN Markdown prose of at least 1200 characters — NO HTML, no <!DOCTYPE>, no angle-bracket tags\n` +
+        `- "references": array of at least ${LIMITS.minReferences} objects, each EXACTLY ` +
+        `{"title": "...", "url": "https://...", "date": "YYYY-MM-DD"}\n` +
+        `- "claimToSource": array of at least 1 object, each EXACTLY {"claim": "...", "sourceUrl": "https://..."}\n` +
+        `- "seoTitle": 10-70 chars; "seoDescription": 40-160 chars; "featuredImageAlt": at least 10 chars\n` +
+        `Use only https URLs that appear in the evidence dossier.${fixup} Never use a title-based filename.`,
       stepMs,
     );
     const norm = normalizePackage(pkgPath, slug);
     issues = norm ? schemaIssues(norm) : "no package file was written";
-    if (issues) console.error(`[driver] packages/${slug}.json invalid (attempt ${attempt}): ${issues}`);
+    if (issues) console.error(`[driver] packages/${slug}.json invalid (attempt ${attempt}/3): ${issues}`);
   }
   if (issues) return { ok: false, detail: `content_writer package invalid: ${issues}` };
 
