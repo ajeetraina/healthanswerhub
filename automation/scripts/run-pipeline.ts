@@ -41,10 +41,12 @@ import {
   type ArticlePackage,
   type Verdict,
 } from "./validate-article";
+import { faqItems } from "../../src/lib/faq";
 import { writeReport, type RunState } from "./generate-report";
 import {
   agentTimeoutMs,
   AUTOMATION_DIR,
+  CATEGORIES,
   estimateRunCostUsd,
   LIMITS,
   maxRunUsd,
@@ -180,6 +182,30 @@ function schemaIssues(pkg: unknown): string {
 }
 
 /**
+ * Content-quality issues the Zod schema can't express but the publish gates
+ * enforce (word count, known category, required sections, FAQ). Mirrors the
+ * checks in validate-article so the writer gets the same feedback the gate will
+ * apply, and self-corrects before we reach the gate. "" means content is OK.
+ */
+function contentIssues(pkg: Record<string, unknown>): string {
+  const body = typeof pkg.body === "string" ? pkg.body : "";
+  const problems: string[] = [];
+  const words = body.trim().split(/\s+/).filter(Boolean).length;
+  if (words < LIMITS.minWords) problems.push(`body has ${words} words (need >= ${LIMITS.minWords})`);
+  if (!CATEGORIES.includes(pkg.category as string))
+    problems.push(`category "${pkg.category}" must be one of ${CATEGORIES.join(", ")}`);
+  if (!/^##\s+when to see a doctor/im.test(body))
+    problems.push('missing a "## When to see a doctor" section');
+  const faqs = faqItems(body);
+  if (!(faqs.length >= 1 && faqs.every((f) => f.answer.length > 0)))
+    problems.push('missing a parseable "## Frequently asked questions" section (### question + answer)');
+  const firstPara = body.split(/\n\s*\n/).find((p) => p.trim() && !p.trim().startsWith("#")) ?? "";
+  if (firstPara.trim().length < 80)
+    problems.push("opening must be a plain-text direct-answer paragraph of >= 80 chars (not a heading)");
+  return problems.join("; ");
+}
+
+/**
  * Bounded invocation of ONE named agent from the team file. We invoke each agent
  * directly (`--agent <name>`) instead of the root orchestrator, because the
  * model-driven orchestrator reliably falls into degenerate transfer_task/think
@@ -287,21 +313,28 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
     runAgent(
       "content_writer",
       `${topic} Read the evidence at automation/state/evidence/${slug}.json and WRITE the COMPLETE article JSON ` +
-        `package to automation/state/packages/${slug}.json. It MUST parse against article.schema.json with these ` +
-        `EXACT field names:\n` +
+        `package to automation/state/packages/${slug}.json. It MUST pass every publication gate:\n` +
         `- "slug": exactly "${slug}"\n` +
-        `- "title": 10-120 chars; "description": 40-300 chars; "category": a short lowercase category slug\n` +
-        `- "tags": array of 3-10 short strings\n` +
-        `- "body": CLEAN Markdown prose of at least 1200 characters — NO HTML, no <!DOCTYPE>, no angle-bracket tags\n` +
+        `- "category": EXACTLY one of ${CATEGORIES.join(", ")} (pick the best fit)\n` +
+        `- "title": 10-120 chars; "description": 40-300 chars; "tags": array of 3-10 short strings\n` +
+        `- "body": CLEAN Markdown prose of AT LEAST ${LIMITS.minWords} WORDS (not characters) — no HTML, no ` +
+        `<!DOCTYPE>, no angle-bracket tags. It MUST contain, in order: (1) an opening direct-answer paragraph of ` +
+        `at least 80 characters that is plain text (NOT a heading); (2) substantive "## ..." sections explaining ` +
+        `the topic, causes/risks and prevention/self-care; (3) a "## When to see a doctor" section; (4) a ` +
+        `"## Frequently asked questions" section with at least 3 questions, each written as a "### <question>" ` +
+        `heading followed by a one-paragraph answer.\n` +
         `- "references": array of at least ${LIMITS.minReferences} objects, each EXACTLY ` +
         `{"title": "...", "url": "https://...", "date": "YYYY-MM-DD"}\n` +
-        `- "claimToSource": array of at least 1 object, each EXACTLY {"claim": "...", "sourceUrl": "https://..."}\n` +
+        `- "claimToSource": array of at least 1 object, each EXACTLY {"claim": "...", "sourceUrl": "https://..."}; ` +
+        `every sourceUrl MUST be one of the "references" URLs verbatim\n` +
         `- "seoTitle": 10-70 chars; "seoDescription": 40-160 chars; "featuredImageAlt": at least 10 chars\n` +
         `Use only https URLs that appear in the evidence dossier.${fixup} Never use a title-based filename.`,
       stepMs,
     );
     const norm = normalizePackage(pkgPath, slug);
-    issues = norm ? schemaIssues(norm) : "no package file was written";
+    issues = norm
+      ? [schemaIssues(norm), contentIssues(norm)].filter(Boolean).join("; ")
+      : "no package file was written";
     if (issues) console.error(`[driver] packages/${slug}.json invalid (attempt ${attempt}/3): ${issues}`);
   }
   if (issues) return { ok: false, detail: `content_writer package invalid: ${issues}` };
@@ -337,7 +370,10 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
       v.name,
       `${topic} Read the article at automation/state/packages/${slug}.json and APPEND your verdict (with slug ` +
         `${slug}) to the JSON ARRAY at automation/state/verdicts/${slug}.json, creating the array if it does not ` +
-        `exist. Match automation/schemas/validation.schema.json; never overwrite another validator's verdict.`,
+        `exist. Match automation/schemas/validation.schema.json; never overwrite another validator's verdict. ` +
+        `Set verdict:"pass" when your checks clear; this is general, non-personalized educational content, so set ` +
+        `riskLevel:"LOW" unless it truly gives individual diagnosis/dosing or other higher-risk advice. Use ` +
+        `"revise" for fixable issues, "quarantine" only if it genuinely needs clinical review, "reject" only if unsafe.`,
       stepMs,
       v.safety,
     );
