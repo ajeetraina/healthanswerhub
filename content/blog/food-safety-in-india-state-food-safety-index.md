@@ -59,11 +59,11 @@ The WHO's "Five keys to safer food" are a simple guide for any kitchen:
 4. **Keep food at safe temperatures.** Do not leave cooked food at room temperature for more than about two hours. Refrigerate leftovers promptly.
 5. **Use safe water and raw materials.** Use safe drinking water, wash fruit and vegetables, and avoid food past its use-by date.
 
-When buying packaged food in India, look for the FSSAI licence or registration number on the pack, check the use-by date, and avoid packs that are swollen, leaking or damaged. The same label also shows salt and sugar; our guide to [hidden sugar on food labels](/blog/hidden-sugar-how-to-count-teaspoons-on-food-labels/) explains how to read it. You can raise food safety complaints with FSSAI through its Food Safety Connect app or website.
+When buying packaged food in India, look for the FSSAI licence or registration number on the pack, check the use-by date, and avoid packs that are swollen, leaking or damaged. The same label also shows [salt](/blog/who-salt-intake-guidelines-and-blood-pressure/) and sugar; our guide to [hidden sugar on food labels](/blog/hidden-sugar-how-to-count-teaspoons-on-food-labels/) explains how to read it. You can raise food safety complaints with FSSAI through its Food Safety Connect app or website.
 
 ## When to see a doctor
 
-Most mild food poisoning gets better on its own with rest and plenty of fluids. See a doctor promptly if you have blood in your stool or vomit, a high fever, signs of dehydration (very little urine, dizziness, a dry mouth), diarrhoea lasting more than a few days, or if the person unwell is a baby, a young child, an older adult, pregnant, or has a weak immune system.
+Most mild food poisoning gets better on its own with rest and plenty of fluids. See a doctor promptly if you have blood in your stool or vomit, a high fever, signs of dehydration (very little urine, dizziness, a dry mouth), diarrhoea lasting more than a few days, or if the person unwell is a baby, a young child, an older adult, pregnant, or has a weak immune system or a long-term condition such as [diabetes](/blog/type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options/).
 
 ## Frequently asked questions
 
