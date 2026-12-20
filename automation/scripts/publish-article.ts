@@ -1,7 +1,7 @@
 /**
  * Agent 11 — Publisher (deterministic, trusted). The ONLY component that writes
  * to the content store or triggers the build. It:
- *   1. RE-validates the package (any modification must re-pass all gates).
+ *   1. RE-validates the package (only build-critical gates block; see validate-article).
  *   2. Resolves + writes the featured image (licensed/approved/generated).
  *   3. Writes content/blog/<slug>.md and upserts the record in
  *      content/editorial-drafts.json with status "published".
@@ -21,7 +21,12 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import type { Article } from "../../src/lib/publication";
 import { resolveFeaturedImage } from "./featured-image";
-import { validateArticle, type ArticlePackage, type Verdict } from "./validate-article";
+import {
+  coercePackage,
+  validateArticle,
+  type ArticlePackage,
+  type Verdict,
+} from "./validate-article";
 import { ORIGIN, PATHS, REPO_ROOT, today } from "./policy";
 
 export type PublishResult = {
@@ -70,6 +75,8 @@ export async function publishArticle(
   opts: { live?: boolean; net?: boolean } = {},
 ): Promise<PublishResult> {
   const live = opts.live ?? false;
+  // Publish exactly what the gate evaluated (with auto-repaired fields).
+  pkg = coercePackage(pkg) as ArticlePackage;
   const url = `${ORIGIN}/blog/${pkg.slug}/`;
   const base = { slug: pkg.slug, dryRun: !live, url };
 

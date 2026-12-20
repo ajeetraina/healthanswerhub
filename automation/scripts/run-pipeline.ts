@@ -37,6 +37,7 @@ import { collectAnalytics, writeSnapshot } from "../analytics/collect";
 import { publishArticle } from "./publish-article";
 import {
   articlePackageSchema,
+  coercePackage,
   validateArticle,
   type ArticlePackage,
   type Verdict,
@@ -130,7 +131,12 @@ function purgeStaleArtifacts(): void {
 }
 
 /** A single candidate topic from trend_discovery (topic.schema.json subset we read). */
-type Candidate = { title?: string; category?: string; medicalRisk?: string; primaryKeyword?: string };
+type Candidate = {
+  title?: string;
+  category?: string;
+  medicalRisk?: string;
+  primaryKeyword?: string;
+};
 
 /** Safe JSON read: returns null if the file is missing or unparseable. */
 function readJsonFile<T>(path: string): T | null {
@@ -163,10 +169,17 @@ function riskRank(r?: string): number {
  * the model has gotten wrong), so we never trust the model's slug field. Returns
  * the normalized object, or null if there is no parseable file to normalize.
  */
-function normalizePackage(path: string, slug: string): Record<string, unknown> | null {
-  const pkg = readJsonFile<Record<string, unknown>>(path);
-  if (!pkg || typeof pkg !== "object") return null;
+function normalizePackage(
+  path: string,
+  slug: string,
+  category?: string,
+): Record<string, unknown> | null {
+  const raw = readJsonFile<Record<string, unknown>>(path);
+  if (!raw || typeof raw !== "object") return null;
+  const pkg = coercePackage(raw) as Record<string, unknown>;
   pkg.slug = slug;
+  // The driver also owns the category: an unknown one would break routing.
+  if (category && !CATEGORIES.includes(pkg.category as string)) pkg.category = category;
   try {
     writeFileSync(path, JSON.stringify(pkg, null, 2));
   } catch {
@@ -178,7 +191,9 @@ function normalizePackage(path: string, slug: string): Record<string, unknown> |
 /** Zod issues for a package as a short "path: message; ..." string, or "" if valid. */
 function schemaIssues(pkg: unknown): string {
   const parsed = articlePackageSchema.safeParse(pkg);
-  return parsed.success ? "" : parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
+  return parsed.success
+    ? ""
+    : parsed.error.issues.map((i) => `${i.path.join(".")}: ${i.message}`).join("; ");
 }
 
 /**
@@ -191,17 +206,22 @@ function contentIssues(pkg: Record<string, unknown>): string {
   const body = typeof pkg.body === "string" ? pkg.body : "";
   const problems: string[] = [];
   const words = body.trim().split(/\s+/).filter(Boolean).length;
-  if (words < LIMITS.minWords) problems.push(`body has ${words} words (need >= ${LIMITS.minWords})`);
+  if (words < LIMITS.minWords)
+    problems.push(`body has ${words} words (need >= ${LIMITS.minWords})`);
   if (!CATEGORIES.includes(pkg.category as string))
     problems.push(`category "${pkg.category}" must be one of ${CATEGORIES.join(", ")}`);
   if (!/^##\s+when to see a doctor/im.test(body))
     problems.push('missing a "## When to see a doctor" section');
   const faqs = faqItems(body);
   if (!(faqs.length >= 1 && faqs.every((f) => f.answer.length > 0)))
-    problems.push('missing a parseable "## Frequently asked questions" section (### question + answer)');
+    problems.push(
+      'missing a parseable "## Frequently asked questions" section (### question + answer)',
+    );
   const firstPara = body.split(/\n\s*\n/).find((p) => p.trim() && !p.trim().startsWith("#")) ?? "";
   if (firstPara.trim().length < 80)
-    problems.push("opening must be a plain-text direct-answer paragraph of >= 80 chars (not a heading)");
+    problems.push(
+      "opening must be a plain-text direct-answer paragraph of >= 80 chars (not a heading)",
+    );
   return problems.join("; ");
 }
 
@@ -271,7 +291,7 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
     "Read automation/state/trend-signals.json for inspiration, then produce at least 8 candidate topics as a " +
       "JSON array (automation/schemas/topic.schema.json) and WRITE it to automation/state/candidate-topics.json.\n" +
       "STRICT rules:\n" +
-      "- EVERGREEN, patient-facing HEALTH EDUCATION topics (e.g. \"How to lower high blood pressure naturally\"), " +
+      '- EVERGREEN, patient-facing HEALTH EDUCATION topics (e.g. "How to lower high blood pressure naturally"), ' +
       "NOT news headlines and NOT stories about a specific person, event or organisation. Turn a trending signal " +
       "into the general educational question behind it.\n" +
       `- Each topic's "category" MUST be EXACTLY one of: ${CATEGORIES.join(", ")}. Map it to the best fit.\n` +
@@ -292,13 +312,12 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   const chosen = [...candidates]
     .filter((c) => c.title && toSlug(c.title))
     .filter((c) => CATEGORIES.includes((c.category ?? "") as string))
-    .filter((c) => riskRank(c.medicalRisk) < 2) // exclude HIGH-risk topics up front
     .sort((a, b) => riskRank(a.medicalRisk) - riskRank(b.medicalRisk))
     .find((c) => !existing.has(toSlug(c.title as string)));
   if (!chosen)
     return {
       ok: false,
-      detail: "no fresh candidate with a valid site category and low/medium risk was produced",
+      detail: "no fresh candidate with a valid site category was produced",
     };
   const slug = toSlug(chosen.title as string);
   const category = chosen.category as string;
@@ -322,17 +341,28 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
       stepMs,
       "autonomous", // needs network fetch to authoritative sources
     );
-    if (!readJsonFile(evPath)) console.error(`[driver] medical_research attempt ${attempt}/2 wrote no evidence`);
+    if (!readJsonFile(evPath))
+      console.error(`[driver] medical_research attempt ${attempt}/2 wrote no evidence`);
   }
   if (!readJsonFile(evPath))
-    return { ok: false, detail: `medical_research wrote no evidence/${slug}.json (sources unreachable?)` };
+    return {
+      ok: false,
+      detail: `medical_research wrote no evidence/${slug}.json (sources unreachable?)`,
+    };
 
   // 4) Write -> packages/<slug>.json. The driver owns the slug and validates the
   //    package against the schema itself, feeding the precise Zod errors back for
   //    one targeted retry so the writer can self-correct.
+  // Only SCHEMA problems (unparseable/missing fields) block; content-quality
+  // shortfalls (e.g. under the word target) get one retry, then publish as-is.
   const pkgPath = join(PACKAGES_DIR, `${slug}.json`);
   let issues = "unwritten";
-  for (let attempt = 1; attempt <= 3 && issues && !overBudget(); attempt++) {
+  let blocking = "unwritten";
+  for (
+    let attempt = 1;
+    attempt <= 3 && (blocking || (issues && attempt <= 2)) && !overBudget();
+    attempt++
+  ) {
     const fixup =
       attempt === 1
         ? ""
@@ -360,13 +390,14 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
         `Use only https URLs that appear in the evidence dossier.${fixup} Never use a title-based filename.`,
       stepMs,
     );
-    const norm = normalizePackage(pkgPath, slug);
-    issues = norm
-      ? [schemaIssues(norm), contentIssues(norm)].filter(Boolean).join("; ")
-      : "no package file was written";
-    if (issues) console.error(`[driver] packages/${slug}.json invalid (attempt ${attempt}/3): ${issues}`);
+    const norm = normalizePackage(pkgPath, slug, category);
+    blocking = norm ? schemaIssues(norm) : "no package file was written";
+    issues = norm ? [blocking, contentIssues(norm)].filter(Boolean).join("; ") : blocking;
+    if (issues)
+      console.error(`[driver] packages/${slug}.json issues (attempt ${attempt}): ${issues}`);
   }
-  if (issues) return { ok: false, detail: `content_writer package invalid: ${issues}` };
+  if (blocking) return { ok: false, detail: `content_writer package unusable: ${blocking}` };
+  if (issues) console.error(`[driver] publishing despite advisory issues: ${issues}`);
 
   // 5) SEO polish in place — non-fatal. Snapshot the valid package first and
   //    revert if SEO corrupts the schema, so a valid package always survives.
@@ -378,39 +409,22 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
         `and headings. Keep it valid JSON and keep "slug" equal to ${slug}.`,
       stepMs,
     );
-    const after = normalizePackage(pkgPath, slug);
+    const after = normalizePackage(pkgPath, slug, category);
     if (!after || schemaIssues(after)) {
       writeFileSync(pkgPath, good);
-      console.error(`[driver] seo_geo produced an invalid package; reverted to the pre-SEO version`);
+      console.error(
+        `[driver] seo_geo produced an invalid package; reverted to the pre-SEO version`,
+      );
     }
   }
 
-  // 6) Independent validators -> verdicts/<slug>.json (each appends). Non-fatal:
-  //    the deterministic gates make the real publish/quarantine decision, and a
-  //    missing verdict simply means the article will be quarantined, not published.
-  const validators: Array<{ name: string; safety: "restricted" | "autonomous" }> = [
-    { name: "medical_validator", safety: "autonomous" }, // re-checks claims against live sources
-    { name: "safety_validator", safety: "restricted" },
-    { name: "quality_validator", safety: "restricted" },
-  ];
-  for (const v of validators) {
-    if (overBudget()) break;
-    runAgent(
-      v.name,
-      `${topic} Read the article at automation/state/packages/${slug}.json and APPEND your verdict (with slug ` +
-        `${slug}) to the JSON ARRAY at automation/state/verdicts/${slug}.json, creating the array if it does not ` +
-        `exist. Match automation/schemas/validation.schema.json; never overwrite another validator's verdict. ` +
-        `Set verdict:"pass" when your checks clear; this is general, non-personalized educational content, so set ` +
-        `riskLevel:"LOW" unless it truly gives individual diagnosis/dosing or other higher-risk advice. Use ` +
-        `"revise" for fixable issues, "quarantine" only if it genuinely needs clinical review, "reject" only if unsafe.`,
-      stepMs,
-      v.safety,
-    );
-  }
+  // 6) Independent validator agents were removed (owner decision 2026-12-20):
+  //    their verdicts no longer gate publishing, so running them only cost time
+  //    and model spend. Verdict files, if any, are still reported as advisory.
 
   const verdicts = readJsonFile<unknown[]>(join(VERDICTS_DIR, `${slug}.json`));
   const n = Array.isArray(verdicts) ? verdicts.length : 0;
-  return { ok: true, detail: `wrote packages/${slug}.json with ${n}/3 validator verdicts` };
+  return { ok: true, detail: `wrote packages/${slug}.json (${n} advisory verdicts)` };
 }
 
 function loadPackages(
