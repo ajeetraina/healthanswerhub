@@ -23,8 +23,8 @@ on:
       publish_mode:
         description: "How approved LOW-risk articles are published"
         type: choice
-        options: [direct, pr]
-        default: direct
+        options: [pr, direct]
+        default: pr
 
 permissions:
   contents: read
@@ -153,10 +153,10 @@ jobs:
         if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.dry_run == false) }}
         env:
           GH_TOKEN: ${{ github.token }}
-          # Default is a direct push to main: the repo does not allow GitHub
-          # Actions to create PRs ("createPullRequest" is forbidden), so "pr"
-          # mode fails at gh pr create. Use "pr" only if that setting is enabled.
-          PUBLISH_MODE: ${{ inputs.publish_mode || 'direct' }}
+          # Default opens a content PR and merges it (audit trail). Requires the
+          # repo setting "Allow GitHub Actions to create and approve pull
+          # requests" (enabled 2026-12-20). "direct" pushes straight to main.
+          PUBLISH_MODE: ${{ inputs.publish_mode || 'pr' }}
         run: |
           if [ -z "$(git status --porcelain content public src/generated)" ]; then
             echo "No published content changes this run."; exit 0
