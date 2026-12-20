@@ -2590,5 +2590,115 @@
     "canonicalUrl": "https://healthanswerhub.com/blog/the-risks-of-rapid-weight-loss/",
     "subcategory": "",
     "body": ""
+  },
+  {
+    "title": "Food Safety in India: What the State Food Safety Index Shows",
+    "slug": "food-safety-in-india-state-food-safety-index",
+    "description": "What FSSAI's State Food Safety Index measures, how states scored in the latest edition, and simple steps to keep food safe at home.",
+    "category": "nutrition",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-20",
+    "updatedDate": "2026-12-20",
+    "featuredImage": "/images/food-safety-in-india-state-food-safety-index.webp",
+    "featuredImageAlt": "Shield with a tick representing food safety in India",
+    "references": [
+      {
+        "title": "State Food Safety Index 2023-24 (6th edition) — FSSAI",
+        "url": "https://www.fssai.gov.in/upload/uploadfiles/files/Write%20up%20on%20SFSI%20Report%202023-24.pdf",
+        "date": "2024"
+      },
+      {
+        "title": "State Food Safety Index (SFSI) — FSSAI",
+        "url": "https://fssai.gov.in/cms/foodsafetyindex.php",
+        "date": "2024"
+      },
+      {
+        "title": "Food safety fact sheet — World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/food-safety",
+        "date": "2026"
+      },
+      {
+        "title": "Five keys to safer food manual — World Health Organization",
+        "url": "https://www.who.int/publications/i/item/9789241594639",
+        "date": "2006"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 6,
+    "tags": [
+      "food safety",
+      "fssai",
+      "state food safety index",
+      "food hygiene",
+      "india"
+    ],
+    "relatedArticles": [
+      "is-all-processed-food-unhealthy"
+    ],
+    "seoTitle": "Food Safety in India: State Food Safety Index Scores Explained",
+    "seoDescription": "How FSSAI's State Food Safety Index works, the top-scoring states in 2023-24, and WHO's five keys to keeping food safe at home.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/food-safety-in-india-state-food-safety-index/",
+    "subcategory": "",
+    "body": ""
+  },
+  {
+    "title": "Is All Processed Food Unhealthy?",
+    "slug": "is-all-processed-food-unhealthy",
+    "description": "Food processing is a spectrum. Learn the difference between minimally processed and ultra-processed foods, and how to read labels.",
+    "category": "nutrition",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-20",
+    "updatedDate": "2026-12-20",
+    "featuredImage": "/images/is-all-processed-food-unhealthy.webp",
+    "featuredImageAlt": "Illustration of the food processing spectrum from fresh food to ultra-processed food",
+    "references": [
+      {
+        "title": "What are processed foods? — NHS",
+        "url": "https://www.nhs.uk/live-well/eat-well/how-to-eat-a-balanced-diet/what-are-processed-foods/",
+        "date": "2023"
+      },
+      {
+        "title": "Healthy diet fact sheet — World Health Organization",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/healthy-diet",
+        "date": "2026"
+      },
+      {
+        "title": "Ultra-processed foods — UK Government guidance",
+        "url": "https://www.gov.uk/government/publications/ultra-processed-foods/ultra-processed-foods",
+        "date": "2025"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 6,
+    "tags": [
+      "processed food",
+      "ultra-processed food",
+      "food labels",
+      "healthy eating",
+      "nutrition"
+    ],
+    "relatedArticles": [
+      "hidden-sugar-how-to-count-teaspoons-on-food-labels",
+      "who-recommended-daily-sugar-intake-guidelines"
+    ],
+    "seoTitle": "Is All Processed Food Unhealthy? Minimally vs Ultra-Processed",
+    "seoDescription": "Not all processed food is bad. See the processing spectrum, everyday examples, and how to read labels for salt, sugar and fat.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/is-all-processed-food-unhealthy/",
+    "subcategory": "",
+    "body": ""
   }
 ]
