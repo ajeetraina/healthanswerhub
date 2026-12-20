@@ -32,26 +32,36 @@ describe("publication gates — happy path", () => {
   });
 });
 
-describe("fail-closed: missing validators", () => {
-  it("does NOT publish when independent verdicts are absent", async () => {
+describe("advisory checks never block publishing", () => {
+  it("publishes when validator verdicts are absent, reporting them as advisory", async () => {
     const report = await validateArticle(pkg, [], { net: false });
-    expect(report.decision).not.toBe("publish");
-    const names = report.gates.filter((g) => !g.passed).map((g) => g.name);
-    expect(names).toContain("medical_evidence_pass");
-    expect(names).toContain("medical_safety_pass");
-    expect(names).toContain("quality_pass");
+    expect(report.decision).toBe("publish");
+    const failed = report.gates.filter((g) => !g.passed);
+    expect(failed.map((g) => g.name)).toContain("medical_safety_pass");
+    expect(failed.every((g) => !g.blocking)).toBe(true);
   });
 
-  it("quarantines MEDIUM/HIGH-risk content even when checks pass", async () => {
+  it("publishes HIGH-risk content (risk is reported, not enforced)", async () => {
     const risky = clone(verdicts);
     risky.find((v) => v.validator === "medical-safety")!.riskLevel = "HIGH";
     const report = await validateArticle(pkg, risky, { net: false });
-    expect(report.decision).toBe("quarantine");
+    expect(report.decision).toBe("publish");
+    expect(report.riskLevel).toBe("HIGH");
+  });
+
+  it("auto-repairs over-long SEO fields and missing alt text", async () => {
+    const sloppy = clone(pkg);
+    sloppy.seoTitle = "x".repeat(40) + " " + "y".repeat(60);
+    sloppy.seoDescription = "z ".repeat(120);
+    delete sloppy.featuredImageAlt;
+    const report = await validateArticle(sloppy, verdicts, { net: false });
+    expect(report.gates.find((g) => g.name === "schema_valid")!.passed).toBe(true);
+    expect(report.decision).toBe("publish");
   });
 });
 
 describe("rejection: unsupported claims / bad structure", () => {
-  it("rejects a body under the minimum word count", async () => {
+  it("publishes a body under the word target, flagging it as advisory", async () => {
     const short = clone(pkg);
     // >1200 chars (passes the schema's character minimum) but ~220 words,
     // so the word-count gate — not the schema — is what must catch it.
@@ -62,7 +72,7 @@ describe("rejection: unsupported claims / bad structure", () => {
       "\n\n## When to see a doctor\nSee a doctor if symptoms persist for a long time and do not improve.\n\n" +
       "## Frequently asked questions\n### Is this a question\nYes, this is a sufficiently long answer to the question.";
     const report = await validateArticle(short, verdicts, { net: false });
-    expect(report.decision).not.toBe("publish");
+    expect(report.decision).toBe("publish");
     expect(report.gates.find((g) => g.name === "min_word_count")!.passed).toBe(false);
   });
 
@@ -110,6 +120,7 @@ describe("duplicate detection", () => {
     dup.slug = inv.items[0].slug;
     const report = await validateArticle(dup, verdicts, { net: false });
     expect(report.gates.find((g) => g.name === "slug_unique")!.passed).toBe(false);
+    expect(report.decision).toBe("reject");
   });
 });
 
@@ -124,7 +135,7 @@ describe("source verification", () => {
     expect(isAuthoritativeUrl("http://www.who.int/news")).toBe(false); // not https
   });
 
-  it("fails the gate when a reference is from a non-authoritative host", async () => {
+  it("flags (but does not block) a reference from a non-authoritative host", async () => {
     const bad = clone(pkg);
     bad.references.push({
       title: "Some blog",
@@ -133,7 +144,8 @@ describe("source verification", () => {
     });
     const report = await validateArticle(bad, verdicts, { net: false });
     expect(report.gates.find((g) => g.name === "references_authoritative")!.passed).toBe(false);
-    expect(report.decision).not.toBe("publish");
+    // Source authority is advisory now; it is reported but does not block.
+    expect(report.decision).toBe("publish");
   });
 
   it("verifySources treats a non-authoritative reference as not ok (offline)", async () => {

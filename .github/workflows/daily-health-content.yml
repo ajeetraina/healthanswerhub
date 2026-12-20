@@ -177,8 +177,8 @@ jobs:
             PR_URL=$(gh pr create --title "Daily health content (${DATE})" \
               --body-file automation/state/report-${DATE}.md --base main --head "${BRANCH}")
             echo "Opened ${PR_URL}"
-            # Every gate (deterministic-checks job + pipeline gates) has already
-            # passed to reach this step, so auto-merge now. The PR remains as an
+            # Only build-critical checks block (owner decision 2026-12-20); the
+            # rest are advisory and listed in the report, so auto-merge now. The PR remains as an
             # audit trail. Native auto-merge is disabled on the repo, so merge
             # directly; deploy is handled by deploy.yml's workflow_run trigger.
             gh pr merge --squash --delete-branch "${PR_URL}"
