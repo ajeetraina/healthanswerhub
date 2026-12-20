@@ -1,6 +1,6 @@
 ## The Dangers of Rapid Weight Loss
 
-Rapid weight loss might seem appealing, especially when trying to achieve quick results, but it can pose several health risks. These include nutritional deficienciesal deficiencies, exercise, and other metabolic issues. Understanding these risks is crucial for anyone considering aggressive weight loss strategies.
+Rapid weight loss might seem appealing, especially when trying to achieve quick results, but it can pose several health risks. These include nutritional deficiencies, gallstones, muscle loss and other metabolic issues. Understanding these risks is crucial for anyone considering aggressive weight loss strategies.
 
 ## Understanding Rapid Weight Loss
 
