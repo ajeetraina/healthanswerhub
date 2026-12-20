@@ -6,7 +6,7 @@ The scores show that even the best performers have room to improve. This guide e
 
 Unsafe food is a large and often hidden cause of illness. The World Health Organization's latest estimates say about 866 million people, almost 1 in 9 worldwide, fall ill each year after eating contaminated food, and about 1.52 million die. Children under five carry a large share of this burden.
 
-Unsafe food can carry bacteria, viruses, parasites or chemicals and can cause more than 200 diseases, from short bouts of diarrhoea to long-term illness. Safe food is also closely tied to good nutrition: repeated stomach infections make it harder for the body, especially a child's, to absorb nutrients.
+Unsafe food can carry bacteria, viruses, parasites or chemicals and can cause more than 200 diseases, from short bouts of diarrhoea to long-term illness. Safe food is also closely tied to [good nutrition](/blog/heart-healthy-diet-foods-and-eating-patterns/): repeated stomach infections make it harder for the body, especially a child's, to absorb nutrients.
 
 ## What the State Food Safety Index measures
 
@@ -44,7 +44,7 @@ Two points stand out. First, rankings shift: Tamil Nadu and Gujarat topped earli
 Safe food depends on everyone along the chain:
 
 - **Farmers and producers:** clean water for irrigation and washing, and careful use of pesticides.
-- **Processors and packers:** hygiene, quality checks and correct labelling.
+- **Processors and packers:** hygiene, quality checks and correct labelling. (Processing itself is not the problem; see [is all processed food unhealthy?](/blog/is-all-processed-food-unhealthy/))
 - **Restaurants and street-food vendors:** clean hands and surfaces, safe water, and keeping hot food hot and cold food cold.
 - **Regulators:** enough trained food safety officers, regular inspections and working labs.
 - **Consumers:** safe handling at home, and reporting problems when something looks wrong.
@@ -59,7 +59,7 @@ The WHO's "Five keys to safer food" are a simple guide for any kitchen:
 4. **Keep food at safe temperatures.** Do not leave cooked food at room temperature for more than about two hours. Refrigerate leftovers promptly.
 5. **Use safe water and raw materials.** Use safe drinking water, wash fruit and vegetables, and avoid food past its use-by date.
 
-When buying packaged food in India, look for the FSSAI licence or registration number on the pack, check the use-by date, and avoid packs that are swollen, leaking or damaged. You can raise food safety complaints with FSSAI through its Food Safety Connect app or website.
+When buying packaged food in India, look for the FSSAI licence or registration number on the pack, check the use-by date, and avoid packs that are swollen, leaking or damaged. The same label also shows salt and sugar; our guide to [hidden sugar on food labels](/blog/hidden-sugar-how-to-count-teaspoons-on-food-labels/) explains how to read it. You can raise food safety complaints with FSSAI through its Food Safety Connect app or website.
 
 ## When to see a doctor
 

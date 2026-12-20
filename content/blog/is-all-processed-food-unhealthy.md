@@ -1,4 +1,4 @@
-No. "Processed" simply means a food has been changed in some way before you eat it, and that covers everything from pasteurised milk and frozen peas to fizzy drinks and packaged biscuits. Some processing makes food safer, longer lasting and easier to cook, with little loss of nutrition. The foods worth limiting are the ones processed with a lot of added salt, sugar and fat, often called ultra-processed foods.
+No. "Processed" simply means a food has been changed in some way before you eat it, and that covers everything from pasteurised milk and frozen peas to fizzy drinks and packaged biscuits. Some processing makes food safer, longer lasting and easier to cook, with little loss of nutrition. The foods worth limiting are the ones processed with a lot of added [salt](/blog/who-salt-intake-guidelines-and-blood-pressure/), [sugar](/blog/who-recommended-daily-sugar-intake-guidelines/) and fat, often called ultra-processed foods.
 
 So the useful question is not "is it processed?" but "how was it processed, what was added, and how often do I eat it?" This guide explains the spectrum, gives everyday examples, and shows how to read a label so you can choose well.
 
@@ -6,7 +6,7 @@ So the useful question is not "is it processed?" but "how was it processed, what
 
 The NHS describes a processed food as any food or drink that has been changed in some way when it is made or prepared, and points out that most of what we eat is processed to some degree. Washing, cutting, freezing, drying, fermenting, pasteurising and canning are all forms of processing.
 
-Processing is done for good reasons too: to kill harmful bacteria (as with pasteurised milk), to make a food usable (pressing seeds into oil), to help it keep longer (tinned or frozen food), or to make it quicker to cook. The trouble starts when processing is mainly used to add salt, sugar and fat, or to turn cheap ingredients into foods that are easy to overeat.
+Processing is done for good reasons too: to kill harmful bacteria (as with pasteurised milk, see our guide to [food safety in India](/blog/food-safety-in-india-state-food-safety-index/)), to make a food usable (pressing seeds into oil), to help it keep longer (tinned or frozen food), or to make it quicker to cook. The trouble starts when processing is mainly used to add salt, sugar and fat, or to turn cheap ingredients into foods that are easy to overeat.
 
 ## Processing is a spectrum
 
@@ -46,10 +46,10 @@ A food label tells you far more than whether something is "processed". The NHS s
 
 - **The ingredients list.** Ingredients are listed from most to least. A short list of foods you recognise is a good sign. A long list of refined starches, sugars and additives is a sign of heavier processing.
 - **Sugar and salt per 100 g.** Comparing per 100 g lets you compare brands fairly, even when pack sizes differ.
-- **Hidden sugar names.** Sucrose, glucose syrup, maltodextrin, invert syrup and fruit juice concentrate are all forms of added sugar.
+- **Hidden sugar names.** Sucrose, glucose syrup, maltodextrin, invert syrup and fruit juice concentrate are all forms of added sugar. Our guide to [hidden sugar on food labels](/blog/hidden-sugar-how-to-count-teaspoons-on-food-labels/) shows how to turn grams into teaspoons.
 - **The serving size.** A "small" pack can still hold more than one serving.
 
-For context, the WHO advises keeping free sugars below 10% of daily energy, ideally below 5%, and salt below 5 g a day, which is about one teaspoon.
+For context, the WHO advises keeping [free sugars below 10% of daily energy](/blog/who-recommended-daily-sugar-intake-guidelines/), ideally below 5%, and [salt below 5 g a day](/blog/who-salt-intake-guidelines-and-blood-pressure/), which is about one teaspoon.
 
 ## Simple swaps that help
 
@@ -59,9 +59,11 @@ For context, the WHO advises keeping free sugars below 10% of daily energy, idea
 - Swap instant noodles for quick poha, upma or vegetable oats made at home.
 - Keep frozen vegetables in the freezer for days when there is no time to shop.
 
+For a fuller picture of everyday eating, see our guide to a [heart-healthy diet](/blog/heart-healthy-diet-foods-and-eating-patterns/).
+
 ## When to see a doctor or dietitian
 
-Everyday food choices are not a medical problem, but it is worth getting personal advice if you have diabetes, high blood pressure, kidney disease or a heart condition and are unsure which packaged foods fit your plan, if you are cutting out whole food groups, or if you notice unplanned weight loss or gain. A registered dietitian can help you build a plan that suits your health and budget.
+Everyday food choices are not a medical problem, but it is worth getting personal advice if you have [diabetes](/blog/diabetes-diet-foods-to-eat-and-common-questions/), [high blood pressure](/blog/high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment/), [kidney disease](/blog/hypertension-and-kidney-disease/) or a heart condition and are unsure which packaged foods fit your plan, if you are cutting out whole food groups, or if you notice unplanned weight loss or gain. A registered dietitian can help you build a plan that suits your health and budget.
 
 ## Frequently asked questions
 
