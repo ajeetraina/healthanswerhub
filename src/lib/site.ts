@@ -82,7 +82,7 @@ export const policies: Record<string, string[]> = {
   about: [
     "Your Health Questions. Evidence-Based Answers.",
     "HealthAnswerHub is an independent educational health publication for a global audience. We are building a library that helps readers discover, understand and explore reliable information in simple language.",
-    "We are not a hospital booking service, pharmacy, telemedicine platform, diagnostic service or personalized treatment engine. Our launch collection is being prepared for editorial approval.",
+    "We are not a hospital booking service, pharmacy, telemedicine platform, diagnostic service or personalized treatment engine. Every article lists its sources so you can check them yourself.",
   ],
   "editorial-policy": [
     "Our commitment to reliable information",
@@ -116,7 +116,7 @@ export const policies: Record<string, string[]> = {
     "Do not delay seeking medical care because of something you read here. In an emergency, contact your local emergency service. Healthcare guidance and services vary by country.",
   ],
   "privacy-policy": [
-    "Privacy at launch",
+    "Your privacy",
     "This website does not currently use a mailing service, account system or third-party analytics. Health searches run against a local content index and are not sent to analytics providers.",
     "Search terms may appear in the URL and browser history. Do not enter private medical details. Email inquiry preparation happens on your device; sending through your email provider is subject to that provider’s policies.",
     "Before adding analytics or newsletter services, this policy must be updated with the actual providers, retention practices and required consent controls.",
@@ -125,7 +125,6 @@ export const policies: Record<string, string[]> = {
     "Using HealthAnswerHub",
     "This website is provided for general educational information, not individual medical decision-making. Readers are responsible for consulting appropriate healthcare professionals.",
     "Do not reproduce submitted content without permission or use the site to distribute unlawful, plagiarized or misleading material. Contributions remain subject to editorial approval.",
-    "These launch terms should receive legal review before commercial operations begin.",
   ],
 };
 export function pageHead(

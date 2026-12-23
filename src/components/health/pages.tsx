@@ -579,16 +579,20 @@ const writeSteps = [
 ];
 const writeFaqs = [
   {
+    q: "Does it cost anything to publish a guest post?",
+    a: "Expert guest posts are free. We also accept paid posts. These are labelled as sponsored, name the sponsor and use sponsored links. Paid posts must meet the same editorial and evidence standards, and payment does not guarantee publication.",
+  },
+  {
     q: "Do you pay for contributions?",
-    a: "We are an independent publication preparing for launch and do not currently offer payment. Contributors receive a credited byline and author profile.",
+    a: "No, we do not currently pay for articles. Contributors receive a credited byline and author profile.",
   },
   {
     q: "Can I include a link to my site?",
-    a: "One relevant, non-promotional link is allowed and is no-follow by default. We do not sell do-follow backlinks.",
+    a: "One relevant, non-promotional link is allowed and is no-follow by default. Links in paid posts are marked as sponsored. We do not sell do-follow backlinks.",
   },
   {
     q: "How long until I hear back?",
-    a: "We review pitches as our editorial team grows, so response times may vary during launch.",
+    a: "We read every pitch, but we are a small team, so response times vary.",
   },
   {
     q: "Do you accept AI-generated articles?",
