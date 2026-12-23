@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -25,7 +25,12 @@ import { Button } from "@/components/ui/button";
 import { TopicGrid, SearchBox, ConditionDirectory } from "./discovery";
 import { countries, pageTitles, policies, site, slugify } from "@/lib/site";
 import { publishedArticles, searchContent } from "@/lib/content";
-import { linkedinEmbedUrl, sourcePostHeight, youtubeEmbedUrl } from "@/lib/publication";
+import {
+  linkedinEmbedUrl,
+  sourcePostHeight,
+  sourcePostWideHeight,
+  youtubeEmbedUrl,
+} from "@/lib/publication";
 import {
   collectionArticles,
   collectionAvailable,
@@ -1314,17 +1319,27 @@ export function ArticlePage({ slug }: { slug: string }) {
               </p>
               {article.sourcePosts.map((post) => {
                 const src = linkedinEmbedUrl(post);
+                const wide = sourcePostWideHeight(post);
                 return (
                   <figure key={post.url} className="source-post">
                     {src && (
-                      <iframe
-                        src={src}
-                        title={`LinkedIn post by ${post.author}`}
-                        loading="lazy"
-                        height={sourcePostHeight(post)}
-                        style={{ height: sourcePostHeight(post) }}
-                        allowFullScreen
-                      />
+                      <div
+                        className={wide ? "source-post-frame is-wide" : "source-post-frame"}
+                        style={
+                          {
+                            "--post-height": `${sourcePostHeight(post)}px`,
+                            "--post-wide-height": `${wide ?? 0}px`,
+                          } as CSSProperties
+                        }
+                      >
+                        <iframe
+                          src={src}
+                          title={`LinkedIn post by ${post.author}`}
+                          loading="lazy"
+                          height={sourcePostHeight(post)}
+                          allowFullScreen
+                        />
+                      </div>
                     )}
                     <figcaption>
                       Source: post by {post.author} on{" "}

@@ -55,7 +55,19 @@ export type SourcePost = {
   shareId: string;
   /** Embed height in px so the whole post, including its image, shows without inner scrolling. */
   height?: number;
+  /**
+   * Full post height in px at 770px wide. LinkedIn crops the image to 400px on embeds
+   * narrower than 768px, so when this is set the embed is laid out at 770px and scaled
+   * down to fit the article column on wider screens.
+   */
+  wideHeight?: number;
 };
+
+/** Wide embed height, or null when the post has not been measured. */
+export function sourcePostWideHeight(post: SourcePost): number | null {
+  if (!post.wideHeight) return null;
+  return Math.min(3200, Math.max(300, Math.round(post.wideHeight)));
+}
 
 export function sourcePostHeight(post: SourcePost): number {
   const h = post.height ?? 640;
