@@ -81,4 +81,4 @@ Choose busy stalls where food is cooked fresh and served hot, where water looks 
 
 ---
 
-*This article was prompted by a LinkedIn post by [Aditya Vikram Bisoi](https://www.linkedin.com/posts/adityavbisoi_foodsafety-foodquality-foodsecurity-share-7539934270774112256-5pTh) on state food safety scores, shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. Scores were checked against FSSAI's own report. This is general information, not personal medical advice.*
+*This article was prompted by a LinkedIn post by [Aditya Vikram Bisoi](https://www.linkedin.com/posts/adityavbisoi_foodsafety-foodquality-foodsecurity-share-7539934270774112256-5pTh) on state food safety scores, shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. [His post and infographic are shown below](#original-post). Scores were checked against FSSAI's own report. This is general information, not personal medical advice.*
