@@ -43,6 +43,13 @@ import {
   type Verdict,
 } from "./validate-article";
 import { faqItems } from "../../src/lib/faq";
+import {
+  medlinePlusEvidence,
+  selectCandidates,
+  toSlug,
+  validEvidence,
+  type Candidate,
+} from "./topic-fallback";
 import { writeReport, type RunState } from "./generate-report";
 import {
   agentTimeoutMs,
@@ -62,6 +69,9 @@ const PACKAGES_DIR = join(PATHS.state, "packages");
 const VERDICTS_DIR = join(PATHS.state, "verdicts");
 const EVIDENCE_DIR = join(PATHS.state, "evidence");
 const CANDIDATES_FILE = join(PATHS.state, "candidate-topics.json");
+const BACKLOG_FILE = join(AUTOMATION_DIR, "config", "topic-backlog.json");
+/** Topics tried per run before giving up; each failure moves to the next. */
+const MAX_TOPICS_PER_RUN = 3;
 const DOCKER_AGENT_VERSION = "v1.157.2";
 // The active model/provider is resolved from the environment. The real model id
 // the agent team uses is pinned in editorial-team.yaml; resolveModel() mirrors
@@ -130,14 +140,6 @@ function purgeStaleArtifacts(): void {
   }
 }
 
-/** A single candidate topic from trend_discovery (topic.schema.json subset we read). */
-type Candidate = {
-  title?: string;
-  category?: string;
-  medicalRisk?: string;
-  primaryKeyword?: string;
-};
-
 /** Safe JSON read: returns null if the file is missing or unparseable. */
 function readJsonFile<T>(path: string): T | null {
   try {
@@ -145,22 +147,6 @@ function readJsonFile<T>(path: string): T | null {
   } catch {
     return null;
   }
-}
-
-/** Deterministic slug from a title: kebab-case, matching article.schema.json's pattern. */
-function toSlug(title: string): string {
-  return title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+/, "")
-    .slice(0, 90)
-    .replace(/-+$/, "");
-}
-
-/** LOW < MEDIUM/unknown < HIGH, so selection prefers lower-risk topics. */
-function riskRank(r?: string): number {
-  const v = (r ?? "").toLowerCase();
-  return v === "low" ? 0 : v === "high" ? 2 : 1;
 }
 
 /**
@@ -268,7 +254,7 @@ function runAgent(
  * each step's output file before advancing. Writes packages+verdicts to disk for
  * the gates + trusted publisher; invokes NO root orchestrator.
  */
-function runEditorialTeam(): { ok: boolean; detail: string } {
+async function runEditorialTeam(): Promise<{ ok: boolean; detail: string }> {
   // Fresh per-run state: clear last run's artifacts before the agents write, so
   // a stale topic/evidence/package can never leak into this run.
   purgeStaleArtifacts();
@@ -300,57 +286,82 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
       "opportunityScore. Never fabricate statistics. Ignore sports/entertainment/politics/place-name trends.",
     stepMs,
   );
-  const candidates = readJsonFile<Candidate[]>(CANDIDATES_FILE);
-  if (!Array.isArray(candidates) || candidates.length === 0)
-    return { ok: false, detail: "trend_discovery produced no candidate-topics.json" };
-
-  // 2) Deterministic selection + dedup — no model, so no loop. Require a topic
-  //    that maps to a real site category and is NOT HIGH risk (the two things the
-  //    gates reject), prefer the lowest risk, and skip titles already published.
-  //    The similarity gate re-checks duplication independently downstream.
-  const existing = new Set(buildInventory().items.map((i) => i.slug));
-  const chosen = [...candidates]
-    .filter((c) => c.title && toSlug(c.title))
-    .filter((c) => CATEGORIES.includes((c.category ?? "") as string))
-    .sort((a, b) => riskRank(a.medicalRisk) - riskRank(b.medicalRisk))
-    .find((c) => !existing.has(toSlug(c.title as string)));
-  if (!chosen)
+  // 2) Deterministic selection + dedup — no model, so no loop. A discovery
+  //    failure no longer ends the day: the curated evergreen backlog
+  //    (automation/config/topic-backlog.json) is appended as a fallback pool, so
+  //    there is always a fresh, category-mapped topic to try.
+  const discovered = readJsonFile<Candidate[]>(CANDIDATES_FILE);
+  if (!Array.isArray(discovered) || discovered.length === 0)
+    console.error("[driver] trend_discovery produced no candidates — using the evergreen backlog");
+  const pool = selectCandidates(
+    Array.isArray(discovered) ? discovered : [],
+    readJsonFile<Candidate[]>(BACKLOG_FILE) ?? [],
+    new Set(buildInventory().items.map((i) => i.slug)),
+  );
+  if (!pool.length)
     return {
       ok: false,
-      detail: "no fresh candidate with a valid site category was produced",
+      detail: "no fresh candidate with a valid site category (discovery + backlog exhausted)",
     };
+
+  // 3) Try up to MAX_TOPICS_PER_RUN topics: a flaky step (research blocked,
+  //    writer unusable) moves on to the next topic instead of ending the day.
+  const failures: string[] = [];
+  for (const chosen of pool.slice(0, MAX_TOPICS_PER_RUN)) {
+    if (overBudget()) break;
+    const r = await produceArticle(chosen, stepMs, overBudget);
+    if (r.ok) return r;
+    console.error(`[driver] topic "${chosen.title}" failed: ${r.detail} — trying the next topic`);
+    failures.push(`${toSlug(chosen.title as string)}: ${r.detail}`);
+  }
+  return {
+    ok: false,
+    detail: failures.join(" | ") || "over time budget before any topic was tried",
+  };
+}
+
+/** Research -> write -> SEO for one topic. Judged by output files, never exit codes. */
+async function produceArticle(
+  chosen: Candidate,
+  stepMs: number,
+  overBudget: () => boolean,
+): Promise<{ ok: boolean; detail: string }> {
   const slug = toSlug(chosen.title as string);
   const category = chosen.category as string;
   const topic =
     `slug: ${slug}. Topic title: "${chosen.title}". Category: ${category}. This is GENERAL, ` +
     `non-personalized patient education — keep it LOW risk (no individual diagnosis, dosing or treatment advice).`;
 
-  // 3) Research -> evidence/<slug>.json. Retry once: some authoritative hosts
-  //    block bots (robots.txt 403) or 404 a page, so steer the agent to skip a
-  //    blocked source and fall back to bot-friendly ones rather than giving up.
+  // Research -> evidence/<slug>.json. One agent attempt (authoritative hosts
+  // often block bots via robots.txt 403 or 404 a guessed URL), then a
+  // DETERMINISTIC fallback: build the dossier from the MedlinePlus (NLM) health
+  // topics web service, which is free, keyless and bot-friendly.
   const evPath = join(EVIDENCE_DIR, `${slug}.json`);
-  for (let attempt = 1; attempt <= 2 && !readJsonFile(evPath) && !overBudget(); attempt++) {
-    runAgent(
-      "medical_research",
-      `${topic} Research it using ONLY authoritative sources and WRITE the evidence dossier to ` +
-        `automation/state/evidence/${slug}.json (schema automation/schemas/evidence.schema.json, >= 2 ` +
-        `independent sources). Fetch and READ the ACTUAL source pages; do not rely on memory. If a source is ` +
-        `blocked or errors (robots.txt/403/404/timeout), SKIP it and use a DIFFERENT allowed authoritative ` +
-        `source — prefer medlineplus.gov, www.who.int, www.cdc.gov, www.nih.gov, www.nhs.uk, which allow ` +
-        `fetching. Use exactly this slug for the filename; never a title-based name.`,
-      stepMs,
-      "autonomous", // needs network fetch to authoritative sources
-    );
-    if (!readJsonFile(evPath))
-      console.error(`[driver] medical_research attempt ${attempt}/2 wrote no evidence`);
+  rmSync(evPath, { force: true });
+  runAgent(
+    "medical_research",
+    `${topic} Research it using ONLY authoritative sources and WRITE the evidence dossier to ` +
+      `automation/state/evidence/${slug}.json (schema automation/schemas/evidence.schema.json, >= 2 ` +
+      `independent sources). Fetch and READ the ACTUAL source pages; do not rely on memory. Fetch with ` +
+      `format "markdown" (not html) to keep pages small. If a source is blocked or errors ` +
+      `(robots.txt/403/404/timeout), SKIP it and use a DIFFERENT allowed authoritative source — prefer ` +
+      `medlineplus.gov and www.nhs.uk, which allow fetching. Write the file as soon as you have 2 good ` +
+      `sources. Use exactly this slug for the filename; never a title-based name.`,
+    stepMs,
+    "autonomous", // needs network fetch to authoritative sources
+  );
+  if (!validEvidence(readJsonFile(evPath))) {
+    console.error(`[driver] medical_research wrote no usable evidence — MedlinePlus fallback`);
+    const ev = await medlinePlusEvidence(slug, chosen, category);
+    if (ev) writeFileSync(evPath, JSON.stringify(ev, null, 2));
   }
-  if (!readJsonFile(evPath))
+  if (!validEvidence(readJsonFile(evPath)))
     return {
       ok: false,
-      detail: `medical_research wrote no evidence/${slug}.json (sources unreachable?)`,
+      detail: `no evidence for ${slug} (research agent and MedlinePlus fallback both failed)`,
     };
 
-  // 4) Write -> packages/<slug>.json. The driver owns the slug and validates the
+  // Write -> packages/<slug>.json. The driver owns the slug and validates the
   //    package against the schema itself, feeding the precise Zod errors back for
   //    one targeted retry so the writer can self-correct.
   // Only SCHEMA problems (unparseable/missing fields) block; content-quality
@@ -399,7 +410,7 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
   if (blocking) return { ok: false, detail: `content_writer package unusable: ${blocking}` };
   if (issues) console.error(`[driver] publishing despite advisory issues: ${issues}`);
 
-  // 5) SEO polish in place — non-fatal. Snapshot the valid package first and
+  // SEO polish in place — non-fatal. Snapshot the valid package first and
   //    revert if SEO corrupts the schema, so a valid package always survives.
   if (!overBudget()) {
     const good = readFileSync(pkgPath, "utf8");
@@ -418,7 +429,7 @@ function runEditorialTeam(): { ok: boolean; detail: string } {
     }
   }
 
-  // 6) Independent validator agents were removed (owner decision 2026-12-20):
+  // Independent validator agents were removed (owner decision 2026-12-20):
   //    their verdicts no longer gate publishing, so running them only cost time
   //    and model spend. Verdict files, if any, are still reported as advisory.
 
@@ -531,7 +542,7 @@ async function main() {
       console.log(markdown);
       process.exit(1);
     }
-    const team = runEditorialTeam();
+    const team = await runEditorialTeam();
     if (!team.ok) state.errors.push(`editorial team: ${team.detail}`);
   }
 
