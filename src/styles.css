@@ -3174,14 +3174,35 @@ html {
 .article-source-posts .source-post {
   margin: 20px 0 28px;
 }
+.article-source-posts .source-post {
+  container-type: inline-size;
+}
 .article-source-posts iframe {
   display: block;
   width: 100%;
+  height: var(--post-height);
   max-width: 560px;
   margin-inline: auto;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: #ffffff;
+}
+/* LinkedIn crops images on embeds under 768px wide: lay out at 770px, then scale to fit. */
+@container (min-width: 616px) {
+  .article-source-posts .source-post-frame.is-wide {
+    width: 616px;
+    height: calc(var(--post-wide-height) * 0.8);
+    margin-inline: auto;
+    overflow: hidden;
+  }
+  .article-source-posts .source-post-frame.is-wide iframe {
+    width: 770px;
+    max-width: none;
+    height: var(--post-wide-height);
+    margin: 0;
+    transform: scale(0.8);
+    transform-origin: top left;
+  }
 }
 .article-source-posts figcaption {
   margin-top: 8px;
