@@ -81,4 +81,4 @@ No. The aim is to make minimally processed foods the base of your diet and keep 
 
 ---
 
-*This article was prompted by a LinkedIn post by [Muhammad Umer](https://www.linkedin.com/posts/mianumer1_foodprocessing-foodscience-foodtechnology-share-7538094090710564864-GnkQ) on food processing, shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. [The original post and infographic are shown below](#original-post). It is general information, not personal medical advice.*
+*Topic suggested by Dr Rangeel Singh Raina. This is general information, not personal medical advice.*

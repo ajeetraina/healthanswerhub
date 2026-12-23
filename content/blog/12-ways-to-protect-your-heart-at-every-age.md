@@ -107,4 +107,4 @@ It depends on you. If you smoke, stopping is one of the best things you can do. 
 
 ---
 
-*This article was prompted by a [LinkedIn post](https://www.linkedin.com/posts/cvprev-share-7539772229610430465-D2bB) and CardioSmart infographic from the American College of Cardiology, shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. [The original infographic is shown below](#original-post). The explanations are our own. This is general information, not personal medical advice.*
+*Topic suggested by Dr Rangeel Singh Raina. This is general information, not personal medical advice.*
