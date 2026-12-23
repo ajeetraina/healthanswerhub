@@ -124,7 +124,7 @@ const PATCHES = {
   "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options": {
     category: "liver-health",
     img: IMAGES.liver,
-    publishedDate: "2025-09-15",
+    publishedDate: "2026-12-01",
     references: [REF.niddkNafld, REF.nhsNafld, REF.mayoNafld, REF.clevelandFatty],
     relatedArticles: [
       "grade-1-grade-2-and-grade-3-fatty-liver-explained",
@@ -134,7 +134,7 @@ const PATCHES = {
   "grade-1-grade-2-and-grade-3-fatty-liver-explained": {
     category: "liver-health",
     img: IMAGES.liver,
-    publishedDate: "2025-09-22",
+    publishedDate: "2026-12-01",
     references: [REF.niddkNafld, REF.nhsNafld, REF.clevelandFatty],
     relatedArticles: [
       "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
@@ -144,7 +144,7 @@ const PATCHES = {
   "can-non-drinkers-develop-fatty-liver": {
     category: "liver-health",
     img: IMAGES.liver,
-    publishedDate: "2025-09-29",
+    publishedDate: "2026-12-01",
     references: [REF.niddkNafld, REF.mayoNafld, REF.nhsNafld],
     relatedArticles: [
       "fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options",
@@ -154,21 +154,21 @@ const PATCHES = {
   "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment": {
     category: "heart-health",
     img: IMAGES.bp,
-    publishedDate: "2025-10-06",
+    publishedDate: "2026-12-01",
     references: [REF.whoHtn, REF.nhsHtn, REF.cdcHtn, REF.ahaBp],
     relatedArticles: ["understanding-normal-blood-pressure-readings"],
   },
   "understanding-normal-blood-pressure-readings": {
     category: "heart-health",
     img: IMAGES.bp,
-    publishedDate: "2025-10-13",
+    publishedDate: "2026-12-01",
     references: [REF.ahaBp, REF.nhsHtn, REF.cdcHtn],
     relatedArticles: ["high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment"],
   },
   "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options": {
     category: "diabetes",
     img: IMAGES.metabolic,
-    publishedDate: "2025-10-20",
+    publishedDate: "2026-12-01",
     references: [REF.whoDiabetes, REF.nhsT2d, REF.cdcT2d, REF.adaDiagnosis],
     relatedArticles: [
       "hba1c-test-meaning-procedure-and-costs",
@@ -178,7 +178,7 @@ const PATCHES = {
   "hba1c-test-meaning-procedure-and-costs": {
     category: "diabetes",
     img: IMAGES.metabolic,
-    publishedDate: "2025-10-27",
+    publishedDate: "2026-12-01",
     references: [REF.niddkA1c, REF.adaA1c, REF.nhsT2d],
     relatedArticles: [
       "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
@@ -188,7 +188,7 @@ const PATCHES = {
   "insulin-resistance-meaning-symptoms-and-tests": {
     category: "metabolic-health",
     img: IMAGES.metabolic,
-    publishedDate: "2025-11-03",
+    publishedDate: "2026-12-01",
     references: [REF.niddkInsulin, REF.clevelandInsulin, REF.whoDiabetes],
     relatedArticles: [
       "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
@@ -198,7 +198,7 @@ const PATCHES = {
   "pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options": {
     category: "womens-health",
     img: IMAGES.metabolic,
-    publishedDate: "2025-11-10",
+    publishedDate: "2026-12-01",
     references: [REF.whoPcos, REF.nhsPcos, REF.mayoPcos],
     relatedArticles: ["insulin-resistance-meaning-symptoms-and-tests"],
   },
