@@ -2599,7 +2599,7 @@
     "status": "published",
     "author": "HealthAnswerHub Editorial Team",
     "publishedDate": "2026-12-20",
-    "updatedDate": "2026-12-20",
+    "updatedDate": "2026-12-23",
     "featuredImage": "/images/food-safety-in-india-state-food-safety-index.webp",
     "featuredImageAlt": "Shield with a tick representing food safety in India",
     "references": [
@@ -2648,7 +2648,17 @@
     "seoDescription": "How FSSAI's State Food Safety Index works, the top-scoring states in 2023-24, and WHO's five keys to keeping food safe at home.",
     "canonicalUrl": "https://healthanswerhub.com/blog/food-safety-in-india-state-food-safety-index/",
     "subcategory": "",
-    "body": ""
+    "body": "",
+    "sourcePosts": [
+      {
+        "platform": "linkedin",
+        "author": "Aditya Vikram Bisoi",
+        "url": "https://www.linkedin.com/posts/adityavbisoi_foodsafety-foodquality-foodsecurity-share-7539934270774112256-5pTh",
+        "shareId": "7539934270774112256",
+        "height": 1520,
+        "wideHeight": 1965
+      }
+    ]
   },
   {
     "title": "Is All Processed Food Unhealthy?",
@@ -2658,7 +2668,7 @@
     "status": "published",
     "author": "HealthAnswerHub Editorial Team",
     "publishedDate": "2026-12-20",
-    "updatedDate": "2026-12-20",
+    "updatedDate": "2026-12-23",
     "featuredImage": "/images/is-all-processed-food-unhealthy.webp",
     "featuredImageAlt": "Illustration of the food processing spectrum from fresh food to ultra-processed food",
     "references": [
@@ -2703,7 +2713,17 @@
     "seoDescription": "Not all processed food is bad. See the processing spectrum, everyday examples, and how to read labels for salt, sugar and fat.",
     "canonicalUrl": "https://healthanswerhub.com/blog/is-all-processed-food-unhealthy/",
     "subcategory": "",
-    "body": ""
+    "body": "",
+    "sourcePosts": [
+      {
+        "platform": "linkedin",
+        "author": "Muhammad Umer",
+        "url": "https://www.linkedin.com/posts/mianumer1_foodprocessing-foodscience-foodtechnology-share-7538094090710564864-GnkQ",
+        "shareId": "7538094090710564864",
+        "height": 1160,
+        "wideHeight": 1655
+      }
+    ]
   },
   {
     "title": "Understanding and Managing Fluctuating Blood Pressure",
@@ -2984,17 +3004,7 @@
     "seoDescription": "Common causes of bloating after small meals, simple things to try at home, and the warning signs that mean you should see a doctor.",
     "canonicalUrl": "https://healthanswerhub.com/blog/bloated-after-small-meals-causes-and-when-to-worry/",
     "subcategory": "",
-    "body": "",
-    "sourcePosts": [
-      {
-        "platform": "linkedin",
-        "author": "Dr. Vinaya Iyer",
-        "url": "https://www.linkedin.com/posts/dr-vinaya-iyer-2742a21b5_digestivehealth-guthealth-abdominalbloating-share-7540624262764589056-TqaO",
-        "shareId": "7540624262764589056",
-        "height": 1100,
-        "wideHeight": 1405
-      }
-    ]
+    "body": ""
   },
   {
     "title": "12 Ways to Protect Your Heart at Every Age",

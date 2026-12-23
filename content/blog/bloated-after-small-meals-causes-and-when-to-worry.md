@@ -87,4 +87,4 @@ No. Bloating comes and goes, often within hours. [Belly fat](/blog/belly-fat-and
 
 ---
 
-*This article was prompted by a LinkedIn post by [Dr. Vinaya Iyer](https://www.linkedin.com/posts/dr-vinaya-iyer-2742a21b5_digestivehealth-guthealth-abdominalbloating-share-7540624262764589056-TqaO) of Janaki Homoeopathy Clinic, shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. [The original post is shown below](#original-post) for credit only. HealthAnswerHub does not endorse any clinic or treatment, and the advice in this article is based on NHS guidance. This is general information, not personal medical advice.*
+*This article was prompted by a LinkedIn post by [Dr. Vinaya Iyer](https://www.linkedin.com/posts/dr-vinaya-iyer-2742a21b5_digestivehealth-guthealth-abdominalbloating-share-7540624262764589056-TqaO) of Janaki Homoeopathy Clinic, shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. HealthAnswerHub does not endorse any clinic or treatment, and the advice in this article is based on NHS guidance. This is general information, not personal medical advice.*
