@@ -87,7 +87,7 @@ trusted `publish-article.ts`, which re-runs every gate first.
 | `check-duplicates.ts` | lexical Jaccard duplicate/cannibalization detection (no vector DB) |
 | `verify-sources.ts` | reference hosts must be allowlisted **and** reachable (fail-closed) |
 | `validate-article.ts` | **the mandatory gate** — runs every check, returns publish/revise/quarantine/reject |
-| `featured-image.ts` | resolves a licensed image: sourced → approved category asset → generated SVG |
+| `featured-image.ts` | resolves a licensed image: sourced and not used by another article → generated SVG; covers are never repeated |
 | `publish-article.ts` | trusted writer: upserts record + md, runs the build, rolls back on failure |
 | `generate-report.ts` | daily JSON report + Markdown job summary |
 | `run-pipeline.ts` | top-level driver (preflight fail-closed, agent run, gates, publish) |

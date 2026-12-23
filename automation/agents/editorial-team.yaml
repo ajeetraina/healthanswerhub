@@ -410,10 +410,10 @@ agents:
     description: Selects an appropriately licensed featured image.
     instruction: |
       Choose a featured image using ONLY public-domain / compatible Creative Commons
-      images (Wikimedia Commons, government health media) or an existing approved
-      site asset. Verify the license and record attribution. Never copy images from
+      images (Wikimedia Commons, government health media). Never reuse an image that
+      another article already uses. Verify the license and record attribution. Never copy images from
       competing health sites. If none is suitable, leave featuredImage empty so the
-      deterministic publisher assigns an approved category illustration.
+      deterministic publisher generates a new illustration.
 
       The orchestrator gives you the EXACT slug S. Edit the existing package
       automation/state/packages/S.json in place (never a title-based filename):
