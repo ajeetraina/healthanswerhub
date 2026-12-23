@@ -72,4 +72,4 @@ Peanuts are a good, low-cost choice. They contain unsaturated fat, protein and f
 
 ---
 
-*This article was prompted by a LinkedIn post by [Dr Palaniappan Manickam](https://www.linkedin.com/posts/drpal_weve-been-told-what-not-to-eat-for-years-share-7540759553034895360-F1rm), shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. The newspaper page in [his post, shown below](#original-post), is a Hindustan Times report by Binayak Dasgupta and Rhythma Kaul. This is general information, not personal medical advice.*
+*Topic suggested by Dr Rangeel Singh Raina. This is general information, not personal medical advice.*

@@ -79,4 +79,4 @@ For most healthy people, an egg a day can fit into a balanced diet. If you have 
 
 ---
 
-*This article was prompted by a LinkedIn post by [Areeba Rustum](https://www.linkedin.com/posts/areeba-rustum-7084853b1_100-gram-mein-kitna-protein-hota-hai-share-7540987164243673088-WkcR), shared with the HealthAnswerHub team by Dr Rangeel Singh Raina. The infographic in [the original post, shown below](#original-post), carries the World Health Leaders name. This is general information, not personal medical advice.*
+*Topic suggested by Dr Rangeel Singh Raina. This is general information, not personal medical advice.*
