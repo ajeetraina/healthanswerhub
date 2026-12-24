@@ -41,6 +41,7 @@ import {
 import { contributors, verifiedReview } from "@/lib/contributors";
 import { conditionDiet, dietOrder } from "@/lib/condition-diet";
 import { articleOutline, keyTakeaways } from "@/lib/article-outline";
+import { relatedArticlesFor } from "@/lib/related";
 import { ArticleNavigation } from "./article-navigation";
 export function Breadcrumb({ title }: { title: string }) {
   return (
@@ -1173,7 +1174,7 @@ export function ArticlePage({ slug }: { slug: string }) {
   const author = contributors.find((c) => c.name === article.author);
   const reviewer = verifiedReview(article);
   const takeaways = keyTakeaways(article.body);
-  const related = publishedArticles.filter((a) => article.relatedArticles.includes(a.slug));
+  const related = relatedArticlesFor(article, publishedArticles);
   const idFor = (offset = 0) =>
     outline[[...article.body.slice(0, offset).matchAll(/^(#{2,3})\s+(.+?)\s*#*$/gm)].length]?.id;
   return (
