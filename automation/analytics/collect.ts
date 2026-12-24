@@ -37,7 +37,13 @@ export async function collectAnalytics(
   // Analytics custom events in a later PR; until deployed, mark explicitly.
   const engagement = {
     available: false as const,
-    reason: "aggregate event capture not yet deployed (chatbot/contributor events PR)",
+    // Site code emits aggregate events via Cloudflare Zaraz (src/lib/engagement.ts)
+    // once Zaraz is enabled on the zone. Zaraz Monitoring counts are dashboard-only
+    // (no documented API), so they are reported as a gap here, never estimated.
+    reason:
+      "chatbot/contributor events are sent via Cloudflare Zaraz when enabled on the zone; " +
+      "counts are visible in the Cloudflare dashboard (Zaraz → Monitoring → Events) but have " +
+      "no documented read API, so they are not ingested",
   };
 
   const missingCredentials: string[] = [];
