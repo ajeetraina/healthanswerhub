@@ -50,6 +50,8 @@ import {
   validEvidence,
   type Candidate,
 } from "./topic-fallback";
+import { fetchEvidenceCounts, scoreTopics, type ScoreResult } from "./score-topics";
+import type { TrendSignal } from "./discover-trends";
 import { writeReport, type RunState } from "./generate-report";
 import {
   agentTimeoutMs,
@@ -70,6 +72,9 @@ const VERDICTS_DIR = join(PATHS.state, "verdicts");
 const EVIDENCE_DIR = join(PATHS.state, "evidence");
 const CANDIDATES_FILE = join(PATHS.state, "candidate-topics.json");
 const BACKLOG_FILE = join(AUTOMATION_DIR, "config", "topic-backlog.json");
+const SIGNALS_FILE = join(PATHS.state, "trend-signals.json");
+/** Candidates scored per run (bounds PubMed calls to ~SCORE_POOL × 0.4s). */
+const SCORE_POOL = 25;
 /** Topics tried per run before giving up; each failure moves to the next. */
 const MAX_TOPICS_PER_RUN = 3;
 const DOCKER_AGENT_VERSION = "v1.157.2";
@@ -254,7 +259,7 @@ function runAgent(
  * each step's output file before advancing. Writes packages+verdicts to disk for
  * the gates + trusted publisher; invokes NO root orchestrator.
  */
-async function runEditorialTeam(): Promise<{ ok: boolean; detail: string }> {
+async function runEditorialTeam(state: RunState): Promise<{ ok: boolean; detail: string }> {
   // Fresh per-run state: clear last run's artifacts before the agents write, so
   // a stale topic/evidence/package can never leak into this run.
   purgeStaleArtifacts();
@@ -293,11 +298,25 @@ async function runEditorialTeam(): Promise<{ ok: boolean; detail: string }> {
   const discovered = readJsonFile<Candidate[]>(CANDIDATES_FILE);
   if (!Array.isArray(discovered) || discovered.length === 0)
     console.error("[driver] trend_discovery produced no candidates — using the evergreen backlog");
-  const pool = selectCandidates(
+  const inventory = buildInventory();
+  const selected = selectCandidates(
     Array.isArray(discovered) ? discovered : [],
     readJsonFile<Candidate[]>(BACKLOG_FILE) ?? [],
-    new Set(buildInventory().items.map((i) => i.slug)),
+    new Set(inventory.items.map((i) => i.slug)),
   );
+
+  // Weighted scoring orders the pool (demand/impressions/gap/evidence/season)
+  // and drops near-duplicates of published articles. Ordering only — no new
+  // blocking gate. Evidence counts cover the first SCORE_POOL candidates.
+  const scoring = scoreTopics(selected.slice(0, SCORE_POOL), {
+    signals: readJsonFile<{ signals?: TrendSignal[] }>(SIGNALS_FILE)?.signals ?? [],
+    inventory,
+    analytics: state.analytics,
+    evidenceCounts: await fetchEvidenceCounts(selected.slice(0, SCORE_POOL)),
+    month: new Date().getUTCMonth() + 1,
+  });
+  recordScoring(state, scoring);
+  const pool = scoring.ranked.map((r) => r.candidate);
   if (!pool.length)
     return {
       ok: false,
@@ -317,6 +336,27 @@ async function runEditorialTeam(): Promise<{ ok: boolean; detail: string }> {
   return {
     ok: false,
     detail: failures.join(" | ") || "over time budget before any topic was tried",
+  };
+}
+
+/** Copy scoring results into the run report (top 10 + exclusions + caveats). */
+function recordScoring(state: RunState, scoring: ScoreResult): void {
+  for (const r of scoring.ranked)
+    state.candidateTopics.push({
+      title: r.candidate.title ?? r.slug,
+      category: r.candidate.category ?? "unknown",
+      opportunityScore: r.total,
+    });
+  for (const x of scoring.excluded) state.rejectedTopics.push(x);
+  state.topicScoring = {
+    ranked: scoring.ranked.slice(0, 10).map((r) => ({
+      title: r.candidate.title ?? r.slug,
+      category: r.candidate.category ?? "unknown",
+      total: r.total,
+      components: r.components,
+      notes: r.notes,
+    })),
+    caveats: scoring.caveats,
   };
 }
 
@@ -542,7 +582,7 @@ async function main() {
       console.log(markdown);
       process.exit(1);
     }
-    const team = await runEditorialTeam();
+    const team = await runEditorialTeam(state);
     if (!team.ok) state.errors.push(`editorial team: ${team.detail}`);
   }
 
@@ -560,7 +600,8 @@ async function main() {
   }
 
   for (const { slug, pkg, verdicts } of packages) {
-    state.candidateTopics.push({ title: pkg.title ?? slug, category: pkg.category ?? "unknown" });
+    if (!state.candidateTopics.some((c) => c.title === pkg.title))
+      state.candidateTopics.push({ title: pkg.title ?? slug, category: pkg.category ?? "unknown" });
     try {
       const report = await validateArticle(pkg, verdicts, { net });
       const failedGates = report.gates.filter((g) => !g.passed).map((g) => g.name);
