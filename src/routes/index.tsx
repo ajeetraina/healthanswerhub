@@ -17,6 +17,7 @@ export const Route = createFileRoute("/")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "Organization",
+            "@id": `${site.origin}/#organization`,
             name: site.name,
             url: site.origin,
           }),
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/")({
           children: JSON.stringify({
             "@context": "https://schema.org",
             "@type": "WebSite",
+            "@id": `${site.origin}/#website`,
             name: site.name,
             url: site.origin,
             inLanguage: "en",

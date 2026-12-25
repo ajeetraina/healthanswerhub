@@ -33,3 +33,6 @@ dist-ssr
 
 # Autonomous content pipeline run artifacts (reports, inventories, agent-written packages)
 automation/state/
+
+# Written on every build with a fresh expiry date (scripts/security-txt.ts)
+public/.well-known/security.txt

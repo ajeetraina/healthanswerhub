@@ -82,11 +82,18 @@ jobs:
             console.log(JSON.stringify(c.routes));
           '
 
+      # Wrangler 4 needs a current Node.js.
+      - uses: actions/setup-node@v4 # pin to SHA before enabling unattended deploys
+        with:
+          node-version: "22"
+
       - name: Deploy to Cloudflare Workers
         uses: cloudflare/wrangler-action@v3 # pin to SHA before enabling unattended deploys
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          # The action defaults to 3.90.0, which ignores the _headers file.
+          wranglerVersion: "4.177.0"
           # The generated config sets main, assets (../public) and the worker
           # name (ajeetraina-healthanswerhub); the step above adds the custom
           # domains and disables workers.dev.

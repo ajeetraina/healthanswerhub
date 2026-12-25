@@ -14,7 +14,15 @@ trends:
   - id: google-trends-india
     type: rss
     url: "https://trends.google.com/trending/rss?geo=IN"
-    note: "Daily trending searches, India. Trend signal only."
+    note: "Daily trending searches, India (also geo=US). Only health-related items are kept. Trend signal only."
+  - id: google-news-health-india
+    type: rss
+    url: "https://news.google.com/rss/headlines/section/topic/HEALTH?hl=en-IN&gl=IN&ceid=IN:en"
+    note: "Google News trending health stories, India (also en-US). Trend signal only."
+  - id: google-suggest-india
+    type: google-suggest
+    url: "https://suggestqueries.google.com/complete/search?client=firefox&hl=en&gl=in&q=<seed>"
+    note: "Google autocomplete for health question stems (SUGGEST_SEEDS; also gl=us). What people search. No volume."
   - id: bbc-health
     type: rss
     url: "https://feeds.bbci.co.uk/news/health/rss.xml"

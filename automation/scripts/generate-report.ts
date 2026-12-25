@@ -36,6 +36,17 @@ export type RunState = {
   quarantined: string[];
   errors: string[];
   warnings: string[];
+  /** Weighted topic scoring (score-topics.ts): top candidates + run-level caveats. */
+  topicScoring?: {
+    ranked: {
+      title: string;
+      category: string;
+      total: number;
+      components: Record<string, number>;
+      notes: string[];
+    }[];
+    caveats: string[];
+  };
   /** Optional read-only analytics snapshot captured at the start of the run. */
   analytics?: AnalyticsSnapshot | null;
 };
@@ -92,6 +103,25 @@ export function toMarkdown(s: RunState): string {
       lines.push(
         `- \`${a.slug}\` — **${a.decision}** (risk ${a.riskLevel})${a.failedGates.length ? ` — failed: ${a.failedGates.join(", ")}` : ""}`,
       );
+    lines.push("");
+  }
+  if (s.topicScoring?.ranked.length) {
+    lines.push("## Topic scoring");
+    lines.push(
+      "_Weights: demand 30 · impressions 25 · gap 20 · evidence 15 · seasonality 10 (components 0–1)._",
+    );
+    for (const c of s.topicScoring.caveats) lines.push(`- ⚠️ ${c}`);
+    lines.push(
+      "",
+      "| # | Topic | Category | Score | D | I | G | E | S |",
+      "|---|---|---|---|---|---|---|---|---|",
+    );
+    s.topicScoring.ranked.forEach((t, i) => {
+      const c = t.components;
+      lines.push(
+        `| ${i + 1} | ${t.title.replace(/\|/g, "/")} | ${t.category} | ${t.total} | ${c.demand} | ${c.impressions} | ${c.gap} | ${c.evidence} | ${c.seasonality} |`,
+      );
+    });
     lines.push("");
   }
   if (s.rejectedTopics.length) {

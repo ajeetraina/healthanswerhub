@@ -9,7 +9,7 @@ export function Logo() {
   return (
     <Link to="/" className="brand" aria-label="HealthAnswerHub home">
       <span className="brand-mark">
-        <img src="/hah-logo.png" alt="" width={40} height={40} loading="eager" />
+        <img src="/hah-logo-120.webp" alt="" width={40} height={40} loading="eager" />
       </span>
       <span>
         Health<span className="text-primary">Answer</span>Hub
