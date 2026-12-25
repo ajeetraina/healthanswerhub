@@ -41,6 +41,7 @@ import {
 import { contributors, verifiedReview } from "@/lib/contributors";
 import { conditionDiet, dietOrder } from "@/lib/condition-diet";
 import { articleOutline, keyTakeaways } from "@/lib/article-outline";
+import { track } from "@/lib/engagement";
 import { relatedArticlesFor } from "@/lib/related";
 import { ArticleNavigation } from "./article-navigation";
 export function Breadcrumb({ title }: { title: string }) {
@@ -626,6 +627,7 @@ export function WriteForUsPage() {
             <Button asChild size="lg">
               <a
                 className="wfu-email-cta"
+                onClick={() => track("contributor_cta_click", { placement: "hero_email" })}
                 href={`mailto:${site.contactEmail}?subject=${encodeURIComponent(
                   "Editorial inquiry",
                 )}`}
@@ -835,6 +837,7 @@ function PitchBuilder() {
     setStep((s) => Math.min(Math.max(s + delta, 0), last));
   }
   function copy() {
+    track("contributor_cta_click", { placement: "pitch_copy" });
     const text = `To: ${site.contactEmail}\nSubject: ${subject}\n\n${body}`;
     navigator.clipboard
       ?.writeText(text)
@@ -940,7 +943,10 @@ function PitchBuilder() {
             </Button>
           ) : canAdvance ? (
             <Button asChild>
-              <a href={mailto}>
+              <a
+                href={mailto}
+                onClick={() => track("contributor_cta_click", { placement: "pitch_email" })}
+              >
                 <Mail /> Open in email app
               </a>
             </Button>

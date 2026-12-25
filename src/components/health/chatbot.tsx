@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { MessageCircle, X, Send, ArrowRight } from "lucide-react";
 import { answerQuestion, type ChatResult } from "@/lib/chat-search";
+import { track } from "@/lib/engagement";
 
 type Message =
   | { id: number; role: "user"; text: string }
@@ -25,6 +26,7 @@ export function Chatbot() {
   const inputRef = useRef<HTMLInputElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const asked = useRef(false);
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
@@ -42,6 +44,15 @@ export function Chatbot() {
     const text = query.trim();
     if (!text || thinking) return;
     const result = answerQuestion(text);
+    // Aggregate events only: never the question, answer or article slug.
+    if (!asked.current) {
+      asked.current = true;
+      track("chatbot_first_question");
+    }
+    track("chatbot_answer", {
+      outcome:
+        result.kind === "empty" ? "no_match" : result.kind === "greeting" ? "greeting" : "answered",
+    });
     setMessages((prev) => [...prev, { id: nextId.current++, role: "user", text }]);
     setQuery("");
     // Hold the reply briefly so Miki feels like it's considering the question
@@ -63,7 +74,10 @@ export function Chatbot() {
         className="chatbot-launcher"
         aria-label={open ? "Close chat with Miki" : "Open chat with Miki"}
         aria-expanded={open}
-        onClick={() => setOpen((v) => !v)}
+        onClick={() => {
+          if (!open) track("chatbot_open");
+          setOpen((v) => !v);
+        }}
       >
         {open ? <X size={24} /> : <MessageCircle size={24} />}
       </button>
@@ -134,10 +148,17 @@ function BotResult({ result }: { result: ChatResult }) {
           {result.query ? ` for “${result.query}”` : ""}. Try rephrasing, or browse our topics.
         </p>
         <div className="chatbot-related">
-          <Link to="/conditions">
+          <Link
+            to="/conditions"
+            onClick={() => track("chatbot_article_click", { link: "explore" })}
+          >
             Explore health topics <ArrowRight size={14} />
           </Link>
-          <Link to="/search" search={{ q: result.query, category: "all" }}>
+          <Link
+            to="/search"
+            search={{ q: result.query, category: "all" }}
+            onClick={() => track("chatbot_article_click", { link: "search" })}
+          >
             Full search <ArrowRight size={14} />
           </Link>
         </div>
@@ -148,7 +169,12 @@ function BotResult({ result }: { result: ChatResult }) {
   return (
     <>
       <p>{result.answer}</p>
-      <Link className="chatbot-source" to="/blog/$slug" params={{ slug: result.source.slug }}>
+      <Link
+        className="chatbot-source"
+        to="/blog/$slug"
+        params={{ slug: result.source.slug }}
+        onClick={() => track("chatbot_article_click", { link: "source" })}
+      >
         {result.source.heading
           ? `${result.source.title} — ${result.source.heading}`
           : result.source.title}
@@ -158,7 +184,12 @@ function BotResult({ result }: { result: ChatResult }) {
         <div className="chatbot-related">
           <span className="chatbot-related-label">Related:</span>
           {result.related.map((r) => (
-            <Link key={r.slug} to="/blog/$slug" params={{ slug: r.slug }}>
+            <Link
+              key={r.slug}
+              to="/blog/$slug"
+              params={{ slug: r.slug }}
+              onClick={() => track("chatbot_article_click", { link: "related" })}
+            >
               {r.title}
             </Link>
           ))}
