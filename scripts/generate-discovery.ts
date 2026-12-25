@@ -1,5 +1,6 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 import { site } from "../src/lib/site";
+import { securityTxt } from "./security-txt";
 import { published, publishedWhoUpdates, publicPaths as paths } from "./public-content";
 const escape = (s: string) =>
   s
@@ -8,6 +9,7 @@ const escape = (s: string) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 mkdirSync("public", { recursive: true });
+mkdirSync("public/.well-known", { recursive: true });
 mkdirSync("src/generated", { recursive: true });
 writeFileSync("src/generated/published-articles.json", JSON.stringify(published, null, 2) + "\n");
 writeFileSync(
@@ -52,6 +54,7 @@ writeFileSync(
     ],
   }),
 );
+writeFileSync("public/.well-known/security.txt", securityTxt());
 console.log(
   `Generated discovery files: ${paths.length} indexable pages, ${published.length} approved articles, ${publishedWhoUpdates.length} WHO updates. Drafts excluded.`,
 );
