@@ -59,7 +59,7 @@ Left untreated over many years, high blood pressure strains the heart and damage
 
 For most people, lifestyle changes are the foundation of treatment and can lower blood pressure significantly on their own or alongside medication.
 
-- **Eat for your heart.** Favour vegetables, fruits, whole grains, legumes, and healthy fats. Reducing salt (sodium) intake is one of the most effective dietary steps.
+- **Eat for your heart.** Favour vegetables, fruits, whole grains, legumes, and healthy fats. Reducing [salt (sodium) intake](/blog/who-salt-intake-guidelines-and-blood-pressure/) is one of the most effective dietary steps.
 - **Stay active.** Regular moderate activity, such as brisk walking most days of the week, helps lower pressure.
 - **Reach and keep a healthy weight.** Even modest weight loss can make a measurable difference.
 - **Limit alcohol** and **avoid smoking**, which damages blood vessels.

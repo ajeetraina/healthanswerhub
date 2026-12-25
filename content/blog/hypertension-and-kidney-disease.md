@@ -20,7 +20,7 @@ Because high pressure and kidney strain reinforce each other, bringing blood pre
 
 Blood pressure control usually combines lifestyle measures and, where appropriate, medicines chosen by your doctor. General lifestyle steps that are often discussed include:
 
-- Reducing salt intake, which can help both blood pressure and fluid balance.
+- [Reducing salt intake](/blog/who-salt-intake-guidelines-and-blood-pressure/), which can help both blood pressure and fluid balance.
 - Eating a balanced diet rich in vegetables, fruit, and fibre, as advised for your situation.
 - Staying physically active within limits your doctor agrees.
 - Maintaining a healthy weight.
