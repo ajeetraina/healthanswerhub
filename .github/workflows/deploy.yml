@@ -26,7 +26,12 @@ on:
   workflow_run:
     workflows: ["Daily Health Content Publishing"]
     types: [completed]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      announce_all:
+        description: "Resubmit every sitemap URL to IndexNow (no social posts)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,6 +56,11 @@ jobs:
         with:
           bun-version: "1.4.3" # must read the repo's bun.lock (lockfileVersion 1)
       - run: bun install --frozen-lockfile
+
+      # Traffic pipeline, part 1: remember what is live BEFORE this deploy, so
+      # the announce step below sends only genuinely new or updated pages.
+      - name: Snapshot the live sitemap
+        run: curl -fsSL --max-time 20 https://healthanswerhub.com/sitemap.xml -o "$RUNNER_TEMP/live-sitemap.xml" || echo "::warning::could not fetch the live sitemap"
 
       # `prebuild` (content:validate / generate-discovery) runs automatically
       # before `build`; drafts are filtered out by isPublishable() here.
@@ -98,3 +108,22 @@ jobs:
           # name (ajeetraina-healthanswerhub); the step above adds the custom
           # domains and disables workers.dev.
           command: deploy --config .output/server/wrangler.json
+
+      # Traffic pipeline, part 2: ping IndexNow (Bing, ChatGPT search, Copilot,
+      # DuckDuckGo, Yandex…) with new/changed URLs and post new articles to the
+      # social channels whose secrets are set. Never fails the deploy.
+      - name: Announce new pages (IndexNow + social)
+        continue-on-error: true
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          MASTODON_URL: ${{ vars.MASTODON_URL }}
+          MASTODON_TOKEN: ${{ secrets.MASTODON_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ vars.TELEGRAM_CHAT_ID }}
+        run: |
+          sleep 20 # let the new deploy (and the IndexNow key file) go live
+          bun automation/growth/announce.ts \
+            --old "$RUNNER_TEMP/live-sitemap.xml" \
+            --new .output/public/sitemap.xml \
+            ${{ inputs.announce_all && '--all' || '' }}
