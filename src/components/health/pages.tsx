@@ -44,6 +44,7 @@ import { articleOutline, keyTakeaways } from "@/lib/article-outline";
 import { track } from "@/lib/engagement";
 import { relatedArticlesFor } from "@/lib/related";
 import { ArticleNavigation } from "./article-navigation";
+import { ArticleTable } from "./sortable-table";
 export function Breadcrumb({ title }: { title: string }) {
   return (
     <nav className="breadcrumb" aria-label="Breadcrumb">
@@ -1276,11 +1277,16 @@ export function ArticlePage({ slug }: { slug: string }) {
                 h3: ({ node, children }) => (
                   <h3 id={idFor(node?.position?.start.offset)}>{children}</h3>
                 ),
-                table: ({ children }) => (
-                  <div className="table-scroll">
-                    <table>{children}</table>
-                  </div>
-                ),
+                // A figure is not valid inside a paragraph, and breaks hydration there.
+                p: ({ node, children }) => {
+                  const only = node?.children.length === 1 ? node.children[0] : undefined;
+                  return only?.type === "element" && only.tagName === "img" ? (
+                    <>{children}</>
+                  ) : (
+                    <p>{children}</p>
+                  );
+                },
+                table: ({ children }) => <ArticleTable>{children}</ArticleTable>,
                 a: ({ href, children }) => (
                   <a
                     href={href}

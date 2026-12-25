@@ -1,6 +1,13 @@
 Food safety means food is free from harmful germs, toxins and chemicals at every step, from the farm to your plate. In India, the Food Safety and Standards Authority of India (FSSAI) tracks how well each state and union territory protects food safety through its yearly State Food Safety Index. In the latest edition we could confirm (2023-24), Kerala scored highest at 73.75 out of 100, followed by Tamil Nadu (67), Jammu & Kashmir (64.25) and Gujarat (61.75).
 
-The scores show that even the best performers have room to improve. This guide explains what the index measures, what the latest results say, and the everyday steps that keep food safe at home.
+The average across all 36 states and union territories was just 39 out of 100. This guide lists every score, explains what the index measures, and covers the everyday steps that keep food safe at home.
+
+## Key takeaways
+
+- Only **4 of 36** states and union territories scored 60 or more: Kerala, Tamil Nadu, Jammu & Kashmir and Gujarat.
+- **27 of 36** scored below 50, and the average was 39.
+- Lakshadweep (9.5), Mizoram (11) and Puducherry (12.5) had the lowest scores.
+- **20 of 36** earned no marks for improving their rank from the year before.
 
 ## Why food safety matters
 
@@ -25,19 +32,65 @@ Because the parameters and weightage can change slightly from year to year, scor
 
 ## What the latest results show
 
-In the 6th edition (2023-24), released in September 2024, the top-scoring states were:
+In the 6th edition (2023-24), released in September 2024, only four states and territories reached 60 out of 100.
 
-| Rank | State | Score (out of 100) |
-| --- | --- | --- |
-| 1 | Kerala | 73.75 |
-| 2 | Tamil Nadu | 67 |
-| 3 | Jammu & Kashmir | 64.25 |
-| 4 | Gujarat | 61.75 |
-| 5 | Punjab | 56.75 |
+![Bar chart of State Food Safety Index 2023-24 scores for all 36 states and union territories, from Kerala at 73.75 to Lakshadweep at 9.5](/images/diagrams/food-safety-in-india-state-food-safety-index.svg)
 
-![Bar chart of the top five states in FSSAI's State Food Safety Index 2023-24](/images/diagrams/food-safety-in-india-state-food-safety-index.svg)
+### All 36 scores, by state and category
 
-Two points stand out. First, rankings shift: Tamil Nadu and Gujarat topped earlier editions, and Kerala has led the last two. Second, no state came close to full marks, and many scored well below the leaders. For the full table, including your own state, see the FSSAI report linked in the references.
+The number in brackets is the most marks a state could get in that category.
+
+| No. | State or territory | Total (100) | Testing (36) | Compliance (28) | Staff (9) | Training (8) | Consumers (9) | Rank gain (10) |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | Kerala | 73.75 | 31 | 17 | 6.25 | 4 | 7.5 | 8 |
+| 2 | Tamil Nadu | 67 | 26 | 17 | 7 | 5 | 7 | 5 |
+| 3 | Jammu & Kashmir | 64.25 | 20 | 16 | 6.25 | 8 | 6 | 8 |
+| 4 | Gujarat | 61.75 | 27 | 16 | 5.75 | 2 | 9 | 2 |
+| 5 | Punjab | 56.75 | 21 | 15 | 6.75 | 5 | 9 | 0 |
+| 6 | Rajasthan | 54.75 | 24 | 13 | 7.75 | 2 | 6 | 2 |
+| 7 | West Bengal | 54.75 | 18 | 17 | 5.75 | 4 | 8 | 2 |
+| 8 | Goa | 52.75 | 20 | 6 | 5.75 | 6 | 7 | 8 |
+| 9 | Madhya Pradesh | 51.25 | 25 | 11 | 5.25 | 3 | 7 | 0 |
+| 10 | Himachal Pradesh | 48.5 | 18 | 15 | 4.5 | 4 | 5 | 2 |
+| 11 | Odisha | 47 | 21 | 12 | 3.5 | 4 | 4.5 | 2 |
+| 12 | Maharashtra | 45 | 15 | 13 | 5.5 | 5 | 6.5 | 0 |
+| 13 | Nagaland | 44.25 | 18 | 12 | 2.25 | 4 | 6 | 2 |
+| 14 | Uttar Pradesh | 44.25 | 21 | 8 | 6.25 | 2.5 | 6.5 | 0 |
+| 15 | Chandigarh | 43.75 | 9 | 15 | 4.75 | 4 | 6 | 5 |
+| 16 | Haryana | 38.75 | 15 | 17 | 2.25 | 3 | 1.5 | 0 |
+| 17 | Karnataka | 38.75 | 15 | 9 | 3.25 | 4 | 7.5 | 0 |
+| 18 | Uttarakhand | 38.75 | 15 | 12 | 4.75 | 4 | 3 | 0 |
+| 19 | Assam | 38.5 | 21 | 6 | 2.5 | 5 | 2 | 2 |
+| 20 | Delhi | 37.5 | 17 | 12 | 3 | 3 | 2.5 | 0 |
+| 21 | Bihar | 36.5 | 16 | 11 | 1.5 | 3.5 | 2.5 | 2 |
+| 22 | Tripura | 36 | 17 | 7 | 3 | 4 | 3 | 2 |
+| 23 | Telangana | 35.75 | 18 | 11 | 3.75 | 1 | 2 | 0 |
+| 24 | Meghalaya | 33 | 19 | 6 | 2.5 | 5 | 0.5 | 0 |
+| 25 | Chhattisgarh | 30.75 | 17 | 7 | 2.75 | 3.5 | 0.5 | 0 |
+| 26 | Sikkim | 30.5 | 7 | 14 | 4.5 | 4 | 1 | 0 |
+| 27 | Arunachal Pradesh | 27 | 3 | 17 | 2 | 2 | 1 | 2 |
+| 28 | Andhra Pradesh | 27 | 4 | 15 | 3 | 2.5 | 2.5 | 0 |
+| 29 | Jharkhand | 26.5 | 16 | 4 | 2.5 | 3 | 1 | 0 |
+| 30 | Andaman & Nicobar Islands | 26 | 7 | 8 | 4.5 | 4 | 0.5 | 2 |
+| 31 | Manipur | 21 | 11 | 3 | 3 | 1 | 3 | 0 |
+| 32 | Ladakh | 20.25 | 6 | 2 | 3.25 | 2 | 7 | 0 |
+| 33 | Dadra & Nagar Haveli and Daman & Diu | 19 | 7 | 8 | 2.5 | 1 | 0.5 | 0 |
+| 34 | Puducherry | 12.5 | 5 | 5 | 2 | 0 | 0.5 | 0 |
+| 35 | Mizoram | 11 | 2 | 5 | 1.5 | 1 | 1.5 | 0 |
+| 36 | Lakshadweep | 9.5 | 1 | 7 | 1 | 0 | 0.5 | 0 |
+
+*Source: [FSSAI, State Food Safety Index 2023-24](https://www.fssai.gov.in/upload/uploadfiles/files/Write%20up%20on%20SFSI%20Report%202023-24.pdf). Numbers follow the order of FSSAI's score sheet, so states with the same total are tied. FSSAI's report uses the older name Orissa for Odisha. [Download the table as a CSV file](/data/state-food-safety-index-2023-24.csv).*
+
+### What the numbers tell us
+
+The averages below are our own calculations from FSSAI's scores. Each state and territory counts equally, whatever its population.
+
+- **Checks on food businesses are a weak spot.** Compliance, which covers licensing and inspections, averaged 10.8 out of 28. No state scored above 17.
+- **Food testing varies the most.** It carries the most marks (36). Kerala scored 31, while Lakshadweep scored 1.
+- **Large states can score low too.** Maharashtra scored 45, Uttar Pradesh 44.25, Karnataka 38.75 and Bihar 36.5.
+- **Rankings shift.** Tamil Nadu and Gujarat topped earlier editions, and Kerala has led the last two.
+
+A low score does not mean the food in a state is unsafe. It means the system that checks food has gaps, such as too few inspections or limited testing.
 
 ## What good food safety needs
 
@@ -71,9 +124,17 @@ Most mild food poisoning gets better on its own with rest and plenty of fluids. 
 
 No. The index measures how strong a state's food safety system is, such as staff, testing and inspections. It does not test every meal. Safe handling still matters wherever you live.
 
-### Where can I find my state's score?
+### Which state has the highest food safety score in India?
 
-FSSAI publishes the full report with scores for every state and union territory on its website. The link is in the references below.
+Kerala, with 73.75 out of 100 in the 2023-24 index. Tamil Nadu (67) and Jammu & Kashmir (64.25) came next.
+
+### Which state has the lowest food safety score in India?
+
+Among states, Mizoram scored lowest in 2023-24, with 11 out of 100. Lakshadweep, a union territory, had the lowest score overall at 9.5.
+
+### Is there a newer State Food Safety Index?
+
+The 2023-24 edition is the latest we could find as of 25 December 2026. We will update this page when FSSAI publishes a new one.
 
 ### What should I check before eating street food?
 

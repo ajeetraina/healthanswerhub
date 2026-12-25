@@ -2607,25 +2607,20 @@
     "body": ""
   },
   {
-    "title": "Food Safety in India: What the State Food Safety Index Shows",
+    "title": "State Food Safety Index 2023-24: Scores for All 36 States and Territories",
     "slug": "food-safety-in-india-state-food-safety-index",
-    "description": "What FSSAI's State Food Safety Index measures, how states scored in the latest edition, and simple steps to keep food safe at home.",
+    "description": "See how every Indian state and union territory scored in FSSAI's State Food Safety Index 2023-24, what the index measures, and simple steps to keep food safe at home.",
     "category": "nutrition",
     "status": "published",
     "author": "HealthAnswerHub Editorial Team",
     "publishedDate": "2026-12-20",
-    "updatedDate": "2026-12-23",
+    "updatedDate": "2026-12-25",
     "featuredImage": "/images/food-safety-in-india-state-food-safety-index.webp",
     "featuredImageAlt": "Shield with a tick representing food safety in India",
     "references": [
       {
         "title": "State Food Safety Index 2023-24 (6th edition) — FSSAI",
         "url": "https://www.fssai.gov.in/upload/uploadfiles/files/Write%20up%20on%20SFSI%20Report%202023-24.pdf",
-        "date": "2024"
-      },
-      {
-        "title": "State Food Safety Index (SFSI) — FSSAI",
-        "url": "https://fssai.gov.in/cms/foodsafetyindex.php",
         "date": "2024"
       },
       {
@@ -2646,7 +2641,7 @@
     "reviewedDate": "",
     "language": "en",
     "country": "global",
-    "readingTime": 6,
+    "readingTime": 8,
     "tags": [
       "food safety",
       "fssai",
@@ -2659,8 +2654,8 @@
       "hidden-sugar-how-to-count-teaspoons-on-food-labels",
       "heart-healthy-diet-foods-and-eating-patterns"
     ],
-    "seoTitle": "India's State Food Safety Index: Scores Explained",
-    "seoDescription": "How FSSAI's State Food Safety Index works, the top-scoring states in 2023-24, and WHO's five keys to keeping food safe at home.",
+    "seoTitle": "State Food Safety Index: All 36 State Scores Compared",
+    "seoDescription": "Only 4 of 36 states and territories scored 60 or more on food safety. Compare every score in FSSAI's 2023-24 index in a sortable table and chart.",
     "canonicalUrl": "https://healthanswerhub.com/blog/food-safety-in-india-state-food-safety-index/",
     "subcategory": "",
     "body": ""

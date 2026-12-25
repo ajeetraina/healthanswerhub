@@ -3069,6 +3069,39 @@ html {
 .table-scroll tbody th {
   font-weight: 500;
 }
+.table-hint {
+  margin-bottom: 0;
+  color: var(--muted-foreground);
+  font-size: 13px;
+}
+.table-sortable {
+  max-height: 80vh;
+  overflow-y: auto;
+}
+.table-sortable table {
+  font-size: 13px;
+}
+.table-sortable thead th {
+  position: sticky;
+  top: 0;
+  padding: 0;
+  background: var(--accent);
+}
+.table-sortable tbody td {
+  padding: 8px 6px;
+}
+.table-sortable th button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 6px;
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
 .gi-tag {
   padding: 4px 8px;
   border-radius: 4px;
