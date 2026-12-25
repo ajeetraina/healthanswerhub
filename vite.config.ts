@@ -13,7 +13,12 @@ import { publicPaths } from "./scripts/public-content";
 export default defineConfig({
   tanstackStart: {
     pages: [...publicPaths, "/search/"].map((path) => ({ path })),
-    prerender: { enabled: true, autoStaticPathsDiscovery: false },
+    prerender: {
+      enabled: true,
+      autoStaticPathsDiscovery: false,
+      // Links to downloads in public/data are files, not pages.
+      filter: (page) => !page.path.startsWith("/data/"),
+    },
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
     server: { entry: "server" },
