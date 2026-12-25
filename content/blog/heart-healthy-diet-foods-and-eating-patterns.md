@@ -24,7 +24,7 @@ Both patterns share the same core idea: more plants and unsaturated fats, less s
 
 - **Saturated fat.** Found in fatty and processed meats, butter, ghee, cream, and many cakes, biscuits and pastries. Replacing some saturated fat with unsaturated fat is one of the most effective dietary ways to lower LDL cholesterol.
 - **Trans fats.** Found in some fried foods and older processed products. Best kept as low as possible.
-- **Salt.** Too much salt raises blood pressure. Much of it comes from processed foods, bread and ready meals rather than the salt cellar.
+- **Salt.** Too much salt raises blood pressure, so it helps to know the [recommended daily sodium intake](/blog/who-salt-intake-guidelines-and-blood-pressure/). Much of it comes from processed foods, bread and ready meals rather than the salt cellar.
 - **Added sugar and refined carbohydrates.** Sugary drinks, sweets and white starchy foods can raise triglycerides and contribute to weight gain.
 - **Alcohol.** Drinking a lot raises triglycerides and blood pressure. If you drink, keep within local low-risk guidelines.
 

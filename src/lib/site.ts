@@ -127,6 +127,13 @@ export const policies: Record<string, string[]> = {
     "Do not reproduce submitted content without permission or use the site to distribute unlawful, plagiarized or misleading material. Contributions remain subject to editorial approval.",
   ],
 };
+const TITLE_SUFFIX = " | HealthAnswerHub";
+const MAX_TITLE_LENGTH = 60;
+/** Adds the brand only when it fits, so search results do not cut off the topic. */
+export function pageTitle(title: string) {
+  const branded = `${title}${TITLE_SUFFIX}`;
+  return branded.length <= MAX_TITLE_LENGTH ? branded : title;
+}
 export function pageHead(
   path: string,
   title: string,
@@ -142,7 +149,7 @@ export function pageHead(
     : `${site.origin}/health-sharing-template.png`;
   return {
     meta: [
-      { title: `${title} | HealthAnswerHub` },
+      { title: pageTitle(title) },
       { name: "description", content: description },
       { property: "og:title", content: `${title} | HealthAnswerHub` },
       { property: "og:description", content: description },

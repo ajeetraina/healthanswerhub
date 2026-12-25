@@ -1,8 +1,9 @@
-The World Health Organization (WHO) recommends that adults eat less than 5 grams of salt a day, which is just under one level teaspoon. This is the same as less than 2,000 mg of sodium. Most people eat far more: the average adult worldwide eats about 11 grams of salt a day, more than double the limit. Eating too much salt raises blood pressure, which in turn increases the risk of heart disease and stroke. For children aged 2 to 15, WHO says the adult limit should be lowered in line with their smaller energy needs.
+The recommended daily sodium intake for adults is less than 2,000 mg, according to the World Health Organization (WHO). That equals less than 5 grams of salt, or just under one level teaspoon. In the United States, the federal limit is slightly higher, at less than 2,300 mg of sodium a day. Most people eat far more: the average adult worldwide eats about 11 grams of salt a day, more than double the limit. Eating too much salt raises blood pressure, which in turn increases the risk of heart disease and stroke. For children aged 2 to 15, WHO says the adult limit should be lowered in line with their smaller energy needs.
 
 ## Key takeaways
 
 - WHO's limit for adults is less than 5 g of salt (2,000 mg of sodium) a day ([WHO fact sheet](https://www.who.int/news-room/fact-sheets/detail/salt-reduction)).
+- The US federal recommendation for teens and adults is less than 2,300 mg of sodium a day ([CDC](https://www.cdc.gov/salt/about/index.html)).
 - The global average intake was about 11 g of salt (4,278 mg sodium) a day in 2021.
 - High salt intake is a major cause of high blood pressure, heart disease and stroke. WHO estimates it contributed to 1.7 million deaths in 2023 ([WHO, 2026](https://www.who.int/news/item/12-05-2026-who-launches-revamped-shake-package-to-help-reduce-salt-intake)).
 - Most salt comes from processed and packaged foods, sauces and street food, not just the salt shaker.
@@ -73,6 +74,10 @@ High blood pressure usually has no symptoms, so the only way to know your number
 ### How much salt per day does WHO recommend?
 
 WHO recommends less than 5 grams of salt a day for adults. That is just under one level teaspoon and equal to less than 2,000 mg of sodium.
+
+### What is the recommended daily sodium intake in mg?
+
+WHO recommends less than 2,000 mg of sodium a day for adults. The US federal recommendation is less than 2,300 mg a day for teens and adults. If your doctor has given you a different limit, follow that one.
 
 ### How much salt should children eat?
 

@@ -50,7 +50,7 @@
       "grade-1-grade-2-and-grade-3-fatty-liver-explained",
       "can-non-drinkers-develop-fatty-liver"
     ],
-    "seoTitle": "Fatty Liver Disease: Causes, Symptoms, Grades, Tests and Treatment Options",
+    "seoTitle": "Fatty Liver Disease: Causes, Symptoms, Grades & Treatment",
     "seoDescription": "A clear guide to fatty liver disease causes, symptoms, grades, tests, treatment and when to see a doctor for better liver and metabolic health.",
     "canonicalUrl": "https://healthanswerhub.com/blog/fatty-liver-disease-causes-symptoms-grades-tests-and-treatment-options/",
     "sponsored": false,
@@ -211,7 +211,7 @@
       "diabetes-diet-foods-to-eat-and-common-questions"
     ],
     "seoTitle": "Fatty Liver and Nutrition: What Research Says",
-    "seoDescription": "A clear look at what research suggests for fatty liver: Mediterranean-style eating, cutting added sugar, modest weight loss, limiting alcohol, and coffee's possible role.",
+    "seoDescription": "What research suggests for fatty liver: Mediterranean-style eating, less added sugar, modest weight loss, limiting alcohol, and the possible role of coffee.",
     "canonicalUrl": "https://healthanswerhub.com/blog/fatty-liver-and-nutrition-what-research-says/",
     "sponsored": false,
     "sponsorName": "",
@@ -376,7 +376,7 @@
       "hba1c-test-meaning-procedure-and-costs",
       "insulin-resistance-meaning-symptoms-and-tests"
     ],
-    "seoTitle": "Type 2 Diabetes: Symptoms, Blood Sugar, Diagnosis and Healthcare Options",
+    "seoTitle": "Type 2 Diabetes: Symptoms, Blood Sugar Levels & Diagnosis",
     "seoDescription": "Type 2 diabetes explained: insulin resistance, symptoms, diagnosis tests and cutoffs, prediabetes, complications, lifestyle, medication and remission.",
     "canonicalUrl": "https://healthanswerhub.com/blog/type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options/",
     "sponsored": false,
@@ -430,7 +430,7 @@
       "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options"
     ],
     "seoTitle": "Normal Blood Sugar Levels Explained",
-    "seoDescription": "Understand normal, prediabetes and diabetes blood-sugar ranges for fasting, post-meal and HbA1c tests. Units and cut-offs vary by country, so read results with your doctor.",
+    "seoDescription": "Normal, prediabetes and diabetes blood sugar ranges for fasting, post-meal and HbA1c tests. Units and cut-offs vary by country, so check with your doctor.",
     "canonicalUrl": "https://healthanswerhub.com/blog/normal-blood-sugar-levels-explained/",
     "sponsored": false,
     "sponsorName": "",
@@ -483,7 +483,7 @@
       "insulin-resistance-meaning-symptoms-and-tests"
     ],
     "seoTitle": "Prediabetes vs Diabetes: Key Differences",
-    "seoDescription": "Learn the difference between prediabetes and diabetes, how each is diagnosed, and how lifestyle changes can often improve or reverse prediabetes. General educational guide.",
+    "seoDescription": "The difference between prediabetes and diabetes, how each is diagnosed, and how lifestyle changes can often improve or reverse prediabetes.",
     "canonicalUrl": "https://healthanswerhub.com/blog/prediabetes-vs-diabetes/",
     "sponsored": false,
     "sponsorName": "",
@@ -589,7 +589,7 @@
       "normal-blood-sugar-levels-explained"
     ],
     "seoTitle": "Diabetes and Carbohydrates: Food Choices",
-    "seoDescription": "How carbs affect blood sugar in diabetes: refined vs whole-food carbs, glycemic index and load, fibre, and practical portioning. A steadier-choices vs limit guide.",
+    "seoDescription": "How carbs affect blood sugar in diabetes: refined vs whole-food carbs, glycemic index and load, fibre, portion sizes, and which foods to limit.",
     "canonicalUrl": "https://healthanswerhub.com/blog/diabetes-and-carbohydrates-understanding-food-choices/",
     "sponsored": false,
     "sponsorName": "",
@@ -636,7 +636,7 @@
       "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options"
     ],
     "seoTitle": "Diabetes and Health Insurance: A Guide",
-    "seoDescription": "General overview of how diabetes, a common pre-existing condition, affects health insurance: disclosure, coverage, waiting periods and what to check. Not financial advice.",
+    "seoDescription": "How diabetes, a common pre-existing condition, affects health insurance: disclosure, coverage, waiting periods and what to check. Not financial advice.",
     "canonicalUrl": "https://healthanswerhub.com/blog/diabetes-and-health-insurance/",
     "sponsored": false,
     "sponsorName": "",
@@ -998,7 +998,7 @@
     "relatedArticles": [
       "insulin-resistance-meaning-symptoms-and-tests"
     ],
-    "seoTitle": "PCOS and PCOD: Symptoms, Diagnosis, Fertility and Treatment Options",
+    "seoTitle": "PCOS and PCOD: Symptoms, Diagnosis, Fertility & Treatment",
     "seoDescription": "PCOS explained: symptoms, PCOS vs PCOD, insulin resistance, Rotterdam criteria diagnosis, fertility links, long-term health and management options.",
     "canonicalUrl": "https://healthanswerhub.com/blog/pcos-and-pcod-symptoms-diagnosis-fertility-and-treatment-options/",
     "sponsored": false,
@@ -1316,7 +1316,7 @@
     "relatedArticles": [
       "understanding-normal-blood-pressure-readings"
     ],
-    "seoTitle": "High Blood Pressure: Understanding BP Readings, Diagnosis and Treatment",
+    "seoTitle": "High Blood Pressure: Readings, Diagnosis and Treatment",
     "seoDescription": "Learn what blood pressure readings mean, BP categories, how hypertension is diagnosed, its risks, and how lifestyle and medication control it.",
     "canonicalUrl": "https://healthanswerhub.com/blog/high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment/",
     "sponsored": false,
@@ -1963,8 +1963,12 @@
       "tsh",
       "thyroid health"
     ],
-    "relatedArticles": [],
-    "seoTitle": "Hypothyroidism (Underactive Thyroid): Symptoms, Causes, Tests & Treatment",
+    "relatedArticles": [
+      "iron-deficiency-anaemia-symptoms-causes-tests-and-treatment",
+      "vitamin-b12-deficiency-symptoms-causes-tests-and-treatment",
+      "high-cholesterol-understanding-ldl-hdl-and-triglycerides"
+    ],
+    "seoTitle": "Underactive Thyroid (Hypothyroidism): Symptoms & Treatment",
     "seoDescription": "What hypothyroidism is, its common symptoms and causes, the TSH and thyroid hormone tests used to diagnose it, and how an underactive thyroid is treated.",
     "canonicalUrl": "https://healthanswerhub.com/blog/hypothyroidism-symptoms-causes-tests-and-treatment/",
     "subcategory": "",
@@ -2035,7 +2039,9 @@
       "asthma cough",
       "chronic cough"
     ],
-    "relatedArticles": [],
+    "relatedArticles": [
+      "flu-covid-or-rsv-how-to-tell-the-difference"
+    ],
     "seoTitle": "Why Is My Cough Worse at Night? Causes & Remedies",
     "seoDescription": "A cough worsens at night as mucus and stomach acid pool when you lie down. Learn 7 causes, safe home remedies and warning signs that mean see a doctor.",
     "canonicalUrl": "https://healthanswerhub.com/blog/cough-worse-at-night-causes-remedies/",
@@ -2202,7 +2208,7 @@
     "status": "published",
     "author": "HealthAnswerHub Editorial Team",
     "publishedDate": "2026-12-14",
-    "updatedDate": "2026-12-14",
+    "updatedDate": "2026-12-25",
     "featuredImage": "/images/who-salt-intake-guidelines-and-blood-pressure.webp",
     "featuredImageAlt": "Illustration of a salt shaker above a pulse line, representing salt intake and blood pressure",
     "references": [
@@ -2220,6 +2226,11 @@
         "title": "5 recommendations to reduce salt intake to live longer and healthier lives (WHO Europe)",
         "url": "https://www.who.int/europe/news/item/14-03-2022-5-recommendations-to-reduce-salt-intake-to-live-longer-and-healthier-lives",
         "date": "2022-03-14"
+      },
+      {
+        "title": "About Sodium and Health (CDC)",
+        "url": "https://www.cdc.gov/salt/about/index.html",
+        "date": "2026-12-05"
       }
     ],
     "sponsored": false,
@@ -2243,8 +2254,8 @@
       "high-blood-pressure-understanding-bp-readings-diagnosis-and-treatment",
       "understanding-normal-blood-pressure-readings"
     ],
-    "seoTitle": "WHO Salt Intake Guidelines: How Much Salt Per Day?",
-    "seoDescription": "WHO's salt limit is under 5 g a day (2,000 mg sodium). How excess salt raises blood pressure, hidden sources of salt, iodized salt and tips to eat less.",
+    "seoTitle": "Recommended Daily Sodium and Salt Intake: WHO Limits",
+    "seoDescription": "Adults should have less than 2,000 mg of sodium (5 g of salt) a day, says WHO. The US limit is 2,300 mg. See what that looks like and how to cut down.",
     "canonicalUrl": "https://healthanswerhub.com/blog/who-salt-intake-guidelines-and-blood-pressure/",
     "subcategory": "",
     "body": ""
@@ -2410,7 +2421,7 @@
       "type-2-diabetes-symptoms-blood-sugar-diagnosis-and-healthcare-options",
       "fatty-liver-and-diabetes-understanding-the-connection"
     ],
-    "seoTitle": "ADA Standards of Care 2027: Key Diabetes Changes Explained",
+    "seoTitle": "2027 Diabetes Guidelines: What Changed in ADA Standards",
     "seoDescription": "What changed in the ADA 2027 diabetes guidelines: CGM from diagnosis, GMI, AID, malnutrition-related diabetes, weight goals, once-weekly insulin.",
     "canonicalUrl": "https://healthanswerhub.com/blog/ada-2027-standards-of-care-whats-new-in-diabetes-care/",
     "subcategory": "",
@@ -2539,7 +2550,11 @@
       "iron supplements",
       "iron-rich foods"
     ],
-    "relatedArticles": [],
+    "relatedArticles": [
+      "vitamin-b12-deficiency-symptoms-causes-tests-and-treatment",
+      "hypothyroidism-symptoms-causes-tests-and-treatment",
+      "protein-in-100g-of-common-foods"
+    ],
     "seoTitle": "Iron-Deficiency Anaemia: Symptoms, Causes, Tests & Treatment",
     "seoDescription": "Symptoms, causes, blood tests and treatment of iron-deficiency anaemia, plus iron-rich foods and tips to raise low iron levels safely.",
     "canonicalUrl": "https://healthanswerhub.com/blog/iron-deficiency-anaemia-symptoms-causes-tests-and-treatment/",
@@ -2644,7 +2659,7 @@
       "hidden-sugar-how-to-count-teaspoons-on-food-labels",
       "heart-healthy-diet-foods-and-eating-patterns"
     ],
-    "seoTitle": "Food Safety in India: State Food Safety Index Scores Explained",
+    "seoTitle": "India's State Food Safety Index: Scores Explained",
     "seoDescription": "How FSSAI's State Food Safety Index works, the top-scoring states in 2023-24, and WHO's five keys to keeping food safe at home.",
     "canonicalUrl": "https://healthanswerhub.com/blog/food-safety-in-india-state-food-safety-index/",
     "subcategory": "",
@@ -2699,7 +2714,7 @@
       "who-salt-intake-guidelines-and-blood-pressure",
       "food-safety-in-india-state-food-safety-index"
     ],
-    "seoTitle": "Is All Processed Food Unhealthy? Minimally vs Ultra-Processed",
+    "seoTitle": "Is All Processed Food Unhealthy? Minimal vs Ultra-Processed",
     "seoDescription": "Not all processed food is bad. See the processing spectrum, everyday examples, and how to read labels for salt, sugar and fat.",
     "canonicalUrl": "https://healthanswerhub.com/blog/is-all-processed-food-unhealthy/",
     "subcategory": "",
@@ -2743,7 +2758,11 @@
       "heart health tips",
       "healthy lifestyle"
     ],
-    "relatedArticles": [],
+    "relatedArticles": [
+      "why-blood-pressure-readings-change",
+      "understanding-normal-blood-pressure-readings",
+      "who-salt-intake-guidelines-and-blood-pressure"
+    ],
     "seoTitle": "Managing Fluctuating Blood Pressure",
     "seoDescription": "Explore causes, prevention, and management of fluctuating blood pressure to maintain heart health.",
     "canonicalUrl": "https://healthanswerhub.com/blog/understanding-and-managing-fluctuating-blood-pressure/",
@@ -2789,7 +2808,11 @@
       "lifestyle tips",
       "well-being"
     ],
-    "relatedArticles": [],
+    "relatedArticles": [
+      "who-physical-activity-guidelines-by-age",
+      "12-ways-to-protect-your-heart-at-every-age",
+      "vitamin-b12-deficiency-symptoms-causes-tests-and-treatment"
+    ],
     "seoTitle": "Natural Ways to Boost Brain Health & Cognitive Function",
     "seoDescription": "Discover natural methods to improve brain health and maintain cognitive abilities effectively.",
     "canonicalUrl": "https://healthanswerhub.com/blog/how-to-naturally-support-brain-health-and-cognitive-function/",
@@ -3131,7 +3154,7 @@
       "who-physical-activity-guidelines-by-age"
     ],
     "seoTitle": "Sudden Cardiac Death in Young Athletes: Causes and Signs",
-    "seoDescription": "Why seemingly healthy young athletes can die suddenly, the heart conditions behind it, the role of diet and supplements, warning signs, screening and what to do.",
+    "seoDescription": "Why healthy-looking young athletes can die suddenly: the heart conditions behind it, diet and supplements, warning signs, screening and what to do.",
     "canonicalUrl": "https://healthanswerhub.com/blog/sudden-cardiac-death-in-young-athletes-causes-warning-signs-prevention/",
     "subcategory": "",
     "body": ""
@@ -3255,8 +3278,10 @@
       "respiratory viruses",
       "winter illness"
     ],
-    "relatedArticles": [],
-    "seoTitle": "Flu vs COVID vs RSV: How to Tell the Difference (Symptoms Chart)",
+    "relatedArticles": [
+      "cough-worse-at-night-causes-remedies"
+    ],
+    "seoTitle": "Flu vs COVID vs RSV: Symptoms Chart and Key Differences",
     "seoDescription": "Flu, COVID-19 or RSV? Compare symptoms, timing and who is at risk in one chart, plus testing, home care and the warning signs that need a doctor.",
     "canonicalUrl": "https://healthanswerhub.com/blog/flu-covid-or-rsv-how-to-tell-the-difference/",
     "subcategory": "",
