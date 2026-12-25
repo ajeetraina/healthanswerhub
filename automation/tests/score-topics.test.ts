@@ -5,7 +5,15 @@
 import { describe, expect, it } from "vitest";
 import type { AnalyticsSnapshot } from "../analytics/types";
 import type { Inventory } from "../scripts/audit-content";
-import { discoverTrends, parseItems, parseWhoNews } from "../scripts/discover-trends";
+import {
+  discoverTrends,
+  isHealthRelated,
+  parseItems,
+  parseSuggest,
+  parseWhoNews,
+  stripPublisher,
+  SUGGEST_SEEDS,
+} from "../scripts/discover-trends";
 import { fetchEvidenceCounts, scoreTopics, WEIGHTS } from "../scripts/score-topics";
 import { toMarkdown, type RunState } from "../scripts/generate-report";
 
@@ -157,6 +165,66 @@ describe("discover-trends sources", () => {
     );
     expect(s.link).toBe("https://www.who.int/news/item/23-12-2026-update");
     expect(s.kind).toBe("news");
+  });
+
+  it("keeps only health items from general Google Trends feeds", () => {
+    const xml =
+      "<rss><item><title>zach ertz</title></item><item><title>dengue cases</title></item>" +
+      "<item><title>galaxy s27 pro specs leak</title></item><item><title>measles outbreak</title></item></rss>";
+    const items = parseItems(
+      { id: "google-trends-us", geo: "US", kind: "trend-index", healthOnly: true },
+      xml,
+    );
+    expect(items.map((i) => i.title)).toEqual(["dengue cases", "measles outbreak"]);
+    expect(isHealthRelated("australian cricket")).toBe(false);
+    expect(isHealthRelated("symptoms of flu")).toBe(true);
+  });
+
+  it("strips the publisher from Google News titles", () => {
+    const [s] = parseItems(
+      { id: "google-news-health-us", geo: "US", kind: "news", stripPublisher: true },
+      "<rss><item><title>Mpox advisory issued - ABC News - Breaking News</title>" +
+        '<source url="https://abc">ABC News - Breaking News</source></item></rss>',
+    );
+    expect(s.title).toBe("Mpox advisory issued");
+    expect(stripPublisher("Flu rises - Reuters", "")).toBe("Flu rises");
+  });
+
+  it("parses Google autocomplete into search-suggest signals", () => {
+    const out = parseSuggest(
+      { id: "google-suggest-in", geo: "IN", kind: "search-suggest" },
+      "symptoms of",
+      JSON.stringify([
+        "symptoms of",
+        ["symptoms of", "symptoms of dengue", "symptoms of typhoid"],
+        [],
+      ]),
+    );
+    expect(out.map((o) => o.title)).toEqual(["symptoms of dengue", "symptoms of typhoid"]);
+    expect(out[0]).toMatchObject({ kind: "search-suggest", geo: "IN" });
+    expect(out[0].link).toContain("google.com/search?q=symptoms%20of%20dengue");
+  });
+
+  it("fetches every suggest seed and tolerates a failed seed", async () => {
+    const seen: string[] = [];
+    const f = (async (url: string) => {
+      const q = decodeURIComponent(url.split("q=")[1]);
+      seen.push(q);
+      if (q === SUGGEST_SEEDS[0]) return new Response("", { status: 429 });
+      return new Response(JSON.stringify([q, [`${q} x`]]));
+    }) as unknown as typeof fetch;
+    const { signals, errors } = await discoverTrends(50, f, [
+      {
+        id: "sg",
+        url: "https://s?q=",
+        geo: "US",
+        kind: "search-suggest",
+        format: "google-suggest",
+      },
+    ]);
+    expect(seen).toHaveLength(SUGGEST_SEEDS.length);
+    expect(signals).toHaveLength(SUGGEST_SEEDS.length - 1);
+    expect(errors).toEqual([]);
   });
 
   it("a failing feed is recorded as an error, others still return", async () => {
