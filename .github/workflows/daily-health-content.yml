@@ -14,8 +14,12 @@ name: Daily Health Content Publishing
 on:
   schedule:
     - cron: "30 3 * * *"
-    # Backup attempt: runs only if no article was published yet today (see the
+    # Backup attempts: run only if no article was published yet today (see the
     # already-published job), so a flaky morning run doesn't cost the day.
+    # GitHub delays scheduled runs heavily (03:30 has been firing ~10:40 UTC and
+    # 15:30 ~20:45 UTC), and once (2026-12-23) a run never got a runner, so a
+    # third slot keeps the one-post-a-day cadence. Skipped runs cost ~10s.
+    - cron: "30 9 * * *"
     - cron: "30 15 * * *"
   workflow_dispatch:
     inputs:

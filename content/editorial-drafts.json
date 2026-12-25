@@ -3180,5 +3180,86 @@
     "canonicalUrl": "https://healthanswerhub.com/blog/how-can-the-mediterranean-diet-reduce-diabetes-risk/",
     "subcategory": "",
     "body": ""
+  },
+  {
+    "title": "Flu, COVID-19 or RSV? How to Tell the Difference",
+    "slug": "flu-covid-or-rsv-how-to-tell-the-difference",
+    "description": "Flu, COVID-19 and RSV share many symptoms. Learn the typical patterns of each, who is most at risk, how testing helps, home care and when to see a doctor.",
+    "category": "respiratory-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-25",
+    "updatedDate": "2026-12-25",
+    "featuredImage": "/images/flu-covid-or-rsv-how-to-tell-the-difference.svg",
+    "featuredImageAlt": "Illustration representing winter respiratory viruses: flu, COVID-19 and RSV",
+    "references": [
+      {
+        "title": "Signs and Symptoms of Flu",
+        "url": "https://www.cdc.gov/flu/signs-symptoms/index.html",
+        "date": "2024-08-26"
+      },
+      {
+        "title": "Symptoms of COVID-19",
+        "url": "https://www.cdc.gov/covid/signs-symptoms/index.html",
+        "date": "2025-03-10"
+      },
+      {
+        "title": "Symptoms and Care of RSV",
+        "url": "https://www.cdc.gov/rsv/symptoms/index.html",
+        "date": "2026-02-20"
+      },
+      {
+        "title": "Preventing Respiratory Illnesses",
+        "url": "https://www.cdc.gov/respiratory-viruses/prevention/index.html",
+        "date": "2025-08-18"
+      },
+      {
+        "title": "Flu",
+        "url": "https://www.nhs.uk/conditions/flu/",
+        "date": "2026-12-25"
+      },
+      {
+        "title": "COVID-19",
+        "url": "https://www.nhs.uk/conditions/covid-19/",
+        "date": "2026-12-25"
+      },
+      {
+        "title": "Respiratory syncytial virus (RSV)",
+        "url": "https://www.nhs.uk/conditions/respiratory-syncytial-virus-rsv/",
+        "date": "2026-12-25"
+      },
+      {
+        "title": "Influenza (seasonal) fact sheet",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/influenza-(seasonal)",
+        "date": "2025-02-28"
+      },
+      {
+        "title": "Respiratory Syncytial Virus Infections",
+        "url": "https://medlineplus.gov/respiratorysyncytialvirusinfections.html",
+        "date": "2026-12-25"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 10,
+    "tags": [
+      "flu",
+      "covid-19",
+      "rsv",
+      "tripledemic",
+      "respiratory viruses",
+      "winter illness"
+    ],
+    "relatedArticles": [],
+    "seoTitle": "Flu vs COVID vs RSV: How to Tell the Difference (Symptoms Chart)",
+    "seoDescription": "Flu, COVID-19 or RSV? Compare symptoms, timing and who is at risk in one chart, plus testing, home care and the warning signs that need a doctor.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/flu-covid-or-rsv-how-to-tell-the-difference/",
+    "subcategory": "",
+    "body": ""
   }
 ]

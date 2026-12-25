@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Flu, COVID-19 or RSV? How to Tell the Difference">
+  <rect width="1200" height="675" fill="#eaf1f8"/>
+  <circle cx="600" cy="215" r="165" fill="#ffffff" opacity=".75"/>
+  <g transform="translate(600 215) rotate(9)"><path d="M-30-95h60v65h65v60h-65v65h-60v-65h-65v-60h65z" fill="#2f6690"/><circle r="20" fill="#e2b340"/></g>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Flu, COVID-19 or RSV? How to Tell</text>
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">the Difference</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">respiratory health · HealthAnswerHub</text>
+</svg>

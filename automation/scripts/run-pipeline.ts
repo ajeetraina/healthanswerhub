@@ -285,6 +285,10 @@ async function runEditorialTeam(state: RunState): Promise<{ ok: boolean; detail:
       '- EVERGREEN, patient-facing HEALTH EDUCATION topics (e.g. "How to lower high blood pressure naturally"), ' +
       "NOT news headlines and NOT stories about a specific person, event or organisation. Turn a trending signal " +
       "into the general educational question behind it.\n" +
+      "- PRIORITISE what is trending on Google: signals from google-suggest-* (phrases people are typing into " +
+      'Google right now, e.g. "symptoms of dengue"), google-news-health-* (Google News\' trending health ' +
+      "stories) and google-trends-*. At least 5 of the 8 topics must be grounded in one of these Google signals; " +
+      "cite that signal's link in trendEvidence.\n" +
       `- Each topic's "category" MUST be EXACTLY one of: ${CATEGORIES.join(", ")}. Map it to the best fit.\n` +
       '- Set "medicalRisk" to "low": general, non-personalised education only — no individual diagnosis/treatment.\n' +
       "- Include title, primaryKeyword, searchIntent, trendEvidence (real source URLs with dates) and " +
