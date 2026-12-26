@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Planning Heart Treatment Abroad: A Patient Safety Checklist">
+  <rect width="1200" height="800" fill="#f8ecec"/>
+  <circle cx="600" cy="260" r="175" fill="#ffffff" opacity=".8"/>
+  <path d="M600 375c-90-62-150-112-150-178 0-45 35-80 80-80 30 0 55 16 70 40 15-24 40-40 70-40 45 0 80 35 80 80 0 66-60 116-150 178z" fill="#b23a48"/>
+  <path d="M470 250h70l25-50 35 100 30-70 20 20h80" fill="none" stroke="#ffffff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(745 125) rotate(35)"><path d="M0-48 8-10 48 8 48 20 8 10 4 38 16 48 16 54 0 50-16 54-16 48-4 38-8 10-48 20-48 8-8-10z" fill="#2f6690"/></g>
+  <text x="600" y="530" text-anchor="middle" font-family="system-ui, sans-serif" font-size="44" font-weight="700" fill="#16343a">Planning Heart Treatment Abroad</text>
+  <text x="600" y="590" text-anchor="middle" font-family="system-ui, sans-serif" font-size="36" font-weight="600" fill="#16343a">A Patient Safety Checklist</text>
+  <text x="600" y="720" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">heart health · HealthAnswerHub</text>
+</svg>
