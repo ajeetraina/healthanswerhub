@@ -52,8 +52,11 @@ jobs:
   # Job 1 — deterministic checks. Free, runs on GitHub-hosted runners, needs no
   # model. Proves the gates and tests pass and runs an offline pipeline dry run.
   # ---------------------------------------------------------------------------
-  # Scheduled runs publish up to POSTS_PER_DAY (default 1) per UTC day: skip if content/blog/
-  # already changed on main today (earlier run, backup run, or a manual post).
+  # Scheduled runs publish up to POSTS_PER_DAY (default 1) per UTC day: skip only
+  # once THIS workflow has auto-published today (earlier run or backup run).
+  # Manual posts and edits to existing posts do NOT count: before 2026-12-28 any
+  # content/blog commit (a typo fix, a hand-written post) silently cancelled the
+  # day's automated post, which is how 2026-12-25 and 2026-12-26 were skipped.
   already-published:
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -71,8 +74,11 @@ jobs:
             echo "skip=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           since="$(date -u +%Y-%m-%dT00:00:00Z)"
-          n="$(gh api "repos/${{ github.repository }}/commits?sha=main&path=content/blog&since=${since}" --jq length || echo 0)"
-          echo "content/blog commits on main since ${since}: ${n}"
+          # Count only commits made by the Publish results step below (direct
+          # push or squash-merged PR both start "Auto-publish daily health content").
+          n="$(gh api "repos/${{ github.repository }}/commits?sha=main&path=content/blog&since=${since}&per_page=100" \
+            --jq '[.[] | select(.commit.message | startswith("Auto-publish daily health content"))] | length' || echo 0)"
+          echo "auto-published content/blog commits on main since ${since}: ${n}"
           # Repo variable POSTS_PER_DAY (default 1) sets the daily target; each
           # scheduled slot publishes until the target is reached.
           target="${POSTS_PER_DAY:-1}"
@@ -196,6 +202,12 @@ jobs:
           PUBLISH_MODE: ${{ inputs.publish_mode || 'pr' }}
         run: |
           if [ -z "$(git status --porcelain content public src/generated)" ]; then
+            # A scheduled run exists to publish a post; finishing green with
+            # nothing published hides a missed day. Fail so it shows up red (the
+            # next backup slot still retries, since nothing was auto-published).
+            if [ "${{ github.event_name }}" = "schedule" ]; then
+              echo "::error::Scheduled run published no article. See the report artifact."; exit 1
+            fi
             echo "No published content changes this run."; exit 0
           fi
           DATE=$(date +%F)
