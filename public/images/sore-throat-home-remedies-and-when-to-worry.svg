@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Sore Throat: Home Remedies That Help and When to Worry">
+  <rect width="1200" height="675" fill="#eaf1f8"/>
+  <circle cx="600" cy="215" r="165" fill="#ffffff" opacity=".75"/>
+  <g transform="translate(600 215)">
+    <path d="M-70-40h140l-18 135a20 20 0 0 1-20 17h-64a20 20 0 0 1-20-17z" fill="#2f6690"/>
+    <rect x="-80" y="-58" width="160" height="22" rx="8" fill="#2f6690"/>
+    <path d="M-40 10h80" stroke="#eaf1f8" stroke-width="8" stroke-linecap="round" opacity=".6"/>
+    <path d="M-20-75c-10-20 10-30 0-50M20-75c-10-20 10-30 0-50" stroke="#e2b340" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M95 60a28 34 0 1 0 0.1 0z" fill="#e2b340"/>
+    <path d="M95 26v-18" stroke="#16343a" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Sore Throat: Home Remedies That Help</text>
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">and When to Worry</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">respiratory health · HealthAnswerHub</text>
+</svg>

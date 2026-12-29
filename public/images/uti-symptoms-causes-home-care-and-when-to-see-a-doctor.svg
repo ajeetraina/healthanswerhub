@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="UTI Symptoms, Causes, Home Care and When to See a Doctor">
+  <rect width="1200" height="675" fill="#eaf1f8"/>
+  <circle cx="600" cy="215" r="165" fill="#ffffff" opacity=".75"/>
+  <g transform="translate(600 215)"><path d="M0-110C35-60 70-20 70 25a70 70 0 0 1-140 0C-70-20-35-60 0-110z" fill="#2f6690"/><path d="M-30 30a30 30 0 0 0 30 30" stroke="#ffffff" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="75" cy="-70" r="20" fill="#e2b340"/></g>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">UTI Symptoms, Causes, Home Care</text>
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">and When to See a Doctor</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">kidney and urinary health · HealthAnswerHub</text>
+</svg>

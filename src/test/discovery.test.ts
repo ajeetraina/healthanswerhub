@@ -28,7 +28,7 @@ describe("Published discovery integrity", () => {
       expect(publicPaths).not.toContain(path);
     expect(collectionAvailable(published, "conditions", "cancer")).toBe(false);
   });
-  it("includes the six medical report explanations and only canonical paths", () => {
+  it("includes the twelve medical report explanations and only canonical paths", () => {
     expect(reports.map((r) => r.slug)).toEqual([
       "hba1c",
       "complete-blood-count",
@@ -36,6 +36,12 @@ describe("Published discovery integrity", () => {
       "liver-function-test",
       "kidney-function-test",
       "thyroid-profile",
+      "fasting-blood-sugar",
+      "vitamin-d-test",
+      "vitamin-b12-test",
+      "ferritin-test",
+      "urine-test",
+      "chest-x-ray",
     ]);
     for (const report of reports) expect(publicPaths).toContain(`/tests/${report.slug}/`);
     expect(new Set(publicPaths).size).toBe(publicPaths.length);
