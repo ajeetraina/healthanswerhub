@@ -188,6 +188,18 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
           {report && (
             <>
               <section className="tool-method">
+                <h2>What the test measures</h2>
+                <p>{report.measures}</p>
+                <h2>Why it is done</h2>
+                <ul>
+                  {report.reasons.map((reason) => (
+                    <li key={reason}>{reason}</li>
+                  ))}
+                </ul>
+                <h2>How to prepare</h2>
+                <p>{report.preparation}</p>
+                <h2>What the results mean</h2>
+                <p>{report.results}</p>
                 <h2>Understanding your report</h2>
                 <p>
                   Use the units and reference interval printed by your laboratory. An out-of-range
@@ -208,10 +220,7 @@ export function GeneralPage({ section, detail }: { section: string; detail?: str
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {report.slug === "hba1c"
-                    ? "American Diabetes Association"
-                    : "MedlinePlus — US National Library of Medicine"}{" "}
-                  <ArrowRight size={16} />
+                  {report.sourceName} <ArrowRight size={16} />
                 </a>
               </section>
               {publishedArticles

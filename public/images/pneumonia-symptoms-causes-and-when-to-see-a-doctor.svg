@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Pneumonia Symptoms: Signs, Causes and When to See a Doctor">
+  <rect width="1200" height="675" fill="#eaf1f8"/>
+  <circle cx="600" cy="215" r="165" fill="#ffffff" opacity=".75"/>
+  <g transform="translate(600 215)">
+    <path d="M-8-120h16v70h-16z" fill="#2f6690"/>
+    <path d="M-8-55c-20 10-30 20-40 20" stroke="#2f6690" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M8-55c20 10 30 20 40 20" stroke="#2f6690" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M-20-40c-55-10-95 40-95 100 0 45 25 60 55 50 30-10 45-40 45-80z" fill="#2f6690"/>
+    <path d="M20-40c55-10 95 40 95 100 0 45-25 60-55 50-30-10-45-40-45-80z" fill="#2f6690"/>
+    <circle cx="65" cy="45" r="20" fill="#e2b340"/>
+  </g>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Pneumonia Symptoms: Signs, Causes</text>
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">and When to See a Doctor</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">respiratory health · HealthAnswerHub</text>
+</svg>

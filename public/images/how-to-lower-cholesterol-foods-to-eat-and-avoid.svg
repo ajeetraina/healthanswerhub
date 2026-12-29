@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="How to Lower Cholesterol: Foods to Eat and Foods to Avoid">
+  <rect width="1200" height="675" fill="#eaf1f8"/>
+  <circle cx="600" cy="215" r="165" fill="#ffffff" opacity=".75"/>
+  <g transform="translate(600 225)"><path d="M0 70C-90 10-115-40-95-75c18-32 62-35 95 5c33-40 77-37 95-5c20 35-5 85-95 145z" fill="#2f6690"/><path d="M-70-5h45l15-30l22 55l15-25h43" fill="none" stroke="#e2b340" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">How to Lower Cholesterol:</text>
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Foods to Eat and Foods to Avoid</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">heart health · HealthAnswerHub</text>
+</svg>
