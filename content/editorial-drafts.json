@@ -3439,5 +3439,50 @@
     "canonicalUrl": "https://healthanswerhub.com/blog/how-to-lower-blood-pressure-naturally/",
     "subcategory": "",
     "body": ""
+  },
+  {
+    "title": "Natural Remedies for Managing Cough",
+    "slug": "natural-remedies-for-managing-cough",
+    "description": "Explore effective natural remedies to manage cough and alleviate symptoms, enhancing your respiratory health.",
+    "category": "respiratory-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2026-12-29",
+    "updatedDate": "2026-12-29",
+    "featuredImage": "/images/natural-remedies-for-managing-cough.svg",
+    "featuredImageAlt": "A selection of natural ingredients and methods for soothing coughs",
+    "references": [
+      {
+        "title": "Cold and Cough Medicines",
+        "url": "https://medlineplus.gov/coldandcoughmedicines.html",
+        "date": "2026-12-29"
+      },
+      {
+        "title": "Respiratory Syncytial Virus Infections",
+        "url": "https://medlineplus.gov/respiratorysyncytialvirusinfections.html",
+        "date": "2026-12-29"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 3,
+    "tags": [
+      "cough relief",
+      "natural cough remedies",
+      "respiratory wellness",
+      "herbal treatments",
+      "home care"
+    ],
+    "relatedArticles": [],
+    "seoTitle": "Effective Natural Remedies for Cough Relief",
+    "seoDescription": "Explore natural remedies to soothe coughs and enhance respiratory health.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/natural-remedies-for-managing-cough/",
+    "subcategory": "",
+    "body": ""
   }
 ]
