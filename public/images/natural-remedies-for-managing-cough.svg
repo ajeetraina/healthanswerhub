@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Natural Remedies for Managing Cough">
+  <rect width="1200" height="675" fill="#eef5e6"/>
+  <circle cx="600" cy="215" r="165" fill="#ffffff" opacity=".75"/>
+  <g transform="translate(600 215) rotate(-6)"><circle cx="-45" r="85" fill="#6f9a3a"/><circle cx="45" r="85" fill="#c8553d" opacity=".85"/></g>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Natural Remedies for Managing</text>
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Cough</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">respiratory health · HealthAnswerHub</text>
+</svg>
