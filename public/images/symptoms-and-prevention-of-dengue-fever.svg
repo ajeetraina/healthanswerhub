@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" role="img" aria-label="Symptoms and Prevention of Dengue Fever">
+  <rect width="1200" height="675" fill="#fbf4e4"/>
+  <circle cx="600" cy="215" r="165" fill="#ffffff" opacity=".75"/>
+  <g transform="translate(600 215) rotate(-1)"><path d="M-30-95h60v65h65v60h-65v65h-60v-65h-65v-60h65z" fill="#c8553d"/><circle r="20" fill="#1f7a6f"/></g>
+  <text x="600" y="430" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Symptoms and Prevention of Dengue</text>
+  <text x="600" y="480" text-anchor="middle" font-family="system-ui, sans-serif" font-size="40" font-weight="700" fill="#16343a">Fever</text>
+  <text x="600" y="600" text-anchor="middle" font-family="system-ui, sans-serif" font-size="24" fill="#466f6a">respiratory health · HealthAnswerHub</text>
+</svg>
