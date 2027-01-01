@@ -3574,5 +3574,43 @@
     "canonicalUrl": "https://healthanswerhub.com/blog/asthma-symptoms-triggers-and-management/",
     "subcategory": "",
     "body": ""
+  },
+  {
+    "title": "Symptoms and Prevention of Dengue Fever",
+    "slug": "symptoms-and-prevention-of-dengue-fever",
+    "description": "Explore the symptoms, causes, and prevention strategies for dengue fever, a mosquito-borne illness prevalent in tropical regions.",
+    "category": "respiratory-health",
+    "status": "published",
+    "author": "HealthAnswerHub Editorial Team",
+    "publishedDate": "2027-01-01",
+    "updatedDate": "2027-01-01",
+    "featuredImage": "/images/symptoms-and-prevention-of-dengue-fever.svg",
+    "featuredImageAlt": "A mosquito, the primary vector for dengue fever.",
+    "references": [
+      {
+        "title": "Dengue",
+        "url": "https://medlineplus.gov/dengue.html",
+        "date": "2027-01-01"
+      }
+    ],
+    "sponsored": false,
+    "sponsorName": "",
+    "disclosure": "",
+    "medicalReviewer": "",
+    "reviewedDate": "",
+    "language": "en",
+    "country": "global",
+    "readingTime": 3,
+    "tags": [
+      "dengue fever",
+      "mosquito prevention",
+      "tropical diseases"
+    ],
+    "relatedArticles": [],
+    "seoTitle": "Symptoms and Prevention of Dengue Fever",
+    "seoDescription": "Learn about the symptoms and prevention of dengue fever, a mosquito-borne illness common in tropical regions.",
+    "canonicalUrl": "https://healthanswerhub.com/blog/symptoms-and-prevention-of-dengue-fever/",
+    "subcategory": "",
+    "body": ""
   }
 ]
